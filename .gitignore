@@ -1,0 +1,3 @@
+examples/*.pdf
+examples/*.html
+__pycache__/

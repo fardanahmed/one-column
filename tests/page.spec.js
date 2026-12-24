@@ -39,9 +39,74 @@ test('the bad example: jumps, mixed columns, icons, headings', async ({ page }) 
 });
 
 test('a broken file is explained and the resume stays', async ({ page }) => {
-  await page.setInputFiles('#file', pdfFile(Buffer.from('not a pdf')));
-  await expect(verdict(page)).toHaveText('This file could not be read as a PDF.');
+  const cases = [
+    ['not a pdf', 'This is not a PDF, whatever its name says. Download or save it again.'],
+    ['%PDF-1.7 and then nothing', 'This PDF is damaged or not complete. Download or save it again.'],
+    ['PK\x03\x04', 'This is a Word file or something like it. Save it as a PDF first, then open the PDF here.'],
+    ['', 'This file is empty.'],
+  ];
+  const mine = await page.inputValue('#text');
+  for (const [content, said] of cases) {
+    await page.setInputFiles('#file', pdfFile(Buffer.from(content, 'latin1')));
+    await expect(verdict(page)).toHaveText(said);
+  }
+  await page.setInputFiles('#file', { name: 'photo.jpg', mimeType: 'image/jpeg', buffer: Buffer.concat([Buffer.from([255, 216, 255, 224]), Buffer.alloc(100_000, 77)]) });
+  await expect(verdict(page)).toHaveText('This is a picture. Software does not read what is in it.');
+  await expect(page.locator('#text')).toHaveValue(mine);
   await expect(page.locator('.page .flow')).toHaveCount(1);
+});
+
+test('a scanned page behind a page of text is named, and shown', async ({ page }) => {
+  await page.setInputFiles('#file', 'tests/files/text-then-scan.pdf');
+  await expect(problems(page)).toHaveText(['Page 2 is only a picture. Software does not read what is in it.']);
+  // Dark dots: a scan like from a fax needs its own decoder, or the page stays white.
+  const dark = await page.locator('.page canvas').last().evaluate((canvas) => {
+    const { data } = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
+    let count = 0;
+    for (let i = 0; i < data.length; i += 4) if (data[i] < 100) count++;
+    return count;
+  });
+  expect(dark).toBeGreaterThan(1000);
+  await page.setInputFiles('#file', 'tests/files/two-scans.pdf');
+  await expect(problems(page)).toHaveText(['There is no text in this PDF, only a picture of text. Software reads nothing.']);
+});
+
+test('an Urdu PDF reads in the right order', async ({ page, context }) => {
+  const text = ['ثنا ملک', 'سافٹ ویئر ڈویلپر، Acme کمپنی، مارچ 2024 سے اب تک', 'sana@example.com، +92 300 1234567، لاہور'];
+  const other = await context.newPage();
+  await other.setContent(`<div dir="rtl" lang="ur">${text.map((line) => `<p>${line}</p>`).join('')}</div>`);
+  await page.setInputFiles('#file', pdfFile(await other.pdf()));
+  await expect(page.locator('#read')).toHaveText(text.join('\n'), { useInnerText: false });
+});
+
+test('a browser without the newest functions can read a PDF', async ({ page }) => {
+  // Taken away on the page and in the worker, as in a browser that nobody has updated.
+  const old = 'for (const kind of [Map, WeakMap]) { delete kind.prototype.getOrInsert; delete kind.prototype.getOrInsertComputed; } delete Math.sumPrecise; delete Uint8Array.prototype.toHex; delete Uint8Array.fromBase64;\n';
+  for (const file of ['pdf.min.mjs', 'pdf.worker.min.mjs']) {
+    await page.route(`**/vendor/${file}`, async (route) => {
+      const response = await route.fetch();
+      await route.fulfill({ response, body: old + (await response.text()) });
+    });
+  }
+  await page.click('#bad');
+  await expect(verdict(page)).toHaveText('A bad one: 5 things to look at');
+});
+
+test('a reader that does not load, and a slow one, leave the resume alone', async ({ page }) => {
+  await page.route('**/vendor/pdf.min.mjs', (route) => route.abort());
+  await page.click('#bad');
+  await expect(verdict(page)).toHaveText('The PDF reader did not load. Check your connection and try again.');
+  await expect(page.locator('.page .flow')).toHaveCount(1);
+  await page.reload();
+  await page.route('**/two-columns.pdf', async (route) => {
+    await new Promise((done) => setTimeout(done, 800));
+    await route.continue();
+  });
+  await page.unroute('**/vendor/pdf.min.mjs');
+  await page.click('#bad');
+  await page.setInputFiles('#file', { name: 'cv.md', mimeType: 'text/markdown', buffer: Buffer.from('# From a file') });
+  await page.waitForTimeout(1500);
+  await expect(page.locator('.page h1')).toHaveText('From a file');
 });
 
 test('typing updates the page, and the text is there after a reload', async ({ page }) => {

@@ -148,7 +148,9 @@ export function checkText(text, pages) {
   ];
   const missing = headings.filter(([, found]) => !found.test(text)).map(([name]) => name);
   if (missing.length) {
-    problems.push(`No heading called ${missing.join(' or ')}. Software looks for the usual names.`);
+    // All three missing is often a resume in another language.
+    const only = missing.length === 3 ? ' Only the English ones are known here.' : '';
+    problems.push(`No heading called ${missing.join(' or ')}. Software looks for the usual names.${only}`);
   }
   if (pages > 2) problems.push(`It is ${pages} pages long. One or two is usual.`);
   return problems;

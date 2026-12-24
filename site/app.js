@@ -1,3 +1,4 @@
+import { contentOf } from './file.js';
 import { check, parse, render } from './resume.js';
 
 const $ = (id) => document.getElementById(id);
@@ -7,6 +8,7 @@ const pages = $('pages');
 const TITLE = document.title;
 let name = '';
 let showing = 'mine';
+let opened = 0; // Counts up, so that a slow file can not replace what came after it.
 
 const store = {
   read: () => { try { return localStorage.getItem(KEY); } catch { return null; } },
@@ -124,17 +126,22 @@ function mode(next) {
   pages.classList.add('fresh');
 }
 
-async function showPdf(data, title) {
+async function showPdf(load, title) {
+  const turn = ++opened;
   report('Reading the PDF', [], '');
-  const { readPdf } = await import('./pdf.js');
+  let loaded;
   try {
-    const result = await readPdf(data);
+    const { loadPdfjs, readPdf } = await import('./pdf.js');
+    loaded = await Promise.all([loadPdfjs(), load()]);
+    const result = await readPdf(...loaded);
+    if (turn !== opened) return;
     pages.replaceChildren(
       ...result.pages.map(({ canvas, lines, width, height }, n) => {
         const page = sheet(`Page ${n + 1} of ${result.count}`);
         page.style.cssText = `width:${width}px;height:${height}px`;
         page.append(canvas);
-        drawLine(page, lines.map((line) => [line.x, line.y - line.size * 0.35]), width, height);
+        // Beside the first word, which is on the right in Urdu.
+        drawLine(page, lines.map((line) => [line.x + (line.fromRight ? 28 : 0), line.y - line.size * 0.35]), width, height);
         return page;
       }),
     );
@@ -143,14 +150,23 @@ async function showPdf(data, title) {
     const n = result.problems.length;
     report(`${title}: ${n ? `${plural(n, 'thing')} to look at` : 'reads in order'}`, result.problems, result.text);
   } catch (error) {
-    if (showing === 'mine') showMine();
-    const locked = error?.name === 'PasswordException';
-    report(locked ? 'This PDF has a password. Save a copy without one first.' : 'This file could not be read as a PDF.', [], '');
+    if (turn !== opened) return;
+    if (!loaded) return refuse('The PDF reader did not load. Check your connection and try again.');
+    if (error?.name === 'PasswordException') return refuse('This PDF has a password. Save a copy without one first.');
+    return refuse('This PDF is damaged or not complete. Download or save it again.');
   }
   $('verdict').scrollIntoView({ block: 'nearest' });
 }
 
+/** Says why, and leaves the resume as it was. */
+function refuse(why) {
+  back();
+  report(why, [], '');
+  $('verdict').scrollIntoView({ block: 'nearest' });
+}
+
 function back() {
+  opened++;
   mode('mine');
   showMine();
 }
@@ -163,17 +179,19 @@ $('text').addEventListener('input', () => {
 });
 $('back').onclick = back;
 $('line').onchange = (event) => pages.classList.toggle('no-line', !event.target.checked);
-$('bad').onclick = async () => {
-  const response = await fetch('two-columns.pdf');
-  await showPdf(new Uint8Array(await response.arrayBuffer()), 'A bad one');
-};
+$('bad').onclick = () => showPdf(async () => new Uint8Array(await (await fetch('two-columns.pdf')).arrayBuffer()), 'A bad one');
 
 async function open(file) {
   if (!file) return;
-  if (/\.pdf$/i.test(file.name) || file.type === 'application/pdf') {
-    return showPdf(new Uint8Array(await file.arrayBuffer()), 'Your PDF');
+  let bytes;
+  try {
+    bytes = new Uint8Array(await file.arrayBuffer());
+  } catch {
+    return refuse('This file could not be opened.');
   }
-  const text = await file.text();
+  const { pdf, problem, text } = contentOf(bytes, /\.pdf$/i.test(file.name));
+  if (pdf) return showPdf(() => bytes, 'Your PDF');
+  if (problem) return refuse(problem);
   $('text').focus();
   $('text').select();
   // execCommand keeps the old text one Ctrl+Z away.
@@ -185,8 +203,11 @@ $('file').onchange = async (event) => {
   await open(event.target.files[0]);
   event.target.value = '';
 };
-addEventListener('dragover', (event) => event.preventDefault());
+// Only files. Text that is dragged inside the box is none of our business.
+const hasFile = (event) => event.dataTransfer.types.includes('Files');
+addEventListener('dragover', (event) => hasFile(event) && event.preventDefault());
 addEventListener('drop', (event) => {
+  if (!hasFile(event)) return;
   event.preventDefault();
   void open(event.dataTransfer.files[0]);
 });
@@ -202,7 +223,7 @@ $('download').onclick = () => {
 };
 
 new ResizeObserver(fit).observe(pages.parentElement);
-$('text').value = store.read() ?? (await (await fetch('sample.md')).text());
-await document.fonts.load('16px Carlito');
-await document.fonts.load('bold 16px Carlito');
+$('text').value = store.read() ?? (await fetch('sample.md').then((sample) => sample.text(), () => ''));
+// Without the font the page still works, in another one.
+await Promise.allSettled([document.fonts.load('16px Carlito'), document.fonts.load('bold 16px Carlito')]);
 back();

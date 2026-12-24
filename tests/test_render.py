@@ -48,5 +48,28 @@ class ResumeMode(unittest.TestCase):
         self.assertNotIn("layout: resume", html)
 
 
+class ProjectBlock(unittest.TestCase):
+    MD = (
+        "<!-- layout: resume -->\n# N\n\nc\n\nh\n\ns\n\n## Projects\n\n"
+        "### Engine · github.com/u/r\nWhat it is.\nStack: Go, SQL\n\n- built it\n\n### Tool\nA tool.\n"
+    )
+
+    def setUp(self):
+        self.html = render.convert(self.MD, resume=True)
+
+    def test_link_right_and_optional(self):
+        self.assertIn('<span class="when"><a href="https://github.com/u/r">', self.html)
+        self.assertIn('<span class="title">Tool</span></span></h3>', self.html)
+
+    def test_description_and_stack_lines_split(self):
+        self.assertIn('<p class="desc">What it is.</p>', self.html)
+        self.assertIn('<p class="stack"><b>Stack:</b> Go, SQL</p>', self.html)
+
+    def test_each_project_is_one_entry_with_real_bullets(self):
+        self.assertEqual(self.html.count('<div class="entry">'), 2)
+        self.assertEqual(self.html.count('<div'), self.html.count('</div>'))
+        self.assertIn('<li><span class="b">•</span> built it</li>', self.html)
+
+
 if __name__ == "__main__":
     unittest.main()

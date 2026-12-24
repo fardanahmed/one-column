@@ -18,7 +18,7 @@ The resume layout is switched on by the **first line** of the file. Without it, 
 Paragraphs are separated by a blank line, so the headline needs a blank line before and after it.
 
 ## Sections
-`## Experience`, `## Projects`, `## Skills` and `## Education` are section headings. Write them in sentence case, not capitals. A heading never ends a page on its own.
+`## Core skills` (or `## Skills`), `## Projects`, `## Experience` and `## Education` are section headings, in any order. Write them in sentence case, not capitals. A heading never ends a page on its own.
 
 ## Role line (Experience)
 ```
@@ -31,10 +31,27 @@ Paragraphs are separated by a blank line, so the headline needs a blank line bef
 - Bullets: one or two lines each at this size, which is about 200 characters at most. A role is kept together across a page break where it fits.
 
 ## Projects
+The project block, one per project:
 ```
-- **Name**: what it is and what it uses. github.com/user/repo
+### Project name · github.com/user/repo
+One line on what it is.
+Stack: Language, framework · database · hosting
+
+- What you built.
+- The hard decision and why.
+- The measured result.
 ```
-The name becomes a bold line, and a trailing `github.com/...` address moves to the right of that line as a link. The description sits under it. Keep the description to two lines, about 200 characters.
+- The heading is the bold name. A trailing address (`github.com/...` or any `domain.tld/...`) moves to the right as a real link. Without one, write `### Project name` and nothing shows on the right.
+- The first plain line after the heading is the description, in normal weight. Keep it to one line.
+- A line starting with `Stack:` becomes a small grey line, even without a blank line before it.
+- Three or four bullets of one or two lines each. Each project is kept whole across a page break.
+- The older one-line form `- **Name**: description. github.com/user/repo` still works.
+
+## Experience
+`### Title · Organisation · Mon YYYY – Mon YYYY · place` with 0 to 2 bullets. Each role is kept whole across a page break.
+
+## Bullets
+Bullets are a real "•" character with a hanging indent, so they survive text extraction and a plain-text paste.
 
 ## Skills
 ```

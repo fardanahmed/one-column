@@ -19,10 +19,23 @@ Builds small services that stay up. Writes the tests and the runbook with the co
 - Added daily backups with a monthly restore test.
 
 ## Projects
-- **queue-lite**: A small job queue on top of PostgreSQL with retries and a dead-letter table. github.com/example/queue-lite
-- **status-page**: A static status page that reads health checks from a JSON file. github.com/example/status-page
 
-## Skills
+### queue-lite · github.com/example/queue-lite
+A small job queue on top of PostgreSQL.
+Stack: Python, PostgreSQL, pytest
+
+- Added retries with backoff and a dead-letter table for jobs that keep failing.
+- Kept it to one table and one worker loop, so it runs anywhere PostgreSQL runs.
+- 64 tests, including a crash test that kills the worker mid-job.
+
+### status-page · github.com/example/status-page
+A static status page fed by health checks.
+Stack: Go, GitHub Actions
+
+- Reads health checks from a JSON file and builds a plain HTML page.
+- Publishes on every push, so the page is never older than the last check.
+
+## Core skills
 **Languages:** Python, Go, SQL · **Data:** PostgreSQL, Redis · **Tools:** Docker, GitHub Actions, pytest
 
 ## Education

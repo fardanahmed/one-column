@@ -61,16 +61,25 @@ h1{font-size:23pt;font-weight:700;line-height:1.1;margin:0;letter-spacing:.1px}
 .summary{margin:1.6mm 0 0;color:#2b3137}
 h2{font-size:12pt;font-weight:700;color:#1f4e63;margin:6mm 0 2.4mm;padding-bottom:1mm;border-bottom:.6pt solid #b9c6ce;break-after:avoid}
 .row{display:flex;align-items:baseline;gap:4mm;margin:3.6mm 0 1.2mm;break-after:avoid;font-size:10.5pt;font-weight:400}
-h2 + .row,h2 + .item{margin-top:0}
+h2 + .row,h2 + .item,h2 + .entry > .row{margin-top:0}
+.entry{break-inside:avoid}
+.row.proj{margin:4.2mm 0 .6mm}
+.row.proj .title{font-size:11.5pt}
+.desc{margin:0 0 .4mm;color:#2b3137}
+.stack{margin:0 0 1.4mm;font-size:9.6pt;color:#5d666e}
+.stack b{font-weight:600;color:#4a525a}
+.compact .row{margin:2.4mm 0 .4mm}
+.compact li{margin-bottom:.4mm}
 .row .what{flex:1;min-width:0}
 .row .title{font-weight:700;font-size:11pt}
 .row .org{color:#2b3137}
 .row .where{color:#5d666e;font-size:9.8pt}
 .row .when{white-space:nowrap;color:#4a525a;font-size:10pt;font-variant-numeric:tabular-nums}
 .row a{color:#1f4e63}
-ul{margin:0;padding-left:4.2mm}
-li{margin:0 0 1.1mm;break-inside:avoid}
-li::marker{color:#1f4e63}
+/* the bullet is a real character, so it survives text extraction and a plain-text paste */
+ul{margin:0;padding:0;list-style:none}
+li{margin:0 0 1.1mm;padding-left:4.2mm;text-indent:-4.2mm;break-inside:avoid}
+li .b{display:inline-block;width:3.1mm;text-indent:0;color:#1f4e63}
 .item{margin:2.6mm 0 0;break-inside:avoid}
 .item .row{margin:0 0 .6mm}
 .item p{margin:0}
@@ -106,6 +115,19 @@ def role_row(parts, tag="div"):
     return f'<{tag} class="row"><span class="what">{left}</span>{right}</{tag}>'
 
 
+def project_head(text):
+    """### Name · github.com/u/r  ->  bold name, link right-aligned (link optional)."""
+    parts = text.split(" · ")
+    name, rest = parts[0], parts[1:]
+    link = ""
+    if rest and re.match(r"^(https?://)?[\w.-]+\.[a-z]{2,}(/\S*)?$", rest[-1].strip()):
+        url = rest.pop().strip()
+        href = url if url.startswith("http") else "https://" + url
+        link = f'<span class="when"><a href="{html.escape(href)}">{html.escape(url)}</a></span>'
+    extra = f' <span class="where">· {inline(" · ".join(rest))}</span>' if rest else ""
+    return f'<h3 class="row proj"><span class="what"><span class="title">{inline(name)}</span>{extra}</span>{link}</h3>'
+
+
 def project_item(text):
     """**Name**: description github.com/x/y  ->  name with the repo link right-aligned, then the description."""
     m = re.match(r"^\*\*(.+?)\*\*:\s*(.+?)(?:\s+((?:https?://)?github\.com/\S+?))?\.?$", text)
@@ -136,10 +158,10 @@ def skill_rows(text):
 
 def convert(md, resume=False):
     out, para, in_list, in_table = [], [], None, False
-    section, n_para = "", 0
+    section, n_para, in_entry, entry_paras = "", 0, False, 0
 
     def flush():
-        nonlocal para, n_para
+        nonlocal para, n_para, entry_paras
         if not para:
             return
         txt = " ".join(para)
@@ -149,11 +171,16 @@ def convert(md, resume=False):
             out.append(f"<p{cls}>{inline(txt)}</p>")
             return
         n_para += 1
+        entry_paras += 1
         if not section:  # the header: contact, headline, summary
             cls = {1: "contact", 2: "headline"}.get(n_para, "summary")
             out.append(f'<p class="{cls}">{inline(txt)}</p>')
-        elif section == "skills" and skill_rows(txt):
+        elif "skills" in section and skill_rows(txt):
             out.append(skill_rows(txt))
+        elif in_entry and txt.startswith("Stack:"):
+            out.append(f'<p class="stack"><b>Stack:</b> {inline(txt[6:].strip())}</p>')
+        elif in_entry and section == "projects" and entry_paras == 1:
+            out.append(f'<p class="desc">{inline(txt)}</p>')
         elif txt.startswith("**") and " · " in txt and DATE.search(txt):
             out.append(role_row(txt.split(" · ")))
         else:
@@ -178,12 +205,13 @@ def convert(md, resume=False):
         m = re.match(r"^(- |\d+\. )(.+)$", line)
         if m:
             flush(); close_table()
-            if resume and section == "projects" and m.group(1) == "- ":
+            if resume and section == "projects" and not in_entry and m.group(1) == "- ":
                 if in_list != "items": close_list(); in_list = "items"
                 out.append(project_item(m.group(2))); continue
             kind = "ul" if m.group(1) == "- " else "ol"
             if in_list != kind: close_list(); out.append(f"<{kind}>"); in_list = kind
-            out.append(f"<li>{inline(m.group(2))}</li>"); continue
+            bullet = '<span class="b">•</span> ' if resume and kind == "ul" else ""
+            out.append(f"<li>{bullet}{inline(m.group(2))}</li>"); continue
         close_list()
         if line.startswith("|"):
             if re.match(r"^\|[\s:|-]+\|$", line): continue  # separator row
@@ -195,14 +223,23 @@ def convert(md, resume=False):
         m = re.match(r"^(#{1,3}) (.+)$", line)
         if m:
             flush(); lvl = len(m.group(1)); text = m.group(2)
+            if resume and in_entry and lvl <= 3:
+                close_list(); out.append("</div>"); in_entry = False
             if resume and lvl == 2:
                 section = text.strip().lower()
             if resume and lvl == 3:
-                out.append(role_row(text.split(" · "), "h3")); continue
+                # each project or role is one entry, kept whole across a page break
+                cls = "entry compact" if section == "experience" else "entry"
+                out.append(f'<div class="{cls}">'); in_entry = True; entry_paras = 0
+                head = project_head(text) if section == "projects" else role_row(text.split(" · "), "h3")
+                out.append(head); continue
             out.append(f"<h{lvl}>{inline(text)}</h{lvl}>"); continue
         if not line.strip(): flush(); continue
+        if resume and line.startswith("Stack:"): flush()  # the stack line is its own paragraph even without a blank line
         para.append(line.strip())
     flush(); close_list(); close_table()
+    if in_entry:
+        out.append("</div>")
     return "\n".join(out)
 
 

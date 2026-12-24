@@ -67,7 +67,8 @@ and expects the same words in the same order.
 ## Limits
 
 - The line shows the order in the file. Some software sorts the text by position
-  instead, so another program can read the same PDF differently.
+  instead, so another program can read the same PDF differently. [I tried eleven
+  ways of reading on eight files](measure).
 - It finds columns by the gaps between words. An unusual layout can fool it.
 - It looks for English headings, and at the first six pages. It says so when a PDF has more.
 - Urdu, Arabic and Hebrew lines are read by position, not in the order of the file,

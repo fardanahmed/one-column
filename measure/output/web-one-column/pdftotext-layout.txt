@@ -1,0 +1,32 @@
+Alex Rivera
+
+Experience
+
+Backend Developer, Example Logistics, March 2024 to present
+Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms.
+Wrote 210 automated tests and a load test that runs before every release.
+Moved nightly batch jobs to a queue, so one failed job no longer stops the rest.
+Junior Developer, Sample Bakery, June 2022 to February 2024
+Built the order system for three shops in Python and PostgreSQL.
+Added daily backups with a restore test every month.
+
+Projects
+
+queue-lite, a small job queue on top of PostgreSQL that tries again when a job fails.
+status-page, reads health checks from a file and builds one plain HTML page.
+
+Contact
+
+alex.rivera@example.com
+Springfield, open to remote work
+
+Skills
+
+Python, Go and TypeScript
+PostgreSQL and Redis
+Docker, GitHub Actions
+
+Education
+
+BSc Computer Science, Example State University, 2024
+

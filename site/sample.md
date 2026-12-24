@@ -1,7 +1,6 @@
-<!-- layout: resume -->
 # Alex Rivera
 
-Springfield · alex.rivera@example.com · [github.com/example](https://github.com/example)
+Springfield · alex.rivera@example.com · +1 555 0100 · github.com/example
 
 Backend developer: Python, Go, PostgreSQL · BSc Computer Science 2024
 

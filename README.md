@@ -1,62 +1,77 @@
-# md-resume-pdf
+# One Column
 
-Write your resume in Markdown. Get a clean, readable PDF.
+See the order in which software reads your resume, and write one that reads straight down.
 
-One Python file, no packages to install. It uses the Edge or Chrome you already have to print the PDF.
+**[Try it](https://fardanahmed.github.io/one-column/)** (free, no account)
 
-![Sample resume](docs/sample-resume.png)
+![A two-column resume with an orange line that jumps from the left column to the right, then zigzags](site/og.png)
 
-## Use it
+Job sites and hiring software take the text out of your PDF in some order. In a
+one-column resume that order is simple. In two columns it jumps, and words from
+both sides can end up in one sentence. You can't see that when you look at the
+PDF, so this page draws it.
 
-```
-python render.py examples/sample-resume.md resume.pdf
-```
+## What it does
 
-It writes `resume.pdf` and the `resume.html` it printed from.
+- **Check a PDF.** It draws a line through the text in the order it is stored,
+  shows the text that comes out, and lists what to fix.
+- **Write a resume.** Plain text on one side, the finished page on the other.
+  "Save as PDF" uses your browser's own print window.
+- **Keep it private.** There is no server. The page's security policy also stops
+  it from sending anything anywhere, and a test checks that.
 
-Put this as the first line of the file to get the resume layout:
+It gives no score. Nobody outside a company knows how its software ranks people.
 
-```
-<!-- layout: resume -->
-```
+## What it looks for
 
-Without that line you get a plain document: headings, lists, tables, links. That is handy for plans and notes.
+| In any PDF | In a resume written here |
+|---|---|
+| jumps back up the page | jobs without dates |
+| lines that run across two columns | jobs that end before they start |
+| icons that come out as nonsense | jobs that are not newest first |
+| no text at all (a scan) | bullets longer than two lines |
+| missing email, phone or usual headings | text that is not filled in yet |
 
-## What the resume layout does
+## How it works
 
-- Big name, then one headline line, then a short summary.
-- Each job on one line: bold title, company, and the dates on the right.
-- Projects with their repo link on the right.
-- Skills as short labelled rows.
-- A heading never ends a page on its own.
-- One column, real text and real links, so applicant-tracking systems read it in order.
+Plain HTML, CSS and JavaScript. Nothing is compiled.
 
-[LAYOUT.md](LAYOUT.md) shows which Markdown makes which part.
+- `site/resume.js` turns the text into HTML and finds the problems. No browser needed.
+- `site/pdf.js` reads a PDF with [PDF.js](https://mozilla.github.io/pdf.js/) and works out lines, columns and jumps.
+- `site/app.js` is the page. The preview is one long text in CSS columns, each as
+  wide as a printed page, so the browser splits the pages for me.
 
-## Needs
+## Run it
 
-- Python 3.9 or newer.
-- Microsoft Edge or Google Chrome (or Chromium). The script finds the usual install paths. If yours is somewhere else, set `RENDER_BROWSER` to its full path.
+You need Node.js 22 or newer.
 
-## Check the output
-
-Open the PDF and look at it. Then copy the text out and make sure it reads top to bottom:
-
-```
-pdftotext -raw resume.pdf -
+```bash
+git clone https://github.com/fardanahmed/one-column.git
+cd one-column
+npm install
+npm start          # http://localhost:4173
 ```
 
 ## Tests
 
+```bash
+npm test                          # 15 tests of the rules
+npx playwright install chromium   # once
+npm run test:browser              # 8 tests in a real browser
 ```
-python -m unittest discover tests
-```
+
+The one I care about most writes a resume, saves it as a PDF, reads that PDF back
+and expects the same words in the same order.
 
 ## Limits
 
-- A small Markdown subset: `#` to `###` headings, `-` and `1.` lists, tables, bold, code, links. No nested lists.
-- A4 paper.
+- The line shows the order in the file. Some software sorts the text by position
+  instead, so another program can read the same PDF differently.
+- It finds columns by the gaps between words. An unusual layout can fool it.
+- It looks for English headings, and at the first six pages.
+- Made for A4 paper, and tested in Chrome.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. The page also carries [PDF.js](https://github.com/mozilla/pdf.js) (Apache 2.0)
+and the font [Carlito](https://fontsource.org/fonts/carlito) (OFL 1.1).

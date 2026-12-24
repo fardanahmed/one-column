@@ -1,0 +1,24 @@
+{
+  "name": "one-column",
+  "version": "1.0.0",
+  "private": true,
+  "description": "See the order in which software reads your resume, and write one that reads straight down.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "example": "node examples/make.js",
+    "start": "npm run build && npx http-server dist -c-1 -p 4173",
+    "test": "node --test \"tests/*.test.js\"",
+    "test:browser": "npm run build && playwright test"
+  },
+  "dependencies": {
+    "@fontsource/carlito": "^5.3.1",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "http-server": "^14.1.1"
+  }
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <title>A resume that is hard to read for software</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    body { margin: 0; font: 10pt/1.45 Arial, sans-serif; color: #222; }
+    .paper { display: grid; grid-template-columns: 68mm 1fr; height: 297mm; }
+    aside { padding: 14mm 8mm; background: #26394d; color: #fff; }
+    main { padding: 14mm 10mm; }
+    h1 { margin: 0; font-size: 24pt; line-height: 1.1; }
+    h2 { margin: 7mm 0 2mm; font-size: 12pt; }
+    p, ul { margin: 0 0 2.5mm; }
+    ul { padding-left: 4mm; }
+    table { width: 100%; border-spacing: 0; }
+    td { width: 50%; padding: 0 4mm 1mm 0; vertical-align: top; }
+    i { font: 11pt Wingdings; } /* An icon font: software sees odd characters, not icons. */
+  </style>
+  <div class="paper">
+    <aside>
+      <h1>Alex Rivera</h1>
+      <p>Backend developer</p>
+      <h2>Get in touch</h2>
+      <p><i>&#xF02A;</i> alex.rivera@example.com</p>
+      <p><i>&#xF04F;</i> Springfield</p>
+      <h2>What I know</h2>
+      <p>Python <i>&#xF06C;&#xF06C;&#xF06C;&#xF06C;</i></p>
+      <p>Go <i>&#xF06C;&#xF06C;&#xF06C;</i></p>
+      <p>PostgreSQL <i>&#xF06C;&#xF06C;&#xF06C;&#xF06C;</i></p>
+      <h2>Education</h2>
+      <p>BSc Computer Science<br />Example State University<br />2024</p>
+    </aside>
+    <main>
+      <h2 style="margin-top: 0">My journey</h2>
+      <p><b>Backend Developer</b><br />Example Logistics, March 2024 to present</p>
+      <ul>
+        <li>Built the parcel-tracking API in Go. Answers came back in 120 ms instead of 480 ms.</li>
+        <li>Wrote 210 automated tests and a load test that runs before every release.</li>
+        <li>Moved nightly batch jobs to a queue, so one failed job no longer stops the rest.</li>
+      </ul>
+      <p><b>Junior Developer</b><br />Sample Bakery Co, June 2022 to February 2024</p>
+      <ul>
+        <li>Built the order system for three shops in Python and PostgreSQL.</li>
+        <li>Added daily backups with a monthly restore test.</li>
+      </ul>
+      <h2>Things I made</h2>
+      <table>
+        <tr><td><b>queue-lite, a small job queue</b></td><td><b>status-page, a page of checks</b></td></tr>
+        <tr><td>Runs on top of PostgreSQL and</td><td>Reads health checks from a file</td></tr>
+        <tr><td>tries again when a job fails,</td><td>and builds one plain HTML page,</td></tr>
+        <tr><td>with a table for the lost ones.</td><td>new again after every single push.</td></tr>
+      </table>
+    </main>
+  </div>
+</html>

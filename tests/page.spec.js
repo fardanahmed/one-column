@@ -88,3 +88,20 @@ test('no accessibility problems, and it fits every width', async ({ page }) => {
     }
   }
 });
+
+test('nothing jumps while the page loads', async ({ page }) => {
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.addInitScript(() => {
+      window.moved = 0;
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) window.moved += entry.value;
+      }).observe({ type: 'layout-shift', buffered: true });
+    });
+    await page.reload();
+    await expect(page.locator('.page')).toHaveCount(1);
+    await expect(verdict(page)).not.toBeEmpty();
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => window.moved), `at ${width}`).toBeLessThan(0.05);
+  }
+});

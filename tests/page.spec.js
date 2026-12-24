@@ -79,6 +79,22 @@ test('an Urdu PDF reads in the right order', async ({ page, context }) => {
   await expect(page.locator('#read')).toHaveText(text.join('\n'), { useInnerText: false });
 });
 
+test('joined Arabic letters keep their order in a PDF of an office program', async ({ page }) => {
+  // One shape stands for two letters there: A is لا, B is ہ, C is و, D is ر.
+  const map = '/CIDInit /ProcSet findresource begin begincmap 1 begincodespacerange <00> <FF> endcodespacerange 4 beginbfchar <41> <06440627> <42> <06C1> <43> <0648> <44> <0631> endbfchar endcmap end';
+  const draw = 'BT /F 20 Tf 100 700 Td (DCBA) Tj ET';
+  const pdf = `%PDF-1.4
+1 0 obj <</Type/Catalog/Pages 2 0 R>> endobj
+2 0 obj <</Type/Pages/Kids[3 0 R]/Count 1>> endobj
+3 0 obj <</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R/Resources<</Font<</F 5 0 R>>>>>> endobj
+4 0 obj <</Length ${draw.length}>> stream\n${draw}\nendstream endobj
+5 0 obj <</Type/Font/Subtype/Type1/BaseFont/Helvetica/ToUnicode 6 0 R>> endobj
+6 0 obj <</Length ${map.length}>> stream\n${map}\nendstream endobj
+trailer <</Root 1 0 R>>`;
+  await page.setInputFiles('#file', pdfFile(Buffer.from(pdf)));
+  await expect(page.locator('#read')).toHaveText('لاہور', { useInnerText: false });
+});
+
 test('a browser without the newest functions can read a PDF', async ({ page }) => {
   // Taken away on the page and in the worker, as in a browser that nobody has updated.
   const old = 'for (const kind of [Map, WeakMap]) { delete kind.prototype.getOrInsert; delete kind.prototype.getOrInsertComputed; } delete Math.sumPrecise; delete Uint8Array.prototype.toHex; delete Uint8Array.fromBase64;\n';

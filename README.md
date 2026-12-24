@@ -56,9 +56,9 @@ npm start          # http://localhost:4173
 ## Tests
 
 ```bash
-npm test                          # 24 tests of the rules
+npm test                          # 25 tests of the rules
 npx playwright install chromium   # once
-npm run test:browser              # 14 tests in a real browser
+npm run test:browser              # 15 tests in a real browser
 ```
 
 The one I care about most writes a resume, saves it as a PDF, reads that PDF back
@@ -71,7 +71,8 @@ and expects the same words in the same order.
 - It finds columns by the gaps between words. An unusual layout can fool it.
 - It looks for English headings, and at the first six pages. It says so when a PDF has more.
 - Urdu, Arabic and Hebrew lines are read by position, not in the order of the file,
-  because programs store them from either side.
+  because programs store them from either side. A letter that a program borrows from
+  a second font can still end up in the wrong place.
 - Made for A4 paper. The tests run in Chrome. I tried the same files by hand in
   Firefox and in WebKit, the engine of Safari.
 

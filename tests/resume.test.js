@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { contentOf } from '../site/file.js';
-import { linesOf, problemsOf } from '../site/pdf.js';
+import { keepJoined, linesOf, problemsOf } from '../site/pdf.js';
 import { check, checkText, parse, range, render } from '../site/resume.js';
 
 const sample = readFileSync(new URL('../site/sample.md', import.meta.url), 'utf8');
@@ -173,4 +173,15 @@ test('text is read in the way it was written', () => {
   assert.equal(contentOf(new TextEncoder().encode('# Zoë ثنا')).text, '# Zoë ثنا');
   assert.equal(contentOf(bytes('# Zo\xEB \x96 M\xFCller')).text, '# Zoë – Müller');
   assert.equal(contentOf(bytes('\xFF\xFE#\0 \0Z\0o\0\xEB\0')).text, '# Zoë');
+});
+
+test('pdf: the letters of a joined shape keep their order, and a real "ال" stays', () => {
+  const turned = (glyphs) => [...glyphs.join('')].reverse().join(''); // What PDF.js makes of them.
+  for (const glyphs of [['ر', 'و', ' ', 'لا'], ['ل', 'ا', 'لا', 'ا'], [' ', 'لا', ' ', 'ل', 'ا'], ['ل', 'ا']]) {
+    assert.deepEqual(keepJoined(['Sana', turned(glyphs), 'ہ'], ['S', 'a', 'n', 'a', ...glyphs, 'ہ']), ['Sana', glyphs.toReversed().join(''), 'ہ']);
+  }
+  // Out of step, so nothing is touched any more. Numbers are not turned round, and fi is no Arabic.
+  assert.deepEqual(keepJoined(['ab', 'ال'], ['a', 'x', 'لا']), ['ab', 'ال']);
+  assert.deepEqual(keepJoined(['ال 12'], ['1', '2', 'لا']), ['ال 12']);
+  assert.deepEqual(keepJoined(['certified'], ['certi', 'fi', 'ed']), ['certified']);
 });

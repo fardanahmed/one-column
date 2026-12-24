@@ -86,6 +86,33 @@ export function linesOf(items) {
   });
 }
 
+/**
+ * PDF.js turns Arabic text round letter by letter, and swaps the letters of a joined shape such as لا with that.
+ * `glyphs` are the shapes on the page in the order of the file, each with its letters. They show where that happened.
+ */
+export function keepJoined(texts, glyphs) {
+  const bare = (text) => text.replace(/[\s<>]/g, '');
+  const letters = (text) => [...bare(text)].sort().join('');
+  const queue = glyphs.map(bare).filter(Boolean);
+  let lost = false;
+  return texts.map((text) => {
+    const own = [];
+    for (let left = bare(text).length; left > 0 && queue.length; left -= own.at(-1).length) own.push(queue.shift());
+    // Out of step with the page: from here on the text stays as it is.
+    lost ||= letters(own.join('')) !== letters(text);
+    if (lost || !own.some((glyph) => glyph.length > 1 && amount(glyph, RIGHT_TO_LEFT))) return text;
+    let end = text.length;
+    let fixed = '';
+    for (const glyph of own) {
+      for (; /\s/.test(text[end - 1]); end--) fixed = text[end - 1] + fixed;
+      if (text.slice(end - glyph.length, end) !== [...glyph].reverse().join('')) return text;
+      fixed = glyph + fixed;
+      end -= glyph.length;
+    }
+    return text.slice(0, end) + fixed;
+  });
+}
+
 /** `marks`: what else is on each page. Nothing, a picture, form fields, and how high it is. */
 export function problemsOf(pages, count, marks = []) {
   const texts = pages.map((lines) => lines.map((line) => line.text).join('\n'));
@@ -144,14 +171,17 @@ export async function readPdf(pdfjs, data) {
   for (let n = 1; n <= Math.min(pdf.numPages, MAX_PAGES); n++) {
     const page = await pdf.getPage(n);
     const view = page.getViewport({ scale: 794 / page.getViewport({ scale: 1 }).width });
-    const { items } = await page.getTextContent();
+    // Joined letters are taken apart after PDF.js has turned the text round. Before that, their letters would swap.
+    const { items } = await page.getTextContent({ disableNormalization: true });
+    const { fnArray, argsArray } = await page.getOperatorList();
+    const glyphs = argsArray.flatMap((args, i) => (fnArray[i] === pdfjs.OPS.showText ? args[0].flatMap((shape) => shape?.unicode ?? []) : []));
+    const texts = keepJoined(items.map((item) => item.str), glyphs);
     const lines = linesOf(
       items
-        .filter((item) => item.str)
-        .map((item) => {
+        .map((item, i) => {
           const [x, y] = view.convertToViewportPoint(item.transform[4], item.transform[5]);
           const size = Math.hypot(item.transform[2], item.transform[3]) * view.scale;
-          return { text: item.str, x, y, size, width: item.width * view.scale };
+          return { text: pdfjs.normalizeUnicode(texts[i]), x, y, size, width: item.width * view.scale };
         }),
     );
     const canvas = document.createElement('canvas');
@@ -161,7 +191,6 @@ export async function readPdf(pdfjs, data) {
     canvas.height = view.height * sharp;
     await page.render({ canvas, viewport: view, transform: [sharp, 0, 0, sharp, 0, 0] }).promise;
     pages.push({ canvas, lines, width: view.width, height: view.height });
-    const { fnArray } = await page.getOperatorList();
     const fields = await page.getAnnotations();
     marks.push({
       picture: fnArray.some((op) => pictures.includes(op)),

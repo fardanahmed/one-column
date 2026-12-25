@@ -38,4 +38,4 @@ Stack: Go, GitHub Actions
 **Languages:** Python, Go, SQL · **Data:** PostgreSQL, Redis · **Tools:** Docker, GitHub Actions, pytest
 
 ## Education
-**BSc Computer Science** · Example State University · GPA 3.4/4.0 · graduated May 2024
+**BSc Computer Science, GPA 3.4/4.0** · Example State University · graduated May 2024

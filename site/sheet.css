@@ -22,10 +22,11 @@
 .sheet h2 { margin: 6mm 0 2.4mm; padding-bottom: 1mm; border-bottom: 0.6pt solid #b9c6ce; break-after: avoid; color: #1f4e63; font-size: 12pt; }
 .sheet .entry { break-inside: avoid; }
 .sheet .entry + .entry { margin-top: 3.8mm; }
-.sheet .row { display: flex; align-items: baseline; gap: 4mm; margin-bottom: 1mm; break-after: avoid; font-size: 10.5pt; font-weight: 400; }
+.sheet .row { display: flex; align-items: baseline; gap: 4mm; break-after: avoid; font-size: 10.5pt; font-weight: 400; }
 .sheet .what { flex: 1; min-width: 0; }
 .sheet .title { font-size: 11pt; font-weight: 700; }
 .sheet .when { max-width: 60%; color: #4a525a; font-size: 10pt; }
+.sheet .org { color: #4a525a; }
 .sheet .stack { color: #5d666e; font-size: 9.6pt; }
 .sheet p + ul { margin-top: 1mm; }
 .sheet ul { list-style: none; }

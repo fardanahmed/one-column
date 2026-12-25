@@ -32,8 +32,9 @@ function pieces(row) {
     if (last && gap > -last.size && gap < last.size * 2.5) {
       line.at(-1).text += (gap > last.size * 0.15 ? ' ' : '') + item.text;
     } else if (gap > 0) line.push({ text: item.text, x: item.x });
-    else lines.push([{ text: item.text, x: item.x }]);
+    else lines.push([{ text: item.text, x: item.x, y: item.y, size: item.size }]); // Small words can stand close under big ones.
     last = { ...item, end: item.x + item.width };
+    lines.at(-1).at(-1).end = last.end;
   }
   return lines;
 }
@@ -67,7 +68,9 @@ function piecesFromRight(row, pageFromRight) {
     });
     if (pageFromRight) runs.reverse();
     const text = runs.map(({ way, items }) => textOf(way ? items.toReversed() : items)).join('');
-    return { text: text.trim(), x: pageFromRight ? part.at(-1).x + part.at(-1).width : part[0].x };
+    const edges = [part[0].x, part.at(-1).x + part.at(-1).width];
+    const [x, end] = pageFromRight ? edges.reverse() : edges;
+    return { text: text.trim(), x, end };
   });
   return [pageFromRight ? found.reverse() : found];
 }
@@ -83,7 +86,7 @@ export function linesOf(items) {
       // A date or an address on the right belongs to its line. A long text there is another column.
       const split = parts.length > 1 && parts.every(({ text }) => text.length >= 20 && !SIDE_NOTE.test(text));
       if (split) return parts.map((part, i) => ({ ...line, ...part, across: i > 0 }));
-      return [{ ...line, text: parts.map(({ text }) => text).join('  '), x: parts[0].x }];
+      return [{ ...line, ...parts[0], text: parts.map(({ text }) => text).join('  '), end: parts.at(-1).end }];
     });
   });
 }

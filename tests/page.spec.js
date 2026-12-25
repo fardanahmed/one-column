@@ -1,13 +1,13 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 
 const SAMPLE = 'examples/two-columns.pdf';
 const verdict = (page) => page.locator('#verdict');
 const problems = (page) => page.locator('#problems li');
 const papers = (page) => page.locator('.tool .paper');
-/** The points of the reading lines, each as [x, y]. */
-const lines = (page, where) => page.locator(`${where} .go`).evaluateAll((paths) => paths.map((path) => path.getAttribute('d').slice(1).split('L').map((point) => point.split(' ').map(Number))));
+/** The places of the reading lines beside each line of text, as [x, y]. Corners on the way there stand before them. */
+const lines = (page, where) => page.locator(`${where} .go`).evaluateAll((paths) => paths.map((path) => path.getAttribute('d').slice(1).split('L').map((part) => part.split(' ').slice(-2).map(Number))));
 const pdfFile = (buffer) => ({ name: 'resume.pdf', mimeType: 'application/pdf', buffer });
 const textFile = (text) => ({ name: 'cv.md', mimeType: 'text/markdown', buffer: Buffer.from(text) });
 
@@ -83,15 +83,17 @@ test('every finding shows the words it is about, and the text marks what stood i
   marked.forEach(([line, mark], i) => expect(mark, line).toBe(points[i][0] > 400 ? line : line.startsWith('Runs on top') ? 'Reads health checks from a file' : undefined));
 });
 
-/** The last line of text that can be seen, how far the arrow and the end of the drawn line are from the start of that line, and where the arrow points. */
+/** The last line of text that can be seen, how far the arrow is from the start of that line and from the end of what is drawn, and how far it is turned from its way. */
 const along = (page) => page.evaluate(() => {
   const foot = document.querySelector('.window').getBoundingClientRect().bottom + 1;
   const last = [...document.querySelectorAll('#got span')].findLastIndex((text) => text.getBoundingClientRect().bottom <= foot);
   const path = document.querySelector('.tool .go');
-  const [x, y] = path.getAttribute('d').slice(1).split('L')[last].split(' ').map(Number);
+  const [x, y] = path.getAttribute('d').slice(1).split('L')[last].split(' ').slice(-2).map(Number);
   const { a, b, e, f } = new DOMMatrix(getComputedStyle(document.querySelector('.tool .tip')).transform);
-  const end = path.getPointAtLength(path.getTotalLength() * (1 - parseFloat(getComputedStyle(path).strokeDashoffset)));
-  return { last, away: Math.round(Math.hypot(e - x, f - y) + Math.hypot(end.x - x, end.y - y)), turn: Math.atan2(b, a) };
+  const drawn = path.getTotalLength() * (1 - parseFloat(getComputedStyle(path).strokeDashoffset));
+  const [back, end, on] = [-1, 0, 1].map((step) => path.getPointAtLength(drawn + step));
+  const turn = Math.atan2(b, a) - Math.atan2(on.y - back.y, on.x - back.x);
+  return { last, away: Math.round(Math.hypot(e - x, f - y)), apart: Math.round(Math.hypot(end.x - e, end.y - f)), turned: Math.abs(Math.sin(turn / 2)) };
 });
 
 test('the arrow runs along the line of the sample, and the text comes out beside it', async ({ page }) => {
@@ -144,13 +146,14 @@ test('with the keyboard the arrow goes from line to line, and the slider says th
   await slider.press('Tab');
   await expect(slider).not.toBeFocused();
   // From column to column it takes longer, and points to where it goes.
-  for (const [i, [x, y]] of points.entries()) {
+  for (const [i, [x]] of points.entries()) {
     if (!i) continue;
     const crosses = Math.abs(x - points[i - 1][0]) > 100;
     expect(values[i] - values[i - 1] > 30, texts[i]).toBe(crosses);
     if (!crosses) continue;
     await slider.fill(String(Math.round((values[i] + values[i - 1]) / 2)));
-    expect((await along(page)).turn, texts[i]).toBeCloseTo(Math.atan2(y - points[i - 1][1], x - points[i - 1][0]), 3);
+    const { apart, turned } = await along(page);
+    expect([apart, turned < 0.02], texts[i]).toEqual([0, true]);
   }
 });
 
@@ -266,17 +269,46 @@ test('the number of a problem is on the line, where the problem is', async ({ pa
   await page.setInputFiles('#file', SAMPLE);
   await expect(verdict(page)).toHaveText('Your PDF: 5 things to look at');
   await expect(problems(page)).toHaveText([/^1The line jumps/, /^27 lines run/, /^315 characters/, /^No phone/, /^No heading/]);
-  const [points] = await lines(page, '.tool .paper');
-  const marks = await page.locator('.tool .mark').evaluateAll((all) => all.map((mark) => [mark.textContent, ...mark.getAttribute('transform').match(/[\d.]+/g).map(Number)]));
-  const step = (found) => points.findIndex((point, i) => i && found(points[i - 1], point));
-  const between = (i) => [0, 1].map((axis) => (points[i - 1][axis] + points[i][axis]) / 2);
-  const icon = (await page.locator('#read').textContent()).split('\n').findIndex((line) => /[\uE000-\uF8FF]/.test(line));
-  const places = [between(step((a, b) => b[1] < a[1] - 100)), between(step((a, b) => b[1] === a[1])), points[icon]];
-  expect(marks.map(([number]) => number)).toEqual(['1', '2', '3']);
-  marks.forEach(([, x, y], i) => {
-    expect(x).toBeCloseTo(places[i][0], 0);
-    expect(y).toBeCloseTo(places[i][1], 0);
-  });
+  // For every number: the line of text it is on the way to, and how far it is from the drawn line.
+  const marks = await page.locator('.tool .mark').evaluateAll((all) => all.map((mark) => {
+    const [x, y] = mark.getAttribute('transform').match(/[\d.]+/g).map(Number);
+    const parts = document.querySelector('.tool .go').getAttribute('d').slice(1).split('L').map((part) => part.match(/\S+ \S+/g).map((point) => point.split(' ').map(Number)));
+    const ways = parts.map((part, i) => [...(i ? [parts[i - 1].at(-1)] : []), ...part]).map((points) => {
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', `M${points.join('L')}`);
+      return Math.min(...Array.from({ length: path.getTotalLength() + 1 }, (_, at) => { const point = path.getPointAtLength(at); return Math.hypot(point.x - x, point.y - y); }));
+    });
+    return [mark.textContent, ways.findIndex((away) => away < 1), x];
+  }));
+  const texts = (await page.locator('#read').textContent()).split('\n');
+  expect(marks.map(([number, line]) => [number, texts[line]])).toEqual([['1', 'My journey'], ['2', 'status-page, a page of checks'], ['3', expect.stringContaining('alex.rivera@')]]);
+  // The first two stand in the gap between two columns, not on words.
+  expect(marks[0][2]).toBeGreaterThan(255);
+  expect(marks[0][2]).toBeLessThan(281);
+  expect(marks[1][2]).toBeGreaterThan(486);
+  expect(marks[1][2]).toBeLessThan(526);
+});
+
+test('the line never runs through a word', async ({ page }) => {
+  const files = ['measure/files', 'measure/latex/files'].flatMap((folder) => readdirSync(folder).map((name) => `${folder}/${name}`));
+  expect(files.length).toBeGreaterThan(20);
+  for (const file of [SAMPLE, ...files]) {
+    const crossed = await page.evaluate(async (data) => {
+      const [{ loadPdfjs, readPdf }, { wayThrough }] = await Promise.all([import('./pdf.js'), import('./way.js')]);
+      const { pages } = await readPdf(await loadPdfjs(), Uint8Array.from(atob(data), (letter) => letter.charCodeAt(0)));
+      return pages.flatMap(({ lines, width }) => {
+        const points = wayThrough(lines, width).flat();
+        return points.slice(1).flatMap(([x, y], i) => {
+          const [fromX, fromY] = points[i];
+          const steps = Math.ceil(Math.hypot(x - fromX, y - fromY));
+          const on = Array.from({ length: steps + 1 }, (_, step) => [fromX + ((x - fromX) * step) / steps, fromY + ((y - fromY) * step) / steps]);
+          // From what the letters stand on to the top of the small ones.
+          return lines.filter((line) => on.some(([px, py]) => px > Math.min(line.x, line.end) + 1 && px < Math.max(line.x, line.end) - 1 && py > line.y - line.size * 0.5 && py < line.y));
+        });
+      }).map(({ text }) => text);
+    }, readFileSync(file).toString('base64'));
+    expect(crossed, file).toEqual([]);
+  }
 });
 
 test('a second PDF replaces the numbers of the first, each on its own page', async ({ page }) => {

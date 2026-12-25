@@ -119,7 +119,10 @@ test('with the keyboard the arrow goes from line to line, and the slider says th
   const slider = page.locator('#along');
   const texts = await page.locator('#got span').allTextContents();
   const [points] = await lines(page, '.tool .paper');
+  // Pressed before the run has begun, it stays at the first line.
+  await page.reload();
   await slider.press('Home');
+  await page.waitForTimeout(600);
   const values = [];
   for (const [i, text] of texts.entries()) {
     if (i) await slider.press('ArrowRight');

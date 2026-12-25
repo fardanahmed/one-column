@@ -146,11 +146,13 @@ function holdAt(part) {
 
 $('along').oninput = ({ target }) => holdAt(target.value / 1000);
 // An arrow key goes one line on or back. By itself it would go a thousandth, too little to see.
+// Home is here because it changes nothing in a slider at 0, so the run would go on.
 $('along').onkeydown = (event) => {
-  const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
-  if (!step || event.altKey || event.ctrlKey || event.metaKey) return;
+  const now = lineNow();
+  const line = { ArrowRight: now + 1, ArrowUp: now + 1, ArrowLeft: now - 1, ArrowDown: now - 1, Home: 0 }[event.key];
+  if (line === undefined || event.altKey || event.ctrlKey || event.metaKey) return;
   event.preventDefault();
-  holdAt(stops[lineNow() + step] ?? progress());
+  holdAt(stops[line] ?? progress());
 };
 
 /** What is written here, also for the printer, which may be asked at any time. */

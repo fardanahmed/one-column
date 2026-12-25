@@ -58,7 +58,7 @@ npm start          # http://localhost:4173
 ```bash
 npm test                          # 25 tests of the rules
 npx playwright install chromium   # once
-npm run test:browser              # 15 tests in a real browser
+npm run test:browser              # 17 tests in a real browser
 ```
 
 The one I care about most writes a resume, saves it as a PDF, reads that PDF back

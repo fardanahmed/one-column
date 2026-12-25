@@ -128,6 +128,7 @@ function mode(next) {
 
 async function showPdf(load, title) {
   const turn = ++opened;
+  showing = 'pdf';
   report('Reading the PDF', [], '');
   let loaded;
   try {
@@ -223,7 +224,9 @@ $('download').onclick = () => {
 };
 
 new ResizeObserver(fit).observe(pages.parentElement);
-$('text').value = store.read() ?? (await fetch('sample.md').then((sample) => sample.text(), () => ''));
+const start = store.read() ?? (await fetch('sample.md').then((sample) => sample.text(), () => ''));
+// On a slow line someone may have written or opened something by now.
+$('text').value ||= start;
 // Without the font the page still works, in another one.
 await Promise.allSettled([document.fonts.load('16px Carlito'), document.fonts.load('bold 16px Carlito')]);
-back();
+if (showing === 'mine') back();

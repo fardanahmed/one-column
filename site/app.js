@@ -119,8 +119,8 @@ function readAlong() {
 
 /** Where the text stands when the arrow is at each line. In another width its lines break in other places. */
 function textFrames() {
-  const height = $('got').offsetHeight;
-  return [...$('got').children].map((line, i) => ({ offset: stops[i], translate: `0 ${100 - ((line.offsetTop + line.offsetHeight) / height) * 100}%` }));
+  const { bottom, height } = $('got').getBoundingClientRect();
+  return [...$('got').children].map((line, i) => ({ offset: stops[i], translate: `0 ${((bottom - line.getBoundingClientRect().bottom) / height) * 100}%` }));
 }
 new ResizeObserver(() => along[2]?.effect.setKeyframes(textFrames())).observe($('got'));
 

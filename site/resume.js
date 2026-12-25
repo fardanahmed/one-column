@@ -87,7 +87,8 @@ function row(parts, tag) {
   const [title, ...more] = rest;
   const extra = more.length ? ` <span class="org">· ${inline(more.join(' · '))}</span>` : '';
   const end = right ? ` <span class="when">${right}</span>` : '';
-  return `<${tag} class="row"><span class="what"><span class="title">${inline(title.replace(/^\*\*(.+)\*\*$/, '$1'))}</span>${extra}</span>${end}</${tag}>`;
+  const what = `<span class="title">${inline(title.replace(/^\*\*(.+)\*\*$/, '$1'))}</span>${extra}`;
+  return `<${tag} class="row"><span class="what">${what}</span>${end}</${tag}>`;
 }
 
 function blocks(list, kind) {
@@ -157,8 +158,8 @@ export function checkText(text, pages) {
 }
 
 export function check(resume, text, pages) {
-  const problems = checkText(text, pages);
-  if (!resume.name) problems.unshift('No name. Start the first line with # and your name.');
+  const problems = resume.name ? [] : ['No name. Start the first line with # and your name.'];
+  problems.push(...checkText(text, pages));
   const jobs = resume.sections.filter(({ kind }) => kind === 'experience').flatMap(({ blocks: list }) => list.filter(({ parts }) => parts));
   const dated = [];
   for (const { parts } of jobs) {

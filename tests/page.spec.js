@@ -4,6 +4,15 @@ import { expect, test } from '@playwright/test';
 const verdict = (page) => page.locator('#verdict');
 const problems = (page) => page.locator('#problems li');
 const pdfFile = (buffer) => ({ name: 'resume.pdf', mimeType: 'application/pdf', buffer });
+const textFile = (text) => ({ name: 'cv.md', mimeType: 'text/markdown', buffer: Buffer.from(text) });
+
+/** Keeps a request waiting until the returned function is called. */
+async function hold(page, address) {
+  let letGo;
+  const waiting = new Promise((done) => (letGo = done));
+  await page.route(address, async (route) => { await waiting; await route.continue(); });
+  return letGo;
+}
 
 test.beforeEach(async ({ page }) => {
   page.on('pageerror', (error) => { throw error; });
@@ -39,9 +48,16 @@ test('the bad example: jumps, mixed columns, icons, headings', async ({ page }) 
 });
 
 test('a broken file is explained and the resume stays', async ({ page }) => {
+  const locked = `%PDF-1.4
+1 0 obj <</Type/Catalog/Pages 2 0 R>> endobj
+2 0 obj <</Type/Pages/Kids[3 0 R]/Count 1>> endobj
+3 0 obj <</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]>> endobj
+4 0 obj <</Filter/Standard/V 1/R 2/P -4/O<${'41'.repeat(32)}>/U<${'42'.repeat(32)}>>> endobj
+trailer <</Root 1 0 R/Encrypt 4 0 R/ID[<41><41>]>>`;
   const cases = [
     ['not a pdf', 'This is not a PDF, whatever its name says. Download or save it again.'],
     ['%PDF-1.7 and then nothing', 'This PDF is damaged or not complete. Download or save it again.'],
+    [locked, 'This PDF has a password. Save a copy without one first.'],
     ['PK\x03\x04', 'This is a Word file or something like it. Save it as a PDF first, then open the PDF here.'],
     ['', 'This file is empty.'],
   ];
@@ -54,6 +70,7 @@ test('a broken file is explained and the resume stays', async ({ page }) => {
   await expect(verdict(page)).toHaveText('This is a picture. Software does not read what is in it.');
   await expect(page.locator('#text')).toHaveValue(mine);
   await expect(page.locator('.page .flow')).toHaveCount(1);
+  await expect.poll(() => page.workers().length, 'readers still running').toBe(0);
 });
 
 test('a scanned page behind a page of text is named, and shown', async ({ page }) => {
@@ -110,9 +127,7 @@ test('a browser without the newest functions can read a PDF', async ({ page }) =
 
 test('a file opened before the letters have arrived is kept', async ({ page }) => {
   const early = async (open) => {
-    let arrive;
-    const later = new Promise((done) => (arrive = done));
-    await page.route(/woff2?$/, async (route) => { await later; await route.continue(); });
+    const arrive = await hold(page, /woff2?$/);
     await page.reload({ waitUntil: 'commit' });
     await expect(page.locator('#text')).toHaveValue(/Alex Rivera/);
     await open();
@@ -126,14 +141,12 @@ test('a file opened before the letters have arrived is kept', async ({ page }) =
   });
   await expect(verdict(page)).toHaveText('A bad one: 5 things to look at');
   await expect(page.locator('#back')).toBeVisible();
-  await early(() => page.setInputFiles('#file', { name: 'cv.md', mimeType: 'text/markdown', buffer: Buffer.from('# Early Bird') }));
+  await early(() => page.setInputFiles('#file', textFile('# Early Bird')));
   await expect(page.locator('.page h1')).toHaveText('Early Bird');
 });
 
 test('what is typed before the sample has arrived is kept', async ({ page }) => {
-  let arrive;
-  const later = new Promise((done) => (arrive = done));
-  await page.route('**/sample.md', async (route) => { await later; await route.continue(); });
+  const arrive = await hold(page, '**/sample.md');
   await page.reload({ waitUntil: 'commit' });
   await page.fill('#text', '# Early Bird');
   arrive();
@@ -142,21 +155,23 @@ test('what is typed before the sample has arrived is kept', async ({ page }) => 
   await expect(page.locator('#text')).toHaveValue('# Early Bird');
 });
 
-test('a reader that does not load, and a slow one, leave the resume alone', async ({ page }) => {
+test('a reader that does not load leaves the resume alone', async ({ page }) => {
   await page.route('**/vendor/pdf.min.mjs', (route) => route.abort());
   await page.click('#bad');
   await expect(verdict(page)).toHaveText('The PDF reader did not load. Check your connection and try again.');
   await expect(page.locator('.page .flow')).toHaveCount(1);
-  await page.reload();
-  await page.route('**/two-columns.pdf', async (route) => {
-    await new Promise((done) => setTimeout(done, 800));
-    await route.continue();
-  });
-  await page.unroute('**/vendor/pdf.min.mjs');
+});
+
+test('a slow PDF does not replace what was opened after it', async ({ page }) => {
+  const arrive = await hold(page, '**/two-columns.pdf');
   await page.click('#bad');
-  await page.setInputFiles('#file', { name: 'cv.md', mimeType: 'text/markdown', buffer: Buffer.from('# From a file') });
-  await page.waitForTimeout(1500);
+  await page.setInputFiles('#file', textFile('# From a file'));
   await expect(page.locator('.page h1')).toHaveText('From a file');
+  const reader = page.waitForEvent('worker');
+  arrive();
+  await (await reader).waitForEvent('close');
+  await expect(page.locator('.page h1')).toHaveText('From a file');
+  await expect(verdict(page)).toContainText('look at');
 });
 
 test('typing updates the page, and the text is there after a reload', async ({ page }) => {
@@ -167,8 +182,14 @@ test('typing updates the page, and the text is there after a reload', async ({ p
   await expect(page.locator('#text')).toHaveValue('# Grace Hopper');
 });
 
+test('a PDF opened right after a text file stays', async ({ page }) => {
+  await page.setInputFiles('#file', textFile('# From a file'));
+  await page.setInputFiles('#file', 'site/two-columns.pdf');
+  await expect(verdict(page)).toHaveText('Your PDF: 5 things to look at');
+});
+
 test('opening a text file can be undone', async ({ page }) => {
-  await page.setInputFiles('#file', { name: 'cv.md', mimeType: 'text/markdown', buffer: Buffer.from('# From a file') });
+  await page.setInputFiles('#file', textFile('# From a file'));
   await expect(page.locator('.page h1')).toHaveText('From a file');
   await page.locator('#text').press('ControlOrMeta+z');
   await expect(page.locator('.page h1')).toHaveText('Alex Rivera');

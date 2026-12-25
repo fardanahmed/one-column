@@ -75,6 +75,10 @@ test('missing contact details and headings are found', () => {
   assert.match(checkText('2019 – 2021', 1).join(), /No phone/);
 });
 
+/** A page as the reader gives it to the checker, A4 high. */
+const page = (lines, more) => ({ lines, height: 1123, ...more });
+const problemsIn = (pages, count = pages.length) => problemsOf(pages, count).problems;
+
 const piece = (text, x, y, width = text.length * 5) => ({ text, x, y, width, size: 10 });
 
 test('pdf: pieces of one line are joined, a date on the right too', () => {
@@ -86,61 +90,64 @@ test('pdf: pieces of one line are joined, a date on the right too', () => {
 test('pdf: two texts side by side are two columns', () => {
   const lines = linesOf([piece('Built the order system for three', 0, 100), piece('Wrote the tests that run each night', 300, 100)]);
   assert.equal(lines.length, 2);
-  assert.match(problemsOf([lines], 1).problems[0], /1 line runs straight across/);
+  assert.match(problemsIn([page(lines)])[0], /1 line runs straight across/);
 });
 
 test('pdf: a jump back up is found, a new page is not a jump', () => {
-  const page = (...ys) => ys.map((y) => ({ text: 'some text that is long enough', x: 0, y, size: 10 }));
-  assert.match(problemsOf([page(100, 500, 100)], 1).problems[0], /jumps back up the page once/);
-  assert.doesNotMatch(problemsOf([page(100, 500), page(100)], 2).problems.join(), /jumps/);
+  const at = (...ys) => page(ys.map((y) => ({ text: 'some text that is long enough', x: 0, y, size: 10 })));
+  assert.match(problemsIn([at(100, 500, 100)])[0], /jumps back up the page once/);
+  assert.match(problemsIn([at(100, 500, 100, 500, 100), at(100, 500, 100)])[0], /jumps back up the page 3 times/);
+  assert.doesNotMatch(problemsIn([at(100, 500), at(100)]).join(), /jumps/);
 });
 
-test('pdf: a scan has no text', () => assert.match(problemsOf([[]], 1).problems.join(), /only a picture/));
+test('pdf: a scan has no text', () => {
+  assert.deepEqual(problemsIn([page([], { picture: true })]), ['There is no text in this PDF, only a picture of text. Software reads nothing.']);
+});
 
 const words = 'Sana Malik, sana@example.com, +92 300 1234567\nExperience\nEducation\nSkills';
 const lines = (...texts) => texts.map((text, i) => ({ text, x: 0, y: 100 + i * 20, size: 10 }));
 
 test('pdf: a page that is only a picture is named, also behind pages with text', () => {
-  const scan = { picture: true };
-  assert.deepEqual(problemsOf([lines(words), lines('Scanned with an app')], 2, [{}, scan]).problems, ['Page 2 is only a picture. Software does not read what is in it.']);
-  assert.match(problemsOf([lines(words), [], []], 3, [{}, scan, scan]).problems[0], /^Pages 2 and 3 are only pictures/);
-  assert.match(problemsOf([lines('Scanned with CamScanner'), lines('Scanned with CamScanner')], 2, [scan, scan]).problems.join(), /^There is no text in this PDF, only a picture of text/);
-  assert.deepEqual(problemsOf([lines(words), lines('References on request')], 2, [{}, {}]).problems, []);
-  assert.deepEqual(problemsOf([lines(words)], 1, [scan]).problems, []); // A photo beside the text.
+  const text = page(lines(words));
+  const scan = (...marks) => page(lines(...marks), { picture: true });
+  assert.deepEqual(problemsIn([text, scan('Scanned with an app')]), ['Page 2 is only a picture. Software does not read what is in it.']);
+  assert.match(problemsIn([text, scan(), scan(), scan()])[0], /^Pages 2, 3 and 4 are only pictures/);
+  assert.match(problemsIn([scan('Scanned with CamScanner'), scan('Scanned with CamScanner')]).join(), /^There is no text in this PDF, only a picture of text/);
+  assert.deepEqual(problemsIn([text, page(lines('References on request'))]), []);
+  assert.deepEqual(problemsIn([scan(words)]), []); // A photo beside the text.
 });
 
 test('pdf: an empty one and a form are not called a picture', () => {
-  assert.deepEqual(problemsOf([[]], 1, [{ empty: true }]).problems, ['This PDF is empty.']);
-  assert.deepEqual(problemsOf([], 0).problems, ['This PDF is empty.']);
-  assert.match(problemsOf([[]], 1, [{}]).problems.join(), /only a picture of text/); // Letters drawn as shapes.
-  assert.match(problemsOf([lines('Sana Malik')], 1, [{}]).problems.join(), /^There is hardly any text/);
-  assert.match(problemsOf([lines('Name', 'Email')], 1, [{ form: true }]).problems.join(), /^What you typed is in form fields/);
-  assert.match(problemsOf([lines(words)], 1, [{ form: true }]).problems.join(), /^What you typed is in form fields/);
+  assert.deepEqual(problemsIn([page([], { empty: true })]), ['This PDF is empty.']);
+  assert.match(problemsIn([page([])]).join(), /only a picture of text/); // Letters drawn as shapes.
+  assert.match(problemsIn([page(lines('Sana Malik'))]).join(), /^There is hardly any text/);
+  assert.match(problemsIn([page(lines('Name', 'Email'), { form: true })]).join(), /^What you typed is in form fields[^,]*,[^,]*$/);
+  assert.match(problemsIn([page(lines(words), { form: true })]).join(), /^What you typed is in form fields/);
 });
 
 test('pdf: lost letters are nonsense, a normal bullet is not', () => {
-  assert.match(problemsOf([lines(words, 'Pro\u0001le', 'certi\u0001ed')], 1).problems.join(), /^2 characters come out as nonsense/);
-  assert.match(problemsOf([lines(words, '\uF095 +92 300')], 1).problems.join(), /^1 character comes/);
-  assert.deepEqual(problemsOf([lines(words, '\uF0B7 Built it', '\uF0A7 Tested it')], 1).problems, []);
+  assert.match(problemsIn([page(lines(words, 'Pro\u0001le', 'certi\u0001ed'))]).join(), /^2 characters come out as nonsense/);
+  assert.match(problemsIn([page(lines(words, '\uF095 +92 300'))]).join(), /^1 character comes/);
+  assert.deepEqual(problemsIn([page(lines(words, '\uF0B7 Built it', '\uF0A7 Tested it'))]), []);
 });
 
 test('pdf: letters with gaps between them are found', () => {
-  assert.match(problemsOf([lines(words, 'E X P E R I E N C E')], 1).problems.join(), /^Letters stand apart \(“E X P E R I E N C E”\)/);
-  assert.deepEqual(problemsOf([lines(words, 'Grades A B C D and E')], 1).problems, []);
+  assert.match(problemsIn([page(lines(words, 'E X P E R I E N C E'))]).join(), /^Letters stand apart \(“E X P E R I E N C E”\)/);
+  assert.deepEqual(problemsIn([page(lines(words, 'Grades A B C D and E'))]), []);
 });
 
 test('pdf: a page number stored first is not a jump, a side box is', () => {
   const body = [...lines(words, 'More'), { text: 'Last', x: 0, y: 900, size: 10 }];
   const foot = { text: 'Page 1', x: 0, y: 1080, size: 8 };
   const head = { text: 'Sana Malik', x: 0, y: 40, size: 8 };
-  assert.deepEqual(problemsOf([[foot, ...body]], 1, [{ height: 1123 }]).problems, []);
-  assert.deepEqual(problemsOf([[head, foot, ...body]], 1, [{ height: 1123 }]).problems, []);
-  assert.deepEqual(problemsOf([lines(words, 'More')], 1, [{ height: 18000 }]).problems, []); // One very long page, all of it near the top.
-  assert.match(problemsOf([[...body, foot, ...body]], 1, [{ height: 1123 }]).problems.join(), /jumps back up the page once/);
+  assert.deepEqual(problemsIn([page([foot, ...body])]), []);
+  assert.deepEqual(problemsIn([page([head, foot, ...body])]), []);
+  assert.deepEqual(problemsIn([page(lines(words, 'More'), { height: 18000 })]), []); // One very long page, all of it near the top.
+  assert.match(problemsIn([page([...body, foot, ...body])]).join(), /jumps back up the page once/);
 });
 
 test('pdf: it says when it did not read all pages', () => {
-  assert.match(problemsOf(Array(6).fill(lines(words)), 20).problems.join(), /It is 20 pages long.*Only the first 6 were read here/);
+  assert.match(problemsIn(Array(6).fill(page(lines(words))), 20).join(), /It is 20 pages long.*Only the first 6 were read here/);
 });
 
 test('pdf: Urdu and Arabic are put into reading order, whichever way they are stored', () => {

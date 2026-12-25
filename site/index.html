@@ -23,9 +23,12 @@
     <!-- What the page shows is its state: sample, pdf, refused or write. data-in lists the states a part belongs to.
          The build fills in the parts in double braces with what the tool says about the sample. -->
     <main id="sample" data-state="sample">
+      <header>
+        <p class="name"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10" /></svg> One Column</p>
+        <a href="https://github.com/fardanahmed/one-column">Code on GitHub</a>
+      </header>
       <section id="write" class="cols tool">
         <div class="side">
-          <p class="name">One Column</p>
           <h1>See how software reads your resume.</h1>
           <p class="lede" data-in="sample">
             In two columns the text can come out mixed up. Check your own PDF, or
@@ -38,18 +41,17 @@
             </label>
             <a class="button" href="#write">Write one here</a>
           </div>
-          <p class="small" data-in="sample pdf refused">Your file stays in this browser. There is no score here.</p>
+          <p class="small" data-in="sample pdf refused">Your file stays in this browser.</p>
           <noscript><p class="small">This page works in your browser alone, so it needs JavaScript. Please switch it on.</p></noscript>
 
-          <p id="verdict" role="status">{{verdict}}</p>
+          <p id="verdict" role="status"></p>
           <textarea id="text" data-in="write" spellcheck="true" aria-label="Your resume as plain text" aria-describedby="how">
 {{resume}}</textarea>
           <div class="actions" data-in="write">
             <button id="save" class="button fill">Save as PDF</button>
             <button id="download" class="button">Keep a copy of the text</button>
           </div>
-          <ul id="problems">{{problems}}</ul>
-          <p class="small" data-in="sample">The resume is made up. The line shows the order in which its text is stored.</p>
+          <ul id="problems"></ul>
 
           <div class="more" data-in="pdf refused write">
             <details id="how" data-in="write">
@@ -70,53 +72,52 @@
         <div class="shown">
           <div id="pages">{{sample}}</div>
         </div>
-      </section>
-
-      <section class="cols part out">
-        <div>
-          <h2>The text that software gets</h2>
-          <p class="of-sample">
-            This is the bottom of the sample as it comes out. Two projects stood
-            side by side. Now their lines take turns.
-          </p>
-        </div>
-        <div>
-          <p class="lines of-sample">{{lines}}</p>
-          <pre id="read" hidden></pre>
+        <div class="out-of-it" data-in="sample">
+          <div class="glass">
+            <h2>What software gets</h2>
+            <div class="window"><p id="got">{{lines}}</p></div>
+            <label>Drag to read along <input type="range" id="along" max="1000" value="1000" /></label>
+          </div>
+          <p>Two projects stood side by side. In the text their lines take turns.</p>
         </div>
       </section>
 
-      <section class="cols part ways">
-        <div>
-          <h2>Write one that reads straight down.</h2>
-          <p>You type plain text, the page builds beside it, and Save as PDF gives you the file.</p>
-          <a class="button fill" href="#write">Write one here</a>
-        </div>
+      <section class="part out">
+        <h2>The text that software gets</h2>
+        <pre id="read"></pre>
+      </section>
+
+      <section class="part found">
+        <h2>{{verdict}}</h2>
+        <p>This is what One Column says about the resume above, and what came out of the file. The person is made up.</p>
+        <ol>{{problems}}</ol>
+      </section>
+
+      <section class="part ways">
+        <h2>Write one that reads straight down.</h2>
+        <p>You type plain text, the page builds beside it, and Save as PDF gives you the file.</p>
+        <a class="button fill" href="#write">Write one here</a>
+        <pre class="typed" aria-hidden="true">{{resume}}</pre>
         {{written}}
       </section>
 
-      <section class="cols part facts">
+      <section class="part facts">
         <h2>There is no score here.</h2>
-        <div>
-          <p class="say">Nobody outside a company knows how its software ranks you, and this page won't pretend to.</p>
-          <ul>
-            <li>Your file never leaves this browser.</li>
-            <li>More than 40 tests run on every change.</li>
-            <li>Tried on 12 real resume PDFs.</li>
-            <li>
-              One made-up resume in eight layouts was read in eleven ways. One
-              column came out right every time. Five of the eleven mixed the
-              columns in every two-column file.
-              <a href="https://github.com/fardanahmed/one-column/tree/main/measure">The measurement</a>
-            </li>
-            <li>Online since December 2026. Plain JavaScript, HTML, CSS and PDF.js.</li>
-          </ul>
-          <p class="small">
-            Free and open source, by
-            <a href="https://fardanahmed.github.io/">Fardan Ahmed Khan</a>.
-            <a href="https://github.com/fardanahmed/one-column">Code on GitHub</a>
-          </p>
-        </div>
+        <p class="say">Nobody outside a company knows how its software ranks you, and this page won't pretend to.</p>
+        <ul>
+          <li>Your file never leaves this browser.</li>
+          <li>Tried on 12 real resume PDFs. More than 40 tests run on every change.</li>
+          <li>
+            One made-up resume in eight layouts was read in eleven ways. One
+            column came out right every time. Five of the eleven mixed the
+            columns in every two-column file.
+            <a href="https://github.com/fardanahmed/one-column/tree/main/measure">The measurement</a>
+          </li>
+        </ul>
+        <p class="small">
+          Free and open source, by <a href="https://fardanahmed.github.io/">Fardan Ahmed Khan</a>.
+          Online since December 2026. Plain JavaScript, HTML, CSS and PDF.js.
+        </p>
       </section>
     </main>
     <div id="print" class="sheet"></div>

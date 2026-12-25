@@ -10,7 +10,7 @@ test('letters twice as big fit a phone', async ({ page }) => {
       await page.goto('/?new');
       await page.goto(address);
       expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe('32px');
-      await expect(page.locator('#verdict')).toContainText(address === '/' ? 'A bad one' : 'Reads straight down');
+      await (address === '/' ? expect(page.locator('.glass')).toBeVisible() : expect(page.locator('#verdict')).toContainText('Reads straight down'));
       if (address !== '/') await page.click('summary');
       // Nothing wider than the screen, and no field or button that cuts its own words.
       const cut = await page.evaluate(() => [document.documentElement, ...document.querySelectorAll('h1, h2, button, .button, dt, dd, li, p')]

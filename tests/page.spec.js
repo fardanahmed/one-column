@@ -11,6 +11,13 @@ const lines = (page, where) => page.locator(`${where} .go`).evaluateAll((paths) 
 const pdfFile = (buffer) => ({ name: 'resume.pdf', mimeType: 'application/pdf', buffer });
 const textFile = (text) => ({ name: 'cv.md', mimeType: 'text/markdown', buffer: Buffer.from(text) });
 
+/** The page as it opens, with the made-up resume and what is wrong with it. */
+async function sampleIsHere(page) {
+  await expect(page.locator('main')).toHaveAttribute('data-state', 'sample');
+  await expect(page.locator('.found h2')).toBeVisible();
+  await expect(page.locator('.glass')).toBeVisible();
+}
+
 /** Keeps a request waiting until the returned function is called. */
 async function hold(page, address) {
   let letGo;
@@ -27,7 +34,7 @@ async function write(page, answer = 'Reads straight down. Nothing to fix.') {
 test.beforeEach(async ({ page }) => {
   page.on('pageerror', (error) => { throw error; });
   await page.goto('/');
-  await expect(verdict(page)).toHaveText('A bad one: 5 things to look at');
+  await sampleIsHere(page);
 });
 
 test('the saved PDF reads back in the same order', async ({ page }) => {
@@ -56,16 +63,63 @@ test('the preview has as many pages as the PDF', async ({ page }) => {
 });
 
 test('the sample in the page is what the tool says about it today', async ({ page }) => {
-  const shown = () => Promise.all([page.locator('.tool .paper svg').innerHTML(), page.locator('#problems').innerHTML()]);
-  const mixed = await page.locator('.lines span').allTextContents();
-  const kept = await shown();
+  const line = () => page.locator('.tool .paper svg').evaluate((svg) => svg.innerHTML.replace(/ style="[^"]*"/g, ''));
+  const kept = await line();
+  const [said, texts, came] = await Promise.all(['.found h2', '.found li > :not(.shows)', '#got span'].map((part) => page.locator(part).allTextContents()));
   await page.setInputFiles('#file', SAMPLE);
-  await expect(verdict(page)).toHaveText('Your PDF: 5 things to look at');
-  expect(await shown()).toEqual(kept);
-  expect(await page.locator('#read').textContent()).toContain(['Things I made', ...mixed].join('\n'));
+  await expect(verdict(page)).toHaveText(`Your PDF: ${said}`);
+  expect(await line()).toEqual(kept);
+  expect(texts.join('')).toBe((await problems(page).allTextContents()).join(''));
+  expect(came.join('\n')).toBe((await page.locator('#read').textContent()).replace(/[\uE000-\uF8FF]/g, '')); // An icon is a drawn box there.
 });
 
-test('the pictures of the two examples end below their arrow', async ({ page }) => {
+test('the arrow runs along the line of the sample, and the text comes out beside it', async ({ page }) => {
+  const slider = page.locator('#along');
+  /** The last line of text that can be seen, and how far the arrow is from the start of that line. */
+  const now = () => page.evaluate(() => {
+    const foot = document.querySelector('.window').getBoundingClientRect().bottom + 1;
+    const last = [...document.querySelectorAll('#got span')].findLastIndex((text) => text.getBoundingClientRect().bottom <= foot);
+    const [x, y] = document.querySelector('.tool .go').getAttribute('d').slice(1).split('L')[last].split(' ').map(Number);
+    const { e, f } = new DOMMatrix(getComputedStyle(document.querySelector('.tool .tip')).transform);
+    return { last, away: Math.hypot(e - x, f - y) };
+  });
+  await expect(slider).not.toHaveValue('1000'); // It runs by itself once.
+  await expect(slider).toHaveValue('1000', { timeout: 15_000 });
+  expect(await now()).toEqual({ last: 48, away: 0 });
+  await expect(page.locator('.tool .mark').first()).toHaveCSS('opacity', '1');
+  await slider.fill('0');
+  expect(await now()).toEqual({ last: 0, away: 0 });
+  await expect(page.locator('.tool .mark').first()).toHaveCSS('opacity', '0');
+  const seen = [];
+  for (const value of ['200', '400', '600', '800']) {
+    await slider.fill(value);
+    const { last, away } = await now();
+    expect(away, `line ${last}`).toBeLessThan(600); // On its way to the next line.
+    seen.push(last);
+  }
+  expect(seen).toEqual([...new Set(seen)].sort((a, b) => a - b));
+  await page.waitForTimeout(300);
+  await expect(slider).toHaveValue('800'); // It waits where it was left.
+});
+
+test('for people who want no motion, everything has come out at once', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  await expect(page.locator('#got span').last()).toBeInViewport();
+  await expect(page.locator('.tool .mark').first()).toHaveCSS('opacity', '1');
+  await expect(page.locator('#along')).toHaveValue('1000');
+});
+
+test('without the script the sample is complete', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto(baseURL);
+  await expect(page.locator('#got span').last()).toBeInViewport();
+  await expect(page.locator('#got')).toHaveCSS('opacity', '1');
+  await page.close();
+});
+
+test('the pictures of the two examples end below their arrow, on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 }); // On a wide screen the second one runs off its section.
   for (const paper of await page.locator('.cut').all()) {
     const [{ bottom }, tip] = await Promise.all([paper, paper.locator('.tip')].map((part) => part.evaluate((node) => node.getBoundingClientRect().toJSON())));
     expect(bottom).toBeGreaterThan(tip.bottom + 10);
@@ -75,16 +129,15 @@ test('the pictures of the two examples end below their arrow', async ({ page }) 
 test('the sample comes back as it was, from a PDF and from the text box', async ({ page }) => {
   const shown = () => page.evaluate(() => {
     const [paper, picture] = ['.tool .paper', '.tool img'].map((part) => document.querySelector(part).getBoundingClientRect().toJSON());
-    return { paper, picture, line: document.querySelector('.tool svg').innerHTML, list: document.querySelector('#problems').innerHTML };
+    return { paper, picture, line: document.querySelector('.tool .go').getAttribute('d') };
   });
   const kept = await shown();
   const own = async () => {
     await expect(page.locator('#read')).toBeVisible();
-    await expect(page.locator('.lines')).toBeHidden();
+    await expect(page.locator('.found')).toBeHidden();
     await page.click('text=Back to the sample');
-    await expect(verdict(page)).toHaveText('A bad one: 5 things to look at');
+    await sampleIsHere(page);
     await expect(page.locator('#read')).toBeHidden();
-    await expect(page.locator('.lines')).toBeVisible();
     expect(await shown()).toEqual(kept);
   };
   await page.setInputFiles('#file', 'measure/files/doc-rows.pdf');
@@ -95,7 +148,7 @@ test('the sample comes back as it was, from a PDF and from the text box', async 
   await page.keyboard.type(' the Second');
   await own();
   await page.waitForTimeout(300); // The timer of the text box is over by now.
-  await expect(verdict(page)).toHaveText('A bad one: 5 things to look at');
+  await sampleIsHere(page);
 });
 
 test('the line of a resume written here goes from line to line, also after typing', async ({ page }) => {
@@ -148,6 +201,8 @@ test('the line draws itself for every new page, and is there at once for people 
     const { animationName, animationDuration, strokeDashoffset } = getComputedStyle(path);
     return [animationName, animationDuration, parseFloat(strokeDashoffset)];
   });
+  await page.setInputFiles('#file', SAMPLE);
+  await expect(verdict(page)).toHaveText('Your PDF: 5 things to look at');
   const [name, time] = await line();
   expect([name, time]).toEqual(['draw', '1.5s']);
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -174,14 +229,14 @@ test('the main button is on the first screen', async ({ page }) => {
 });
 
 test('beside a long resume the whole left column can be read', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 600 });
+  await page.setViewportSize({ width: 1280, height: 440 });
   await write(page);
   await page.fill('#text', '# Alex Rivera\n\n' + '## Work\n\n### Job | Shop\n- Did it\n\n'.repeat(60));
   await expect(papers(page)).not.toHaveCount(1);
   await expect(page.locator('#problems li').last()).not.toBeInViewport();
   await page.mouse.move(1200, 300); // Over the page, because the text box scrolls by itself.
   const { bottom } = await page.locator('.side').evaluate((side) => side.getBoundingClientRect());
-  for (const way of [bottom - 600, 700]) {
+  for (const way of [bottom - 440, 700]) {
     await page.mouse.wheel(0, way);
     await expect(page.locator('#problems li').last()).toBeInViewport();
     await expect(page.locator('text=Back to the sample')).toBeInViewport();
@@ -197,7 +252,7 @@ test('the address keeps the place, also after a PDF', async ({ page }) => {
   expect(new URL(page.url()).hash).toBe('');
   await write(page);
   await page.goBack();
-  await expect(verdict(page)).toHaveText('A bad one: 5 things to look at');
+  await sampleIsHere(page);
 });
 
 test('a broken file is explained and the resume stays', async ({ page }) => {
@@ -417,7 +472,7 @@ test('a file can be dropped anywhere, and dragged text is left alone', async ({ 
     return ['dragover', 'drop'].map((type) => facts.dispatchEvent(new DragEvent(type, { dataTransfer, bubbles: true, cancelable: true })));
   }, [name, Buffer.from(content).toString('base64')]);
   expect(await drop('', '# Dragged')).toEqual([true, true]);
-  await expect(verdict(page)).toHaveText('A bad one: 5 things to look at');
+  await sampleIsHere(page);
   for (const [name, content, said] of [
     ['cv.pdf', readFileSync(SAMPLE), 'Your PDF: 5 things to look at'],
     ['cv.docx', 'PK\x03\x04', /^This is a Word file/],

@@ -4,7 +4,7 @@ See the order in which software reads your resume, and write one that reads stra
 
 **[Try it](https://fardanahmed.github.io/one-column/)** (free, no account)
 
-![A two-column resume with an orange line that jumps from the left column to the right, then zigzags](site/og.png)
+![A two-column resume with an orange line that jumps and zigzags, and beside it the mixed-up text that software gets](site/og.png)
 
 Job sites and hiring software take the text out of your PDF in some order. In a
 one-column resume that order is simple. In two columns it jumps, and words from
@@ -63,7 +63,7 @@ npm start          # http://localhost:4173
 ```bash
 npm test                          # 31 tests of the rules
 npx playwright install chromium   # once
-npm run test:browser              # 34 tests in a real browser
+npm run test:browser              # 37 tests in a real browser
 ```
 
 The one I care about most writes a resume, saves it as a PDF, reads that PDF back

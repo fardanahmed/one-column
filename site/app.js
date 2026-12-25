@@ -9,7 +9,7 @@ const main = $('sample');
 const pages = $('pages');
 const box = $('text');
 // The sample stands here from the start, as the build wrote it.
-const sample = { pages: pages.innerHTML, verdict: $('verdict').textContent, problems: $('problems').innerHTML };
+const sample = pages.innerHTML;
 let name = '';
 let opened = 0;
 let typing; // The timer that draws the page again a moment after the last key.
@@ -42,11 +42,10 @@ function say(verdict, problems = []) {
 
 const answer = (count, inOrder) => (count ? `${count} ${count === 1 ? 'thing' : 'things'} to look at` : inOrder);
 
-/** The text under the page. Without one it is the end of the sample. */
+/** The text of what was opened or written here. Without one, the sample explains itself. */
 function showText(text) {
   $('read').textContent = text ?? '';
-  $('read').hidden = text === undefined;
-  document.querySelector('.out').classList.toggle('own', text !== undefined);
+  main.classList.toggle('own', text !== undefined);
 }
 
 /** One stroke through the start of every line, in reading order. A number stands between the lines it is about. */
@@ -78,12 +77,60 @@ function newPaper(label, kind = '') {
 
 function showSample() {
   turnTo('sample');
-  pages.innerHTML = sample.pages;
-  $('verdict').textContent = sample.verdict;
-  $('problems').innerHTML = sample.problems;
+  pages.innerHTML = sample;
+  say('');
   showText();
   fit();
+  readAlong();
 }
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let along = [];
+/** The arrow runs along the line of the sample, and beside it the text comes out line by line. The slider holds both. */
+function readAlong() {
+  for (const animation of along) animation.cancel();
+  const [path, tip] = ['.go', '.tip'].map((part) => pages.querySelector(part));
+  const points = path.getAttribute('d').slice(1).split('L').map((point) => point.split(' ').map(Number));
+  const steps = points.slice(1).map(([x, y], i) => {
+    const [dx, dy] = [x - points[i][0], y - points[i][1]];
+    // Slower where it crosses from column to column: that is what to see.
+    return { length: Math.hypot(dx, dy), turn: Math.atan2(dy, dx), time: Math.abs(dx) > 100 ? 240 : 65 };
+  });
+  const sum = (key, end) => steps.slice(0, end).reduce((all, step) => all + step[key], 0);
+  const texts = [...$('got').children];
+  const height = $('got').offsetHeight;
+  const frames = { line: [], tip: [], text: [] };
+  points.forEach(([x, y], i) => {
+    const offset = sum('time', i) / sum('time');
+    frames.line.push({ offset, strokeDashoffset: 1 - sum('length', i) / sum('length') });
+    frames.text.push({ offset, translate: `0 ${100 - ((texts[i].offsetTop + texts[i].offsetHeight) / height) * 100}%` });
+    for (const step of [steps[i - 1], steps[i]]) if (step) frames.tip.push({ offset, transform: `translate(${x}px, ${y}px) rotate(${step.turn}rad)` });
+  });
+  const options = { duration: sum('time'), delay: 400, fill: 'both' };
+  along = [
+    path.animate(frames.line, options),
+    tip.animate(frames.tip, options),
+    $('got').animate(frames.text, options),
+    ...[...pages.querySelectorAll('.mark')].map((mark) => mark.animate([{ opacity: 0 }, { opacity: 0, offset: 0.98 }, { opacity: 1 }], options)),
+  ];
+  main.classList.add('reads');
+  if (calm.matches) for (const animation of along) animation.finish();
+  requestAnimationFrame(moveSlider);
+}
+
+function moveSlider() {
+  const { progress } = along[0].effect.getComputedTiming();
+  $('along').value = progress * 1000;
+  if (along[0].playState === 'running') requestAnimationFrame(moveSlider);
+}
+
+$('along').oninput = ({ target }) => {
+  for (const animation of along) {
+    const { delay, duration } = animation.effect.getTiming();
+    animation.pause();
+    animation.currentTime = delay + (target.value / 1000) * duration;
+  }
+};
 
 /** What is written here, also for the printer, which may be asked at any time. */
 function readBox() {
@@ -265,5 +312,6 @@ new ResizeObserver(fit).observe(pages.parentElement);
 box.value = store.read() ?? box.value;
 readBox();
 if (location.hash === '#write') showWriter();
+else readAlong();
 // On a slow line someone may have chosen a file before this script was here.
 void open($('file').files[0]);

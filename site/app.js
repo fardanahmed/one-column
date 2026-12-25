@@ -86,6 +86,7 @@ function showSample() {
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 let along = [];
+let stops = []; // For every line, the part of the run after which the arrow is there: 0 for the first, 1 for the last.
 /** The arrow runs along the line of the sample, and beside it the text comes out line by line. The slider holds both. */
 function readAlong() {
   for (const animation of along) animation.cancel();
@@ -97,20 +98,18 @@ function readAlong() {
     return { length: Math.hypot(dx, dy), turn: Math.atan2(dy, dx), time: Math.abs(dx) > 100 ? 240 : 65 };
   });
   const sum = (key, end) => steps.slice(0, end).reduce((all, step) => all + step[key], 0);
-  const texts = [...$('got').children];
-  const height = $('got').offsetHeight;
-  const frames = { line: [], tip: [], text: [] };
+  stops = points.map((_, i) => sum('time', i) / sum('time'));
+  const frames = { line: [], tip: [] };
   points.forEach(([x, y], i) => {
-    const offset = sum('time', i) / sum('time');
+    const offset = stops[i];
     frames.line.push({ offset, strokeDashoffset: 1 - sum('length', i) / sum('length') });
-    frames.text.push({ offset, translate: `0 ${100 - ((texts[i].offsetTop + texts[i].offsetHeight) / height) * 100}%` });
     for (const step of [steps[i - 1], steps[i]]) if (step) frames.tip.push({ offset, transform: `translate(${x}px, ${y}px) rotate(${step.turn}rad)` });
   });
   const options = { duration: sum('time'), delay: 400, fill: 'both' };
   along = [
     path.animate(frames.line, options),
     tip.animate(frames.tip, options),
-    $('got').animate(frames.text, options),
+    $('got').animate(textFrames(), options),
     ...[...pages.querySelectorAll('.mark')].map((mark) => mark.animate([{ opacity: 0 }, { opacity: 0, offset: 0.98 }, { opacity: 1 }], options)),
   ];
   main.classList.add('reads');
@@ -118,18 +117,42 @@ function readAlong() {
   requestAnimationFrame(moveSlider);
 }
 
+/** Where the text stands when the arrow is at each line. In another width its lines break in other places. */
+function textFrames() {
+  const { bottom, height } = $('got').getBoundingClientRect();
+  return [...$('got').children].map((line, i) => ({ offset: stops[i], translate: `0 ${((bottom - line.getBoundingClientRect().bottom) / height) * 100}%` }));
+}
+new ResizeObserver(() => along[2]?.effect.setKeyframes(textFrames())).observe($('got'));
+
+const progress = () => along[0].effect.getComputedTiming().progress;
+const lineNow = () => stops.findLastIndex((stop) => stop <= progress() + 1e-6);
+
+/** The slider goes along with the run. To people who listen to the page it says the line, not a number up to 1000. */
 function moveSlider() {
-  const { progress } = along[0].effect.getComputedTiming();
-  $('along').value = progress * 1000;
+  const line = lineNow();
+  $('along').value = progress() * 1000;
+  $('along').setAttribute('aria-valuetext', `Line ${line + 1} of ${stops.length}: ${$('got').children[line].textContent.trim()}`);
   if (along[0].playState === 'running') requestAnimationFrame(moveSlider);
 }
 
-$('along').oninput = ({ target }) => {
+function holdAt(part) {
   for (const animation of along) {
     const { delay, duration } = animation.effect.getTiming();
     animation.pause();
-    animation.currentTime = delay + (target.value / 1000) * duration;
+    animation.currentTime = delay + part * duration;
   }
+  moveSlider();
+}
+
+$('along').oninput = ({ target }) => holdAt(target.value / 1000);
+// An arrow key goes one line on or back. By itself it would go a thousandth, too little to see.
+// Home is here because it changes nothing in a slider at 0, so the run would go on.
+$('along').onkeydown = (event) => {
+  const now = lineNow();
+  const line = { ArrowRight: now + 1, ArrowUp: now + 1, ArrowLeft: now - 1, ArrowDown: now - 1, Home: 0 }[event.key];
+  if (line === undefined || event.altKey || event.ctrlKey || event.metaKey) return;
+  event.preventDefault();
+  holdAt(stops[line] ?? progress());
 };
 
 /** What is written here, also for the printer, which may be asked at any time. */
@@ -246,9 +269,10 @@ async function showPdf(bytes) {
   $('verdict').scrollIntoView({ block: 'nearest' });
 }
 
-/** Says why, and leaves the page as it was. */
+/** Says why, and leaves the page as it was. The line of the sample is drawn to its end, because its slider goes. */
 function refuse(why) {
   turnTo('refused');
+  for (const animation of along) animation.finish();
   setAddress('');
   say(why);
   $('verdict').scrollIntoView({ block: 'nearest' });

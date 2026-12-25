@@ -48,7 +48,8 @@ function closeUp() {
   const line = sample.line
     .replace(/ d="M[^"]+"/, ` d="M${points[near].join(' ')}L${/ d="M([^"]+)"/.exec(sample.line)[1].split('L').slice(near + 1).join('L')}"`)
     .replace(/cx="[^"]+" cy="[^"]+"/, `cx="${x}" cy="${y}"`)
-    .replace(/<g class="mark".*<\/g>/, '');
+    .replace(/<g class="mark".*<\/g>/, '')
+    .replace('M-2 -10L17 0L-2 10Z', 'M-3 -7L10 0L-3 7Z'); // From near, a smaller tip is enough, and it stays off the words.
   const place = `--x: ${left.toFixed(1)}; --y: ${top.toFixed(1)}; --w: ${width.toFixed(1)}; --h: ${height.toFixed(1)}`;
   const picture = paper('two-columns', line, 'fetchpriority="high" alt="Two projects side by side on a made-up resume, with the line software follows from one to the other and back"', '(max-width: 51.25em) 150vw, 60vw');
   return picture.replace(/class="paper cut" style="[^"]*"/, `class="paper close" style="${place}"`).replace('/><svg', `/><i style="left: ${parts[0]}; top: ${parts[1]}; width: ${parts[2]}; height: ${parts[3]}"></i><svg`);
@@ -65,7 +66,7 @@ const shows = [
   `${lines.slice(jump - 2, jump).map(cameOut).join('<br />')}<br /><mark>${lines[jump]}</mark>`,
   cameOut(lines.find((line) => line.includes('Reads health'))),
   lines.filter((line) => /alex|^Python/.test(line)).map(cameOut).join('<br />'),
-  lines.filter((line) => /alex|Springfield/.test(line)).map(cameOut).join('<br />'),
+  '', // Nothing came out, so there is nothing to show.
   ['My journey', 'What I know', 'What I use', 'Things I made'].map(has).join(', '),
 ];
 const problems = sample.problems.split('</li>').slice(0, -1);
@@ -74,7 +75,7 @@ if (problems.length !== shows.length) throw new Error('The sample has other prob
 const parts = {
   verdict: sample.verdict.replace('Your PDF: ', ''),
   // The first sentence is what is wrong, the rest says why it matters.
-  problems: problems.map((problem, i) => `${problem.replace(/<\/span>([^.]+\.)(.*)/, '</span><p><b>$1</b>$2</p>')}<p class="shows">${shows[i]}</p></li>`).join(''),
+  problems: problems.map((problem, i) => `${problem.replace(/<\/span>([^.]+\.)(.*)/, '</span><p><b>$1</b>$2</p>')}${shows[i] && `<p class="shows">${shows[i]}</p>`}</li>`).join(''),
   sample: closeUp(),
   whole: paper('two-columns', sample.line, 'loading="lazy" alt="The whole made-up resume in two columns, with the line software follows through it and the numbers of three findings"'),
   lines: lines.slice(near).map((line) => `<span>${cameOut(line)}</span>`).join(''),

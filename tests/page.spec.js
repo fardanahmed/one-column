@@ -79,7 +79,7 @@ test('the sample in the page is what the tool says about it today', async ({ pag
 
 test('every finding shows the words it is about, and the text marks what stood in the right column', async ({ page }) => {
   await expect(page.locator('.found b')).toHaveText([/^The line jumps[^.]+\.$/, /^7 lines run[^.]+\.$/, /^15 characters[^.]+\.$/, /^No phone[^.]+\.$/, /^No heading[^.]+\.$/]);
-  await expect(page.locator('.found .shows')).toHaveText([/^Example State University2024My journey$/, /^Runs on top of PostgreSQL and Reads health checks/, /alex\.rivera@example\.com.*Python/, /alex\.rivera@example\.com.*Springfield/, /^My journey, What I know/]);
+  await expect(page.locator('.found .shows')).toHaveText([/^Example State University2024My journey$/, /^Runs on top of PostgreSQL and Reads health checks/, /alex\.rivera@example\.com.*Python/, /^My journey, What I know/]);
   const [points] = await lines(page, '.tool .paper');
   const marked = await page.locator('#got span').evaluateAll((all) => all.map((line) => [line.textContent, line.querySelector('mark')?.textContent]));
   marked.forEach(([line, mark], i) => expect(mark, line).toBe(points[i][0] > 400 ? line : line.startsWith('Runs on top') ? 'Reads health checks from a file' : undefined));

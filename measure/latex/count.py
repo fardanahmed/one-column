@@ -37,7 +37,7 @@ SECTIONS = {
     "Skills": ["Python, Go and TypeScript", "PostgreSQL and Redis", "Docker, GitHub Actions"],
     "Education": ["BSc Computer Science", "Example State University"],
 }
-CONTACT = ["alex.rivera@example.com", "+1 555 0100", "alexrivera", "Springfield"]
+CONTACT = ["Alex Rivera", "alex.rivera@example.com", "+1 555 0100", "alexrivera", "Springfield"]
 PIECES = [(head, piece) for head, pieces in SECTIONS.items() for piece in pieces]
 JOINED = re.compile("[\ufb00-\ufb06]")
 
@@ -104,6 +104,6 @@ def main():
 if __name__ == "__main__":
     good = "\n".join(["Alex Rivera", *CONTACT] + [x for h, ps in SECTIONS.items() for x in (h, *ps)])
     good = good.replace("Example Logistics\n", "Example Logistics\nMarch 2024\n").replace("Sample Bakery\n", "Sample Bakery\nJune 2022\n")
-    assert (judge(good)["right"], judge(good)["dates"], judge(good)["contact"]) == (len(PIECES), 2, 4), judge(good)
+    assert (judge(good)["right"], judge(good)["dates"], judge(good)["contact"]) == (len(PIECES), 2, len(CONTACT)), judge(good)
     assert judge(good.replace("Skills\n", ""))["right"] == len(PIECES) - 3
     main()

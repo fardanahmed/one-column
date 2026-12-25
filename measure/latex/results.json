@@ -3,7 +3,7 @@
   "PDF.js": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -16,7 +16,7 @@
   "pdfminer.six": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [
@@ -32,7 +32,7 @@
   "pdfplumber": {
    "right": 4,
    "dates": 1,
-   "contact": 4,
+   "contact": 5,
    "broken": [
     "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest"
    ],
@@ -62,7 +62,7 @@
   "pypdf": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [
@@ -78,7 +78,7 @@
   "pypdf, layout": {
    "right": 6,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [
     "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest"
    ],
@@ -114,7 +114,7 @@
   "PyMuPDF": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [
@@ -131,7 +131,7 @@
   "PyMuPDF, sorted": {
    "right": 9,
    "dates": 1,
-   "contact": 3,
+   "contact": 4,
    "broken": [
     "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest"
    ],
@@ -159,7 +159,7 @@
   "PDFium": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -175,7 +175,7 @@
   "pdftotext": {
    "right": 18,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [
     "Reads health checks from a file and builds one plain HTML page"
@@ -196,7 +196,7 @@
   "pdftotext, layout": {
    "right": 9,
    "dates": 1,
-   "contact": 4,
+   "contact": 5,
    "broken": [
     "Wrote 210 automated tests and a load test that runs before every release"
    ],
@@ -227,7 +227,7 @@
   "Apache Tika": {
    "right": 15,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [
     "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
     "Wrote 210 automated tests and a load test that runs before every release",
@@ -254,7 +254,7 @@
   "PDF.js": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -267,7 +267,7 @@
   "pdfminer.six": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [
@@ -283,7 +283,7 @@
   "pdfplumber": {
    "right": 3,
    "dates": 0,
-   "contact": 3,
+   "contact": 4,
    "broken": [
     "Example Logistics",
     "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
@@ -335,7 +335,7 @@
   "pypdf": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [
@@ -351,7 +351,7 @@
   "pypdf, layout": {
    "right": 6,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [
     "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest"
    ],
@@ -386,7 +386,7 @@
   "PyMuPDF": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [
@@ -403,7 +403,7 @@
   "PyMuPDF, sorted": {
    "right": 9,
    "dates": 1,
-   "contact": 3,
+   "contact": 4,
    "broken": [
     "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest"
    ],
@@ -431,7 +431,7 @@
   "PDFium": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -447,7 +447,7 @@
   "pdftotext": {
    "right": 18,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [
     "Reads health checks from a file and builds one plain HTML page"
@@ -468,7 +468,7 @@
   "pdftotext, layout": {
    "right": 9,
    "dates": 1,
-   "contact": 4,
+   "contact": 5,
    "broken": [
     "Wrote 210 automated tests and a load test that runs before every release"
    ],
@@ -499,7 +499,7 @@
   "Apache Tika": {
    "right": 15,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [
     "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
     "Wrote 210 automated tests and a load test that runs before every release",
@@ -526,7 +526,7 @@
   "PDF.js": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -540,7 +540,7 @@
   "pdfminer.six": {
    "right": 19,
    "dates": 0,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -553,7 +553,7 @@
   "pdfplumber": {
    "right": 2,
    "dates": 0,
-   "contact": 3,
+   "contact": 4,
    "broken": [
     "Backend Developer",
     "Example Logistics",
@@ -604,7 +604,7 @@
   "pypdf": {
    "right": 5,
    "dates": 0,
-   "contact": 4,
+   "contact": 5,
    "broken": [
     "Example Logistics",
     "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
@@ -649,7 +649,7 @@
   "pypdf, layout": {
    "right": 5,
    "dates": 0,
-   "contact": 4,
+   "contact": 5,
    "broken": [
     "Example Logistics",
     "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
@@ -694,7 +694,7 @@
   "PyMuPDF": {
    "right": 19,
    "dates": 2,
-   "contact": 2,
+   "contact": 3,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -709,7 +709,7 @@
   "PyMuPDF, sorted": {
    "right": 18,
    "dates": 2,
-   "contact": 2,
+   "contact": 3,
    "broken": [
     "Cut the time to find a file in the office archive from four minutes to ten seconds"
    ],
@@ -726,7 +726,7 @@
   "PDFium": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -740,7 +740,7 @@
   "pdftotext": {
    "right": 19,
    "dates": 0,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -754,7 +754,7 @@
   "pdftotext, layout": {
    "right": 19,
    "dates": 1,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -768,7 +768,7 @@
   "Apache Tika": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -785,7 +785,7 @@
   "PDF.js": {
    "right": 17,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [
     "queue-lite",
     "status-page"
@@ -804,7 +804,7 @@
   "pdfminer.six": {
    "right": 17,
    "dates": 0,
-   "contact": 4,
+   "contact": 5,
    "broken": [
     "queue-lite",
     "status-page"
@@ -822,7 +822,7 @@
   "pdfplumber": {
    "right": 0,
    "dates": 0,
-   "contact": 3,
+   "contact": 4,
    "broken": [
     "Backend Developer",
     "Example Logistics",
@@ -877,7 +877,7 @@
   "pypdf": {
    "right": 3,
    "dates": 0,
-   "contact": 4,
+   "contact": 5,
    "broken": [
     "Example Logistics",
     "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
@@ -926,7 +926,7 @@
   "pypdf, layout": {
    "right": 3,
    "dates": 0,
-   "contact": 4,
+   "contact": 5,
    "broken": [
     "Example Logistics",
     "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
@@ -975,7 +975,7 @@
   "PyMuPDF": {
    "right": 17,
    "dates": 2,
-   "contact": 2,
+   "contact": 3,
    "broken": [
     "queue-lite",
     "status-page"
@@ -995,7 +995,7 @@
   "PyMuPDF, sorted": {
    "right": 16,
    "dates": 2,
-   "contact": 2,
+   "contact": 3,
    "broken": [
     "Cut the time to find a file in the office archive from four minutes to ten seconds",
     "queue-lite",
@@ -1016,7 +1016,7 @@
   "PDFium": {
    "right": 17,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [
     "queue-lite",
     "status-page"
@@ -1035,7 +1035,7 @@
   "pdftotext": {
    "right": 17,
    "dates": 0,
-   "contact": 4,
+   "contact": 5,
    "broken": [
     "queue-lite",
     "status-page"
@@ -1054,7 +1054,7 @@
   "pdftotext, layout": {
    "right": 17,
    "dates": 1,
-   "contact": 4,
+   "contact": 5,
    "broken": [
     "queue-lite",
     "status-page"
@@ -1073,7 +1073,7 @@
   "Apache Tika": {
    "right": 17,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [
     "queue-lite",
     "status-page"
@@ -1095,7 +1095,7 @@
   "PDF.js": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1114,7 +1114,7 @@
   "pdfminer.six": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1133,7 +1133,7 @@
   "pdfplumber": {
    "right": 2,
    "dates": 0,
-   "contact": 4,
+   "contact": 5,
    "broken": [
     "Backend Developer",
     "Example Logistics",
@@ -1191,7 +1191,7 @@
   "pypdf": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1210,7 +1210,7 @@
   "pypdf, layout": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1229,7 +1229,7 @@
   "PyMuPDF": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1248,7 +1248,7 @@
   "PyMuPDF, sorted": {
    "right": 17,
    "dates": 2,
-   "contact": 3,
+   "contact": 4,
    "broken": [
     "Cut the time to find a file in the office archive from four minutes to ten seconds",
     "Reads health checks from a file and builds one plain HTML page"
@@ -1275,7 +1275,7 @@
   "PDFium": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1294,7 +1294,7 @@
   "pdftotext": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1313,7 +1313,7 @@
   "pdftotext, layout": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1332,7 +1332,7 @@
   "Apache Tika": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1355,7 +1355,7 @@
   "PDF.js": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1368,7 +1368,7 @@
   "pdfminer.six": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1379,7 +1379,7 @@
   "pdfplumber": {
    "right": 2,
    "dates": 0,
-   "contact": 3,
+   "contact": 4,
    "broken": [
     "Backend Developer",
     "Example Logistics",
@@ -1429,7 +1429,7 @@
   "pypdf": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1440,7 +1440,7 @@
   "pypdf, layout": {
    "right": 7,
    "dates": 1,
-   "contact": 4,
+   "contact": 5,
    "broken": [
     "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
     "Wrote 210 automated tests and a load test that runs before every release",
@@ -1488,7 +1488,7 @@
   "PyMuPDF": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1499,7 +1499,7 @@
   "PyMuPDF, sorted": {
    "right": 12,
    "dates": 1,
-   "contact": 3,
+   "contact": 4,
    "broken": [
     "Cut the time to find a file in the office archive from four minutes to ten seconds",
     "Reads health checks from a file and builds one plain HTML page"
@@ -1524,7 +1524,7 @@
   "PDFium": {
    "right": 17,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [
     "Wrote 210 automated tests and a load test that runs before every release",
     "Built the order system for three shops in Python and PostgreSQL"
@@ -1541,7 +1541,7 @@
   "pdftotext": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1552,7 +1552,7 @@
   "pdftotext, layout": {
    "right": 12,
    "dates": 1,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [
     "Built the order system for three shops in Python and PostgreSQL",
@@ -1571,7 +1571,7 @@
   "Apache Tika": {
    "right": 18,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [
     "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms"
    ],
@@ -1588,7 +1588,7 @@
   "PDF.js": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1599,7 +1599,7 @@
   "pdfminer.six": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1610,7 +1610,7 @@
   "pdfplumber": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1621,7 +1621,7 @@
   "pypdf": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1632,7 +1632,7 @@
   "pypdf, layout": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1643,7 +1643,7 @@
   "PyMuPDF": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1654,7 +1654,7 @@
   "PyMuPDF, sorted": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1665,7 +1665,7 @@
   "PDFium": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1676,7 +1676,7 @@
   "pdftotext": {
    "right": 19,
    "dates": 0,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1687,7 +1687,7 @@
   "pdftotext, layout": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1698,7 +1698,7 @@
   "Apache Tika": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1711,7 +1711,7 @@
   "PDF.js": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1724,7 +1724,7 @@
   "pdfminer.six": {
    "right": 12,
    "dates": 1,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [
     "Backend Developer",
@@ -1743,7 +1743,7 @@
   "pdfplumber": {
    "right": 19,
    "dates": 2,
-   "contact": 3,
+   "contact": 4,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1754,7 +1754,7 @@
   "pypdf": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1765,7 +1765,7 @@
   "pypdf, layout": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1776,7 +1776,7 @@
   "PyMuPDF": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1787,7 +1787,7 @@
   "PyMuPDF, sorted": {
    "right": 17,
    "dates": 2,
-   "contact": 3,
+   "contact": 4,
    "broken": [
     "Cut the time to find a file in the office archive from four minutes to ten seconds",
     "Reads health checks from a file and builds one plain HTML page"
@@ -1806,7 +1806,7 @@
   "PDFium": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1817,7 +1817,7 @@
   "pdftotext": {
    "right": 19,
    "dates": 0,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1828,7 +1828,7 @@
   "pdftotext, layout": {
    "right": 19,
    "dates": 1,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1839,7 +1839,7 @@
   "Apache Tika": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1852,7 +1852,7 @@
   "PDF.js": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1865,7 +1865,7 @@
   "pdfminer.six": {
    "right": 16,
    "dates": 1,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [
     "Python, Go and TypeScript",
@@ -1880,7 +1880,7 @@
   "pdfplumber": {
    "right": 2,
    "dates": 0,
-   "contact": 3,
+   "contact": 4,
    "broken": [
     "Backend Developer",
     "Example Logistics",
@@ -1930,7 +1930,7 @@
   "pypdf": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1941,7 +1941,7 @@
   "pypdf, layout": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1958,7 +1958,7 @@
   "PyMuPDF": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1969,7 +1969,7 @@
   "PyMuPDF, sorted": {
    "right": 17,
    "dates": 2,
-   "contact": 3,
+   "contact": 4,
    "broken": [
     "Cut the time to find a file in the office archive from four minutes to ten seconds",
     "Reads health checks from a file and builds one plain HTML page"
@@ -1988,7 +1988,7 @@
   "PDFium": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -1999,7 +1999,7 @@
   "pdftotext": {
    "right": 19,
    "dates": 0,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2010,7 +2010,7 @@
   "pdftotext, layout": {
    "right": 19,
    "dates": 1,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2021,7 +2021,7 @@
   "Apache Tika": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2034,7 +2034,7 @@
   "PDF.js": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2048,7 +2048,7 @@
   "pdfminer.six": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2063,7 +2063,7 @@
   "pdfplumber": {
    "right": 3,
    "dates": 0,
-   "contact": 3,
+   "contact": 4,
    "broken": [
     "Example Logistics",
     "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
@@ -2113,7 +2113,7 @@
   "pypdf": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2126,7 +2126,7 @@
   "pypdf, layout": {
    "right": 14,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [
     "Junior Developer",
@@ -2145,7 +2145,7 @@
   "PyMuPDF": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2159,7 +2159,7 @@
   "PyMuPDF, sorted": {
    "right": 14,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [
     "Junior Developer",
@@ -2179,7 +2179,7 @@
   "PDFium": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2193,7 +2193,7 @@
   "pdftotext": {
    "right": 17,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [
     "BSc Computer Science",
@@ -2209,7 +2209,7 @@
   "pdftotext, layout": {
    "right": 13,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [
     "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest",
@@ -2229,7 +2229,7 @@
   "Apache Tika": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2268,7 +2268,7 @@
   "pdfplumber": {
    "right": 2,
    "dates": 0,
-   "contact": 3,
+   "contact": 4,
    "broken": [
     "Backend Developer",
     "Example Logistics",
@@ -2318,7 +2318,7 @@
   "pypdf": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2329,7 +2329,7 @@
   "pypdf, layout": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2340,7 +2340,7 @@
   "PyMuPDF": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2351,7 +2351,7 @@
   "PyMuPDF, sorted": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2377,7 +2377,7 @@
   "pdftotext": {
    "right": 17,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [
     "BSc Computer Science",
@@ -2391,7 +2391,7 @@
   "pdftotext, layout": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2402,7 +2402,7 @@
   "Apache Tika": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2415,7 +2415,7 @@
   "PDF.js": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2426,7 +2426,7 @@
   "pdfminer.six": {
    "right": 19,
    "dates": 0,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2437,7 +2437,7 @@
   "pdfplumber": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2448,7 +2448,7 @@
   "pypdf": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2475,7 +2475,7 @@
   "PyMuPDF": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2486,7 +2486,7 @@
   "PyMuPDF, sorted": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2497,7 +2497,7 @@
   "PDFium": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2508,7 +2508,7 @@
   "pdftotext": {
    "right": 19,
    "dates": 0,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2519,7 +2519,7 @@
   "pdftotext, layout": {
    "right": 19,
    "dates": 1,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2530,7 +2530,7 @@
   "Apache Tika": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2547,7 +2547,7 @@
   "PDF.js": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2558,7 +2558,7 @@
   "pdfminer.six": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2569,7 +2569,7 @@
   "pdfplumber": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2580,7 +2580,7 @@
   "pypdf": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2612,7 +2612,7 @@
   "PyMuPDF": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2623,7 +2623,7 @@
   "PyMuPDF, sorted": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2634,7 +2634,7 @@
   "PDFium": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2645,7 +2645,7 @@
   "pdftotext": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2656,7 +2656,7 @@
   "pdftotext, layout": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2667,7 +2667,7 @@
   "Apache Tika": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2684,7 +2684,7 @@
   "PDF.js": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2695,7 +2695,7 @@
   "pdfminer.six": {
    "right": 12,
    "dates": 0,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [
     "queue-lite",
@@ -2725,7 +2725,7 @@
   "pypdf": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2757,7 +2757,7 @@
   "PyMuPDF": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2768,7 +2768,7 @@
   "PyMuPDF, sorted": {
    "right": 18,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [
     "Cut the time to find a file in the office archive from four minutes to ten seconds"
    ],
@@ -2783,7 +2783,7 @@
   "PDFium": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2794,7 +2794,7 @@
   "pdftotext": {
    "right": 19,
    "dates": 0,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2805,7 +2805,7 @@
   "pdftotext, layout": {
    "right": 19,
    "dates": 1,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2816,7 +2816,7 @@
   "Apache Tika": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2833,7 +2833,7 @@
   "PDF.js": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2844,7 +2844,7 @@
   "pdfminer.six": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2855,7 +2855,7 @@
   "pdfplumber": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2866,7 +2866,7 @@
   "pypdf": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2877,7 +2877,7 @@
   "pypdf, layout": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2888,7 +2888,7 @@
   "PyMuPDF": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2899,7 +2899,7 @@
   "PyMuPDF, sorted": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2910,7 +2910,7 @@
   "PDFium": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2921,7 +2921,7 @@
   "pdftotext": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2932,7 +2932,7 @@
   "pdftotext, layout": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2943,7 +2943,7 @@
   "Apache Tika": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2956,7 +2956,7 @@
   "PDF.js": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2975,7 +2975,7 @@
   "pdfminer.six": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -2994,7 +2994,7 @@
   "pdfplumber": {
    "right": 2,
    "dates": 0,
-   "contact": 3,
+   "contact": 4,
    "broken": [
     "Backend Developer",
     "Example Logistics",
@@ -3167,7 +3167,7 @@
   "PyMuPDF": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -3186,7 +3186,7 @@
   "PyMuPDF, sorted": {
    "right": 18,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [
     "Cut the time to find a file in the office archive from four minutes to ten seconds"
    ],
@@ -3201,7 +3201,7 @@
   "PDFium": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -3220,7 +3220,7 @@
   "pdftotext": {
    "right": 19,
    "dates": 0,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -3239,7 +3239,7 @@
   "pdftotext, layout": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],
@@ -3258,7 +3258,7 @@
   "Apache Tika": {
    "right": 19,
    "dates": 2,
-   "contact": 4,
+   "contact": 5,
    "broken": [],
    "elsewhere": [],
    "joined": [],

@@ -25,7 +25,7 @@ In how many of the eleven everything was right:
 **Text**: all 19 sentences, job titles, companies and skills are whole and stand under their own heading. A heading counts when it has a line to itself, or a wide gap after it. An icon in front of it is fine. **Dates**: nothing stands between a job and its date. **Contact**: name, mail, phone, place and GitHub name are whole.
 
 - **One is right everywhere:** `sb2nov`. Two more miss a single thing. In `jake` pdftotext puts the dates in the wrong place, and in `moderncv-classic` pypdf in layout mode writes "AlexRivera".
-- **Awesome-CV loses its hyphens in all eleven.** The one in "queue-lite" comes out as a soft hyphen (U+00AD), a sign nobody sees, and PDF.js leaves it out: "queuelite". A search for "queue-lite" finds nothing. The sample PDF in its own repository has it too. The cause is one word in the class: with `Renderer=Node` in place of `Renderer=HarfBuzz` the hyphens are right (`awesome-cv-node`), and at 150 dpi not one pixel of the page is different.
+- **Awesome-CV loses its hyphens in all eleven.** The one in "queue-lite" comes out as a soft hyphen (U+00AD), a sign nobody sees, and PDF.js leaves it out: "queuelite". A search for "queue-lite" finds nothing. The sample PDF in its own repository has it too. In the font, Source Sans 3, the hyphen shares its shape with the soft hyphen and two more signs, and luaotfload in its HarfBuzz mode writes the wrong one of them into the PDF. The lines called `KEEP_HYPHENS` in [build.py](build.py) mend that (`awesome-cv-hyphens`), and at 150 dpi not one pixel of the page is different. `Renderer=Node` in the class brings the hyphens back too, but then "Backend Developer" is read as "BACKEND DEVELOPER".
 - **LaTeX writes no spaces.** None of the thirteen files has a single one. The next word just stands further right, and the reader has to guess. pdfplumber, as it comes, writes "BuilttheparceltrackingAPIinGo" for eight of the thirteen, pypdf for the two built with LuaLaTeX and Source Sans. In pdfLaTeX one line switches real spaces on: `\AddToHook{begindocument}{\pdfinterwordspaceon}`. With it pdfplumber goes from 2 right pieces to 19 in `latexcv-classic-spaces`, but pdfminer.six, which guesses well, falls from 16 to 12.
 - **Icons can become words.** `yaac` comes out as "SUITCASE EXPERIENCE", "GRADUATION-CAP EDUCATION" and "MOBILE-ALT +1 555 0100". Ten of the eleven give at least one icon back by its name in the font.
 - **Two columns** (`altacv`, `deedy`, `latexcv-sidebar`) come out in order when a program follows the file, and mixed when it goes by the place on the page. That is the same as in the first measurement.
@@ -41,7 +41,7 @@ Pieces of 19, dates of 2, contacts of 5.
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | `altacv-spaces` | 19 2 5 | 19 2 5 | 4 1 5 | 19 2 5 | 6 2 5 | 19 2 5 | 9 1 4 | 19 2 5 | 18 2 5 | 9 1 5 | 15 2 5 |
 | `altacv` | 19 2 5 | 19 2 5 | 3 0 4 | 19 2 5 | 6 2 5 | 19 2 5 | 9 1 4 | 19 2 5 | 18 2 5 | 9 1 5 | 15 2 5 |
-| `awesome-cv-node` | 19 2 5 | 19 0 5 | 2 0 4 | 5 0 5 | 5 0 5 | 19 2 3 | 18 2 3 | 19 2 5 | 19 0 5 | 19 1 5 | 19 2 5 |
+| `awesome-cv-hyphens` | 19 2 5 | 19 0 5 | 2 0 4 | 5 0 5 | 5 0 5 | 19 2 3 | 18 2 3 | 19 2 5 | 19 0 5 | 19 1 5 | 19 2 5 |
 | `awesome-cv` | 17 2 5 | 17 0 5 | 0 0 4 | 3 0 5 | 3 0 5 | 17 2 3 | 16 2 3 | 17 2 5 | 17 0 5 | 17 1 5 | 17 2 5 |
 | `billryan` | 19 2 5 | 19 2 5 | 2 0 5 | 19 2 5 | 19 2 5 | 19 2 5 | 17 2 4 | 19 2 5 | 19 2 5 | 19 2 5 | 19 2 5 |
 | `deedy` | 19 2 5 | 19 2 5 | 2 0 4 | 19 2 5 | 7 1 5 | 19 2 5 | 12 1 4 | 17 2 5 | 19 2 5 | 12 1 5 | 18 2 5 |
@@ -56,7 +56,7 @@ Pieces of 19, dates of 2, contacts of 5.
 | `sb2nov` | 19 2 5 | 19 2 5 | 19 2 5 | 19 2 5 | 19 2 5 | 19 2 5 | 19 2 5 | 19 2 5 | 19 2 5 | 19 2 5 | 19 2 5 |
 | `yaac` | 19 2 5 | 19 2 5 | 2 0 4 | 2 0 3 | 2 0 3 | 19 2 5 | 18 2 5 | 19 2 5 | 19 0 5 | 19 2 5 | 19 2 5 |
 
-`-spaces` and `-node` are the two attempts to mend it, not templates.
+`-spaces` and `-hyphens` are the two attempts to mend it, not templates.
 
 ## What this does not show
 

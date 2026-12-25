@@ -6,13 +6,13 @@ Springfield
 Experience
 
 Example Logistics
-BACKEND DEVELOPER
+Backend Developer
 • Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms.
 • Wrote 210 automated tests and a load test that runs before every release.
 • Moved nightly batch jobs to a queue, so one failed job no longer stops the rest.
 
 Sample Bakery
-JUNIOR DEVELOPER
+Junior Developer
 • Built the order system for three shops in Python and PostgreSQL.
 • Added daily backups with a restore test every month.
 • Cut the time to find a file in the office archive from four minutes to ten seconds.
@@ -46,7 +46,7 @@ Tools Docker, GitHub Actions
 
 Education
 Example State University
-BSC COMPUTER SCIENCE
+BSc Computer Science
 
 Springfield
 

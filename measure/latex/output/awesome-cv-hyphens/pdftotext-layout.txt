@@ -7,14 +7,14 @@ Experience
 
 Example Logistics                                                                                                  Remote
                                                                                                        March 2024 - Present
-BACKEND DEVELOPER
+Backend Developer
 • Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms.                           Springfield
 • Wrote 210 automated tests and a load test that runs before every release.                       June 2022 - February 2024
 • Moved nightly batch jobs to a queue, so one failed job no longer stops the rest.
                                                                                                                Springfield
 Sample Bakery                                                                                                     2020 - 2024
 
- JUNIOR DEVELOPER
+ Junior Developer
  • Built the order system for three shops in Python and PostgreSQL.
  • Added daily backups with a restore test every month.
  • Cut the time to find a file in the office archive from four minutes to ten seconds.
@@ -38,5 +38,5 @@ Education
 
 Example State University
 
-BSC COMPUTER SCIENCE
+BSc Computer Science
 

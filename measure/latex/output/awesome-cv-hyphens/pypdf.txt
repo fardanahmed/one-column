@@ -3,12 +3,12 @@ Springfield
 📱 +1 555 0100 | 🖂 alex.rivera@example.com | GITHUB-SQUARE alexrivera
 Experience
 ExampleLogistics Remote
-BACKEND DEVELOPER March2024-Present
+Backend Developer March2024-Present
 • BuilttheparceltrackingAPIinGo. Answerscamebackin120msinsteadof480ms.
 • Wrote210automatedtestsandaloadtestthatrunsbeforeeveryrelease.
 • Movednightlybatchjobstoaqueue,soonefailedjobnolongerstopstherest.
 SampleBakery Springfield
-JUNIOR DEVELOPER June2022-February2024
+Junior Developer June2022-February2024
 • BuilttheordersystemforthreeshopsinPythonandPostgreSQL.
 • Addeddailybackupswitharestoretesteverymonth.
 • Cutthetimetofindafileintheofficearchivefromfourminutestotenseconds.
@@ -23,4 +23,4 @@ Data PostgreSQLandRedis
 Tools Docker,GitHubActions
 Education
 ExampleStateUniversity Springfield
-BSC COMPUTER SCIENCE 2020-2024
+BSc Computer Science 2020-2024

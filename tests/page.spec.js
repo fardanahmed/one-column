@@ -132,13 +132,17 @@ test('with the keyboard the arrow goes from line to line, and the slider says th
   }
   await slider.press('ArrowRight');
   expect(await along(page)).toMatchObject({ last: 48, away: 0 });
-  await slider.press('ArrowDown');
-  expect(await along(page)).toMatchObject({ last: 47, away: 0 });
+  for (const [key, last] of [['ArrowDown', 47], ['ArrowUp', 48], ['ArrowLeft', 47]]) {
+    await slider.press(key);
+    expect(await along(page), key).toMatchObject({ last, away: 0 });
+  }
   // With these the keys belong to the browser: Alt and an arrow go back a page.
   for (const held of ['altKey', 'ctrlKey', 'metaKey']) {
     expect(await slider.evaluate((node, key) => node.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', [key]: true, cancelable: true })), held), held).toBe(true);
   }
   expect(await along(page)).toMatchObject({ last: 47, away: 0 });
+  await slider.press('Tab');
+  await expect(slider).not.toBeFocused();
   // From column to column it takes longer, and points to where it goes.
   for (const [i, [x, y]] of points.entries()) {
     if (!i) continue;

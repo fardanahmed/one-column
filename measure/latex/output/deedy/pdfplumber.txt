@@ -1,0 +1,24 @@
+Alex Rivera
+alex.rivera@example.com|+15550100|Springfield
+EDUCATION EXPERIENCE
+EXAMPLESTATEUNIVERSITY EXAMPLELOGISTICS |BackendDeveloper
+BScComputerScience March2024-Present|Remote
+2020--2024|Springfield • BuilttheparceltrackingAPIinGo.Answerscamebackin120msinsteadof
+480ms.
+• Wrote210automatedtestsandaloadtestthatrunsbeforeeveryrelease.
+LINKS
+• Movednightlybatchjobstoaqueue,soonefailedjobnolongerstopstherest.
+Github://alexrivera
+SAMPLEBAKERY |JuniorDeveloper
+SKILLS June2022-February2024|Springfield
+• BuilttheordersystemforthreeshopsinPythonandPostgreSQL.
+LANGUAGES
+• Addeddailybackupswitharestoretesteverymonth.
+Python,GoandTypeScript
+• Cutthetimetofindafileintheofficearchivefromfourminutestotenseconds.
+DATA
+PostgreSQLandRedis PROJECTS
+TOOLS QUEUE-LITE |PostgreSQL
+Docker,GitHubActions AsmalljobqueueontopofPostgreSQLthattriesagainwhenajobfails.
+STATUS-PAGE |HTML
+ReadshealthchecksfromafileandbuildsoneplainHTMLpage.

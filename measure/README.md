@@ -26,6 +26,8 @@ The first number is how many of 16 pieces stayed whole: a job, a sentence, a con
 - **`doc-rows` breaks ten of eleven.** It is a table with one row for each line. The file itself stores left, right, left, right. Only pdftotext puts it back in order.
 - No reader lost a word. What breaks is the order.
 
+Written in LaTeX? [The same test with ten LaTeX templates](latex/README.md).
+
 ## The files
 
 | File | How it was made |

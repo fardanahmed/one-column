@@ -1,0 +1,3281 @@
+{
+ "altacv-spaces": {
+  "PDF.js": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [
+    "U+0083"
+   ],
+   "not written": []
+  },
+  "pdfminer.six": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [
+    "ﬁ",
+    "ﬃ"
+   ],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "cid"
+   ]
+  },
+  "pdfplumber": {
+   "right": 4,
+   "dates": 1,
+   "contact": 5,
+   "broken": [
+    "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest"
+   ],
+   "elsewhere": [
+    "Backend Developer",
+    "Example Logistics",
+    "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
+    "Wrote 210 automated tests and a load test that runs before every release",
+    "Junior Developer",
+    "Sample Bakery",
+    "Built the order system for three shops in Python and PostgreSQL",
+    "Added daily backups with a restore test every month",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds",
+    "Python, Go and TypeScript",
+    "PostgreSQL and Redis",
+    "Docker, GitHub Actions",
+    "BSc Computer Science",
+    "Example State University"
+   ],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "cid"
+   ]
+  },
+  "pypdf": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [
+    "ﬁ",
+    "ﬃ"
+   ],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "map-marker"
+   ]
+  },
+  "pypdf, layout": {
+   "right": 6,
+   "dates": 2,
+   "contact": 5,
+   "broken": [
+    "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest"
+   ],
+   "elsewhere": [
+    "Backend Developer",
+    "Example Logistics",
+    "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
+    "Wrote 210 automated tests and a load test that runs before every release",
+    "Junior Developer",
+    "Sample Bakery",
+    "Built the order system for three shops in Python and PostgreSQL",
+    "Added daily backups with a restore test every month",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds",
+    "Python, Go and TypeScript",
+    "PostgreSQL and Redis",
+    "Docker, GitHub Actions"
+   ],
+   "joined": [
+    "ﬁ",
+    "ﬃ"
+   ],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "actionspostgresql",
+    "githubalexrivera",
+    "longerexample",
+    "map-markerremote",
+    "map-markerspringfield",
+    "typescriptdocker"
+   ]
+  },
+  "PyMuPDF": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [
+    "ﬁ",
+    "ﬃ"
+   ],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "date",
+    "tel"
+   ]
+  },
+  "PyMuPDF, sorted": {
+   "right": 9,
+   "dates": 1,
+   "contact": 4,
+   "broken": [
+    "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest"
+   ],
+   "elsewhere": [
+    "Backend Developer",
+    "Example Logistics",
+    "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
+    "Wrote 210 automated tests and a load test that runs before every release",
+    "Junior Developer",
+    "Sample Bakery",
+    "Built the order system for three shops in Python and PostgreSQL",
+    "Added daily backups with a restore test every month",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds"
+   ],
+   "joined": [
+    "ﬁ",
+    "ﬃ"
+   ],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "tel"
+   ]
+  },
+  "PDFium": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "date",
+    "https",
+    "mailto",
+    "tel"
+   ]
+  },
+  "pdftotext": {
+   "right": 18,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [
+    "Reads health checks from a file and builds one plain HTML page"
+   ],
+   "joined": [
+    "ﬁ",
+    "ﬃ"
+   ],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "date",
+    "https",
+    "mailto",
+    "tel"
+   ]
+  },
+  "pdftotext, layout": {
+   "right": 9,
+   "dates": 1,
+   "contact": 5,
+   "broken": [
+    "Wrote 210 automated tests and a load test that runs before every release"
+   ],
+   "elsewhere": [
+    "Backend Developer",
+    "Example Logistics",
+    "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
+    "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest",
+    "Junior Developer",
+    "Sample Bakery",
+    "Built the order system for three shops in Python and PostgreSQL",
+    "Added daily backups with a restore test every month",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds"
+   ],
+   "joined": [
+    "ﬁ",
+    "ﬃ"
+   ],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "date",
+    "https",
+    "mailto",
+    "tel"
+   ]
+  },
+  "Apache Tika": {
+   "right": 15,
+   "dates": 2,
+   "contact": 5,
+   "broken": [
+    "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
+    "Wrote 210 automated tests and a load test that runs before every release",
+    "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "beforeevery",
+    "date",
+    "https",
+    "longerstops",
+    "mailto",
+    "minutesto",
+    "msinstead",
+    "tel"
+   ]
+  }
+ },
+ "altacv": {
+  "PDF.js": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [
+    "U+0083"
+   ],
+   "not written": []
+  },
+  "pdfminer.six": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [
+    "ﬁ",
+    "ﬃ"
+   ],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "cid"
+   ]
+  },
+  "pdfplumber": {
+   "right": 3,
+   "dates": 0,
+   "contact": 4,
+   "broken": [
+    "Example Logistics",
+    "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
+    "Wrote 210 automated tests and a load test that runs before every release",
+    "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest",
+    "Sample Bakery",
+    "Built the order system for three shops in Python and PostgreSQL",
+    "Added daily backups with a restore test every month",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds",
+    "A small job queue on top of PostgreSQL that tries again when a job fails",
+    "Reads health checks from a file and builds one plain HTML page",
+    "Python, Go and TypeScript",
+    "PostgreSQL and Redis",
+    "Docker, GitHub Actions",
+    "Example State University"
+   ],
+   "elsewhere": [
+    "Backend Developer",
+    "Junior Developer"
+   ],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "addeddailybackupswitharestoretesteverymonth",
+    "answerscamebackin",
+    "asmalljobqueueontopofpostgresqlthattriesagainwhenajob",
+    "automatedtestsandaloadtestthatrunsbefore",
+    "backenddeveloper",
+    "builttheordersystemforthreeshopsinpythonandpostgresql",
+    "builttheparceltrackingapiingo",
+    "cid",
+    "cutthetimetofindafileintheofficearchivefromfourminutes",
+    "everyrelease",
+    "examplelogistics",
+    "examplestateuniversity",
+    "githubactions",
+    "goandtypescript",
+    "insteadof",
+    "movednightlybatchjobstoaqueue",
+    "postgresqlandredis",
+    "readshealthchecksfromafileandbuildsoneplainhtmlpage",
+    "samplebakery",
+    "soonefailedjobnolonger",
+    "stopstherest",
+    "totenseconds"
+   ]
+  },
+  "pypdf": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [
+    "ﬁ",
+    "ﬃ"
+   ],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "map-marker"
+   ]
+  },
+  "pypdf, layout": {
+   "right": 6,
+   "dates": 2,
+   "contact": 5,
+   "broken": [
+    "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest"
+   ],
+   "elsewhere": [
+    "Backend Developer",
+    "Example Logistics",
+    "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
+    "Wrote 210 automated tests and a load test that runs before every release",
+    "Junior Developer",
+    "Sample Bakery",
+    "Built the order system for three shops in Python and PostgreSQL",
+    "Added daily backups with a restore test every month",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds",
+    "Python, Go and TypeScript",
+    "PostgreSQL and Redis",
+    "Docker, GitHub Actions"
+   ],
+   "joined": [
+    "ﬁ",
+    "ﬃ"
+   ],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "actionspostgresql",
+    "githubalexrivera",
+    "map-markerremote",
+    "map-markerspringfield",
+    "typescriptdocker"
+   ]
+  },
+  "PyMuPDF": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [
+    "ﬁ",
+    "ﬃ"
+   ],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "date",
+    "te"
+   ]
+  },
+  "PyMuPDF, sorted": {
+   "right": 9,
+   "dates": 1,
+   "contact": 4,
+   "broken": [
+    "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest"
+   ],
+   "elsewhere": [
+    "Backend Developer",
+    "Example Logistics",
+    "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
+    "Wrote 210 automated tests and a load test that runs before every release",
+    "Junior Developer",
+    "Sample Bakery",
+    "Built the order system for three shops in Python and PostgreSQL",
+    "Added daily backups with a restore test every month",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds"
+   ],
+   "joined": [
+    "ﬁ",
+    "ﬃ"
+   ],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "te"
+   ]
+  },
+  "PDFium": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "date",
+    "https",
+    "mailto",
+    "tel"
+   ]
+  },
+  "pdftotext": {
+   "right": 18,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [
+    "Reads health checks from a file and builds one plain HTML page"
+   ],
+   "joined": [
+    "ﬁ",
+    "ﬃ"
+   ],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "date",
+    "https",
+    "mailto",
+    "tel"
+   ]
+  },
+  "pdftotext, layout": {
+   "right": 9,
+   "dates": 1,
+   "contact": 5,
+   "broken": [
+    "Wrote 210 automated tests and a load test that runs before every release"
+   ],
+   "elsewhere": [
+    "Backend Developer",
+    "Example Logistics",
+    "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
+    "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest",
+    "Junior Developer",
+    "Sample Bakery",
+    "Built the order system for three shops in Python and PostgreSQL",
+    "Added daily backups with a restore test every month",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds"
+   ],
+   "joined": [
+    "ﬁ",
+    "ﬃ"
+   ],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "date",
+    "https",
+    "mailto",
+    "tel"
+   ]
+  },
+  "Apache Tika": {
+   "right": 15,
+   "dates": 2,
+   "contact": 5,
+   "broken": [
+    "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
+    "Wrote 210 automated tests and a load test that runs before every release",
+    "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "beforeevery",
+    "date",
+    "https",
+    "longerstops",
+    "mailto",
+    "minutesto",
+    "msinstead",
+    "tel"
+   ]
+  }
+ },
+ "awesome-cv-node": {
+  "PDF.js": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "github-square",
+    "riveraspringfield"
+   ]
+  },
+  "pdfminer.six": {
+   "right": 19,
+   "dates": 0,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "github-square"
+   ]
+  },
+  "pdfplumber": {
+   "right": 2,
+   "dates": 0,
+   "contact": 4,
+   "broken": [
+    "Backend Developer",
+    "Example Logistics",
+    "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
+    "Wrote 210 automated tests and a load test that runs before every release",
+    "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest",
+    "Junior Developer",
+    "Sample Bakery",
+    "Built the order system for three shops in Python and PostgreSQL",
+    "Added daily backups with a restore test every month",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds",
+    "A small job queue on top of PostgreSQL that tries again when a job fails",
+    "Reads health checks from a file and builds one plain HTML page",
+    "Python, Go and TypeScript",
+    "PostgreSQL and Redis",
+    "Docker, GitHub Actions",
+    "BSc Computer Science",
+    "Example State University"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "addeddailybackupswitharestoretesteverymonth",
+    "answerscamebackin",
+    "asmalljobqueueontopofpostgresqlthattriesagainwhenajobfails",
+    "automatedtestsandaloadtestthatrunsbeforeeveryrelease",
+    "backenddeveloper",
+    "bsccomputerscience",
+    "builttheordersystemforthreeshopsinpythonandpostgresql",
+    "builttheparceltrackingapiingo",
+    "cutthetimetofindafileintheofficearchivefromfourminutestotenseconds",
+    "examplelogistics",
+    "examplestateuniversity",
+    "github-square",
+    "githubactions",
+    "goandtypescript",
+    "juniordeveloper",
+    "movednightlybatchjobstoaqueue",
+    "msinsteadof",
+    "postgresqlandredis",
+    "readshealthchecksfromafileandbuildsoneplainhtmlpage",
+    "samplebakery",
+    "soonefailedjobnolongerstopstherest"
+   ]
+  },
+  "pypdf": {
+   "right": 5,
+   "dates": 0,
+   "contact": 5,
+   "broken": [
+    "Example Logistics",
+    "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
+    "Wrote 210 automated tests and a load test that runs before every release",
+    "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest",
+    "Sample Bakery",
+    "Built the order system for three shops in Python and PostgreSQL",
+    "Added daily backups with a restore test every month",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds",
+    "A small job queue on top of PostgreSQL that tries again when a job fails",
+    "Reads health checks from a file and builds one plain HTML page",
+    "Python, Go and TypeScript",
+    "PostgreSQL and Redis",
+    "Docker, GitHub Actions",
+    "Example State University"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "addeddailybackupswitharestoretesteverymonth",
+    "answerscamebackin",
+    "asmalljobqueueontopofpostgresqlthattriesagainwhenajobfails",
+    "automatedtestsandaloadtestthatrunsbeforeeveryrelease",
+    "builttheordersystemforthreeshopsinpythonandpostgresql",
+    "builttheparceltrackingapiingo",
+    "cutthetimetofindafileintheofficearchivefromfourminutestotenseconds",
+    "examplelogistics",
+    "examplestateuniversity",
+    "github-square",
+    "githubactions",
+    "goandtypescript",
+    "movednightlybatchjobstoaqueue",
+    "msinsteadof",
+    "postgresqlandredis",
+    "readshealthchecksfromafileandbuildsoneplainhtmlpage",
+    "samplebakery",
+    "soonefailedjobnolongerstopstherest"
+   ]
+  },
+  "pypdf, layout": {
+   "right": 5,
+   "dates": 0,
+   "contact": 5,
+   "broken": [
+    "Example Logistics",
+    "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
+    "Wrote 210 automated tests and a load test that runs before every release",
+    "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest",
+    "Sample Bakery",
+    "Built the order system for three shops in Python and PostgreSQL",
+    "Added daily backups with a restore test every month",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds",
+    "A small job queue on top of PostgreSQL that tries again when a job fails",
+    "Reads health checks from a file and builds one plain HTML page",
+    "Python, Go and TypeScript",
+    "PostgreSQL and Redis",
+    "Docker, GitHub Actions",
+    "Example State University"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "addeddailybackupswitharestoretesteverymonth",
+    "answerscamebackin",
+    "asmalljobqueueontopofpostgresqlthattriesagainwhenajobfails",
+    "automatedtestsandaloadtestthatrunsbeforeeveryrelease",
+    "builttheordersystemforthreeshopsinpythonandpostgresql",
+    "builttheparceltrackingapiingo",
+    "cutthetimetofindafileintheofficearchivefromfourminutestotenseconds",
+    "examplelogistics",
+    "examplestateuniversity",
+    "github-square",
+    "githubactions",
+    "goandtypescript",
+    "movednightlybatchjobstoaqueue",
+    "msinsteadof",
+    "postgresqlandredis",
+    "readshealthchecksfromafileandbuildsoneplainhtmlpage",
+    "samplebakery",
+    "soonefailedjobnolongerstopstherest"
+   ]
+  },
+  "PyMuPDF": {
+   "right": 19,
+   "dates": 2,
+   "contact": 3,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "ailto",
+    "el",
+    "lex"
+   ]
+  },
+  "PyMuPDF, sorted": {
+   "right": 18,
+   "dates": 2,
+   "contact": 3,
+   "broken": [
+    "Cut the time to find a file in the office archive from four minutes to ten seconds"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "el",
+    "ofice",
+    "springfeld"
+   ]
+  },
+  "PDFium": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "mailto",
+    "tel"
+   ]
+  },
+  "pdftotext": {
+   "right": 19,
+   "dates": 0,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "mailto",
+    "tel"
+   ]
+  },
+  "pdftotext, layout": {
+   "right": 19,
+   "dates": 1,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "mailto",
+    "tel"
+   ]
+  },
+  "Apache Tika": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "https",
+    "mailto",
+    "tel"
+   ]
+  }
+ },
+ "awesome-cv": {
+  "PDF.js": {
+   "right": 17,
+   "dates": 2,
+   "contact": 5,
+   "broken": [
+    "queue-lite",
+    "status-page"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "github-square",
+    "queuelite",
+    "riveraspringfield",
+    "statuspage"
+   ]
+  },
+  "pdfminer.six": {
+   "right": 17,
+   "dates": 0,
+   "contact": 5,
+   "broken": [
+    "queue-lite",
+    "status-page"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 5,
+   "odd": [],
+   "not written": [
+    "github-square",
+    "queuelite",
+    "statuspage"
+   ]
+  },
+  "pdfplumber": {
+   "right": 0,
+   "dates": 0,
+   "contact": 4,
+   "broken": [
+    "Backend Developer",
+    "Example Logistics",
+    "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
+    "Wrote 210 automated tests and a load test that runs before every release",
+    "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest",
+    "Junior Developer",
+    "Sample Bakery",
+    "Built the order system for three shops in Python and PostgreSQL",
+    "Added daily backups with a restore test every month",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds",
+    "queue-lite",
+    "A small job queue on top of PostgreSQL that tries again when a job fails",
+    "status-page",
+    "Reads health checks from a file and builds one plain HTML page",
+    "Python, Go and TypeScript",
+    "PostgreSQL and Redis",
+    "Docker, GitHub Actions",
+    "BSc Computer Science",
+    "Example State University"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 5,
+   "odd": [],
+   "not written": [
+    "addeddailybackupswitharestoretesteverymonth",
+    "answerscamebackin",
+    "asmalljobqueueontopofpostgresqlthattriesagainwhenajobfails",
+    "automatedtestsandaloadtestthatrunsbeforeeveryrelease",
+    "backenddeveloper",
+    "bsccomputerscience",
+    "builttheordersystemforthreeshopsinpythonandpostgresql",
+    "builttheparceltrackingapiingo",
+    "cutthetimetofindafileintheofficearchivefromfourminutestotenseconds",
+    "examplelogistics",
+    "examplestateuniversity",
+    "github-square",
+    "githubactions",
+    "goandtypescript",
+    "juniordeveloper",
+    "movednightlybatchjobstoaqueue",
+    "msinsteadof",
+    "postgresqlandredis",
+    "queuelite",
+    "readshealthchecksfromafileandbuildsoneplainhtmlpage",
+    "samplebakery",
+    "soonefailedjobnolongerstopstherest",
+    "statuspage"
+   ]
+  },
+  "pypdf": {
+   "right": 3,
+   "dates": 0,
+   "contact": 5,
+   "broken": [
+    "Example Logistics",
+    "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
+    "Wrote 210 automated tests and a load test that runs before every release",
+    "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest",
+    "Sample Bakery",
+    "Built the order system for three shops in Python and PostgreSQL",
+    "Added daily backups with a restore test every month",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds",
+    "queue-lite",
+    "A small job queue on top of PostgreSQL that tries again when a job fails",
+    "status-page",
+    "Reads health checks from a file and builds one plain HTML page",
+    "Python, Go and TypeScript",
+    "PostgreSQL and Redis",
+    "Docker, GitHub Actions",
+    "Example State University"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 5,
+   "odd": [],
+   "not written": [
+    "addeddailybackupswitharestoretesteverymonth",
+    "answerscamebackin",
+    "asmalljobqueueontopofpostgresqlthattriesagainwhenajobfails",
+    "automatedtestsandaloadtestthatrunsbeforeeveryrelease",
+    "builttheordersystemforthreeshopsinpythonandpostgresql",
+    "builttheparceltrackingapiingo",
+    "cutthetimetofindafileintheofficearchivefromfourminutestotenseconds",
+    "examplelogistics",
+    "examplestateuniversity",
+    "github-square",
+    "githubactions",
+    "goandtypescript",
+    "movednightlybatchjobstoaqueue",
+    "msinsteadof",
+    "postgresqlandredis",
+    "queuelite",
+    "readshealthchecksfromafileandbuildsoneplainhtmlpage",
+    "samplebakery",
+    "soonefailedjobnolongerstopstherest",
+    "statuspage"
+   ]
+  },
+  "pypdf, layout": {
+   "right": 3,
+   "dates": 0,
+   "contact": 5,
+   "broken": [
+    "Example Logistics",
+    "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
+    "Wrote 210 automated tests and a load test that runs before every release",
+    "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest",
+    "Sample Bakery",
+    "Built the order system for three shops in Python and PostgreSQL",
+    "Added daily backups with a restore test every month",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds",
+    "queue-lite",
+    "A small job queue on top of PostgreSQL that tries again when a job fails",
+    "status-page",
+    "Reads health checks from a file and builds one plain HTML page",
+    "Python, Go and TypeScript",
+    "PostgreSQL and Redis",
+    "Docker, GitHub Actions",
+    "Example State University"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 5,
+   "odd": [],
+   "not written": [
+    "addeddailybackupswitharestoretesteverymonth",
+    "answerscamebackin",
+    "asmalljobqueueontopofpostgresqlthattriesagainwhenajobfails",
+    "automatedtestsandaloadtestthatrunsbeforeeveryrelease",
+    "builttheordersystemforthreeshopsinpythonandpostgresql",
+    "builttheparceltrackingapiingo",
+    "cutthetimetofindafileintheofficearchivefromfourminutestotenseconds",
+    "examplelogistics",
+    "examplestateuniversity",
+    "github-square",
+    "githubactions",
+    "goandtypescript",
+    "movednightlybatchjobstoaqueue",
+    "msinsteadof",
+    "postgresqlandredis",
+    "queuelite",
+    "readshealthchecksfromafileandbuildsoneplainhtmlpage",
+    "samplebakery",
+    "soonefailedjobnolongerstopstherest",
+    "statuspage"
+   ]
+  },
+  "PyMuPDF": {
+   "right": 17,
+   "dates": 2,
+   "contact": 3,
+   "broken": [
+    "queue-lite",
+    "status-page"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 5,
+   "odd": [],
+   "not written": [
+    "ailto",
+    "el",
+    "lex",
+    "queuelite",
+    "statuspage"
+   ]
+  },
+  "PyMuPDF, sorted": {
+   "right": 16,
+   "dates": 2,
+   "contact": 3,
+   "broken": [
+    "Cut the time to find a file in the office archive from four minutes to ten seconds",
+    "queue-lite",
+    "status-page"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 5,
+   "odd": [],
+   "not written": [
+    "el",
+    "ofice",
+    "queuelite",
+    "springfeld",
+    "statuspage"
+   ]
+  },
+  "PDFium": {
+   "right": 17,
+   "dates": 2,
+   "contact": 5,
+   "broken": [
+    "queue-lite",
+    "status-page"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 5,
+   "odd": [],
+   "not written": [
+    "mailto",
+    "queuelite",
+    "statuspage",
+    "tel"
+   ]
+  },
+  "pdftotext": {
+   "right": 17,
+   "dates": 0,
+   "contact": 5,
+   "broken": [
+    "queue-lite",
+    "status-page"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 5,
+   "odd": [],
+   "not written": [
+    "mailto",
+    "queuelite",
+    "statuspage",
+    "tel"
+   ]
+  },
+  "pdftotext, layout": {
+   "right": 17,
+   "dates": 1,
+   "contact": 5,
+   "broken": [
+    "queue-lite",
+    "status-page"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 5,
+   "odd": [],
+   "not written": [
+    "mailto",
+    "queuelite",
+    "statuspage",
+    "tel"
+   ]
+  },
+  "Apache Tika": {
+   "right": 17,
+   "dates": 2,
+   "contact": 5,
+   "broken": [
+    "queue-lite",
+    "status-page"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 5,
+   "odd": [],
+   "not written": [
+    "https",
+    "mailto",
+    "queuelite",
+    "statuspage",
+    "tel"
+   ]
+  }
+ },
+ "billryan": {
+  "PDF.js": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [
+    "U+F085",
+    "U+F095",
+    "U+F09B",
+    "U+F0C0",
+    "U+F0E0",
+    "U+F121",
+    "U+F19D"
+   ],
+   "not written": []
+  },
+  "pdfminer.six": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [
+    "U+F085",
+    "U+F095",
+    "U+F09B",
+    "U+F0C0",
+    "U+F0E0",
+    "U+F121",
+    "U+F19D"
+   ],
+   "not written": []
+  },
+  "pdfplumber": {
+   "right": 2,
+   "dates": 0,
+   "contact": 5,
+   "broken": [
+    "Backend Developer",
+    "Example Logistics",
+    "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
+    "Wrote 210 automated tests and a load test that runs before every release",
+    "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest",
+    "Junior Developer",
+    "Sample Bakery",
+    "Built the order system for three shops in Python and PostgreSQL",
+    "Added daily backups with a restore test every month",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds",
+    "A small job queue on top of PostgreSQL that tries again when a job fails",
+    "Reads health checks from a file and builds one plain HTML page",
+    "Python, Go and TypeScript",
+    "PostgreSQL and Redis",
+    "Docker, GitHub Actions",
+    "BSc Computer Science",
+    "Example State University"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [
+    "U+F085",
+    "U+F095",
+    "U+F09B",
+    "U+F0C0",
+    "U+F0E0",
+    "U+F121",
+    "U+F19D"
+   ],
+   "not written": [
+    "addeddailybackupswitharestoretesteverymonth",
+    "answerscamebackin",
+    "asmalljobqueueontopofpostgresqlthattriesagainwhenajobfails",
+    "automatedtestsandaloadtestthatrunsbeforeeveryrelease",
+    "backenddeveloper",
+    "bsccomputerscience",
+    "builttheordersystemforthreeshopsinpythonandpostgresql",
+    "builttheparceltrackingapiingo",
+    "cutthetimetofindafileintheofficearchivefromfourminutestotenseconds",
+    "examplelogistics",
+    "examplestateuniversity",
+    "githubactions",
+    "goandtypescript",
+    "juniordeveloper",
+    "movednightlybatchjobstoaqueue",
+    "msinsteadof",
+    "postgresqlandredis",
+    "readshealthchecksfromafileandbuildsoneplainhtmlpage",
+    "samplebakery",
+    "soonefailedjobnolongerstopstherest"
+   ]
+  },
+  "pypdf": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [
+    "U+F085",
+    "U+F095",
+    "U+F09B",
+    "U+F0C0",
+    "U+F0E0",
+    "U+F121",
+    "U+F19D"
+   ],
+   "not written": []
+  },
+  "pypdf, layout": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [
+    "U+F085",
+    "U+F095",
+    "U+F09B",
+    "U+F0C0",
+    "U+F0E0",
+    "U+F121",
+    "U+F19D"
+   ],
+   "not written": []
+  },
+  "PyMuPDF": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [
+    "U+F085",
+    "U+F095",
+    "U+F09B",
+    "U+F0C0",
+    "U+F0E0",
+    "U+F121",
+    "U+F19D"
+   ],
+   "not written": []
+  },
+  "PyMuPDF, sorted": {
+   "right": 17,
+   "dates": 2,
+   "contact": 4,
+   "broken": [
+    "Cut the time to find a file in the office archive from four minutes to ten seconds",
+    "Reads health checks from a file and builds one plain HTML page"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [
+    "U+F085",
+    "U+F095",
+    "U+F09B",
+    "U+F0C0",
+    "U+F0E0",
+    "U+F121",
+    "U+F19D"
+   ],
+   "not written": [
+    "fle",
+    "fnd",
+    "ofice",
+    "springfeld"
+   ]
+  },
+  "PDFium": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [
+    "U+F085",
+    "U+F095",
+    "U+F09B",
+    "U+F0C0",
+    "U+F0E0",
+    "U+F121",
+    "U+F19D"
+   ],
+   "not written": []
+  },
+  "pdftotext": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [
+    "U+F085",
+    "U+F095",
+    "U+F09B",
+    "U+F0C0",
+    "U+F0E0",
+    "U+F121",
+    "U+F19D"
+   ],
+   "not written": []
+  },
+  "pdftotext, layout": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [
+    "U+F085",
+    "U+F095",
+    "U+F09B",
+    "U+F0C0",
+    "U+F0E0",
+    "U+F121",
+    "U+F19D"
+   ],
+   "not written": []
+  },
+  "Apache Tika": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [
+    "U+F085",
+    "U+F095",
+    "U+F09B",
+    "U+F0C0",
+    "U+F0E0",
+    "U+F121",
+    "U+F19D"
+   ],
+   "not written": [
+    "mailto"
+   ]
+  }
+ },
+ "deedy": {
+  "PDF.js": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "riveraalex"
+   ]
+  },
+  "pdfminer.six": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdfplumber": {
+   "right": 2,
+   "dates": 0,
+   "contact": 4,
+   "broken": [
+    "Backend Developer",
+    "Example Logistics",
+    "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
+    "Wrote 210 automated tests and a load test that runs before every release",
+    "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest",
+    "Junior Developer",
+    "Sample Bakery",
+    "Built the order system for three shops in Python and PostgreSQL",
+    "Added daily backups with a restore test every month",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds",
+    "A small job queue on top of PostgreSQL that tries again when a job fails",
+    "Reads health checks from a file and builds one plain HTML page",
+    "Python, Go and TypeScript",
+    "PostgreSQL and Redis",
+    "Docker, GitHub Actions",
+    "BSc Computer Science",
+    "Example State University"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "addeddailybackupswitharestoretesteverymonth",
+    "answerscamebackin",
+    "asmalljobqueueontopofpostgresqlthattriesagainwhenajobfails",
+    "automatedtestsandaloadtestthatrunsbeforeeveryrelease",
+    "backenddeveloper",
+    "bsccomputerscience",
+    "builttheordersystemforthreeshopsinpythonandpostgresql",
+    "builttheparceltrackingapiingo",
+    "cutthetimetofindafileintheofficearchivefromfourminutestotenseconds",
+    "examplelogistics",
+    "examplestateuniversity",
+    "githubactions",
+    "goandtypescript",
+    "juniordeveloper",
+    "movednightlybatchjobstoaqueue",
+    "msinsteadof",
+    "postgresqlandredis",
+    "readshealthchecksfromafileandbuildsoneplainhtmlpage",
+    "samplebakery",
+    "soonefailedjobnolongerstopstherest"
+   ]
+  },
+  "pypdf": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pypdf, layout": {
+   "right": 7,
+   "dates": 1,
+   "contact": 5,
+   "broken": [
+    "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
+    "Wrote 210 automated tests and a load test that runs before every release",
+    "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest",
+    "Built the order system for three shops in Python and PostgreSQL",
+    "Added daily backups with a restore test every month",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds",
+    "A small job queue on top of PostgreSQL that tries again when a job fails",
+    "Reads health checks from a file and builds one plain HTML page",
+    "Python, Go and TypeScript",
+    "Docker, GitHub Actions"
+   ],
+   "elsewhere": [
+    "BSc Computer Science",
+    "Example State University"
+   ],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "afileintheofficearchivefrom",
+    "ajob",
+    "aload",
+    "builtthe",
+    "dailybackups",
+    "failedjobno",
+    "fileand",
+    "forthreeshops",
+    "fourminutes",
+    "ingo",
+    "jobstoa",
+    "nightlybatch",
+    "parceltracking",
+    "restoretest",
+    "runsbefore",
+    "stopsthe",
+    "testsand",
+    "testthat",
+    "tofind",
+    "totenseconds",
+    "triesagain",
+    "witha"
+   ]
+  },
+  "PyMuPDF": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "PyMuPDF, sorted": {
+   "right": 12,
+   "dates": 1,
+   "contact": 4,
+   "broken": [
+    "Cut the time to find a file in the office archive from four minutes to ten seconds",
+    "Reads health checks from a file and builds one plain HTML page"
+   ],
+   "elsewhere": [
+    "Built the order system for three shops in Python and PostgreSQL",
+    "Added daily backups with a restore test every month",
+    "Docker, GitHub Actions",
+    "BSc Computer Science",
+    "Example State University"
+   ],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "fle",
+    "fnd",
+    "offce",
+    "springfeld"
+   ]
+  },
+  "PDFium": {
+   "right": 17,
+   "dates": 2,
+   "contact": 5,
+   "broken": [
+    "Wrote 210 automated tests and a load test that runs before every release",
+    "Built the order system for three shops in Python and PostgreSQL"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "forthree",
+    "thatruns"
+   ]
+  },
+  "pdftotext": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdftotext, layout": {
+   "right": 12,
+   "dates": 1,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [
+    "Built the order system for three shops in Python and PostgreSQL",
+    "Added daily backups with a restore test every month",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds",
+    "PostgreSQL and Redis",
+    "Docker, GitHub Actions",
+    "BSc Computer Science",
+    "Example State University"
+   ],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "Apache Tika": {
+   "right": 18,
+   "dates": 2,
+   "contact": 5,
+   "broken": [
+    "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "stateuniversity"
+   ]
+  }
+ },
+ "jake": {
+  "PDF.js": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdfminer.six": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdfplumber": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pypdf": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pypdf, layout": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "PyMuPDF": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "PyMuPDF, sorted": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "PDFium": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdftotext": {
+   "right": 19,
+   "dates": 0,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdftotext, layout": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "Apache Tika": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  }
+ },
+ "latexcv-classic-spaces": {
+  "PDF.js": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "resumebackend"
+   ]
+  },
+  "pdfminer.six": {
+   "right": 12,
+   "dates": 1,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [
+    "Backend Developer",
+    "Example Logistics",
+    "queue-lite",
+    "A small job queue on top of PostgreSQL that tries again when a job fails",
+    "Python, Go and TypeScript",
+    "PostgreSQL and Redis",
+    "Docker, GitHub Actions"
+   ],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdfplumber": {
+   "right": 19,
+   "dates": 2,
+   "contact": 4,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pypdf": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pypdf, layout": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "PyMuPDF": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "PyMuPDF, sorted": {
+   "right": 17,
+   "dates": 2,
+   "contact": 4,
+   "broken": [
+    "Cut the time to find a file in the office archive from four minutes to ten seconds",
+    "Reads health checks from a file and builds one plain HTML page"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "fle",
+    "fnd",
+    "ofce",
+    "springfeld"
+   ]
+  },
+  "PDFium": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdftotext": {
+   "right": 19,
+   "dates": 0,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdftotext, layout": {
+   "right": 19,
+   "dates": 1,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "Apache Tika": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  }
+ },
+ "latexcv-classic": {
+  "PDF.js": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "resumebackend"
+   ]
+  },
+  "pdfminer.six": {
+   "right": 16,
+   "dates": 1,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [
+    "Python, Go and TypeScript",
+    "PostgreSQL and Redis",
+    "Docker, GitHub Actions"
+   ],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdfplumber": {
+   "right": 2,
+   "dates": 0,
+   "contact": 4,
+   "broken": [
+    "Backend Developer",
+    "Example Logistics",
+    "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
+    "Wrote 210 automated tests and a load test that runs before every release",
+    "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest",
+    "Junior Developer",
+    "Sample Bakery",
+    "Built the order system for three shops in Python and PostgreSQL",
+    "Added daily backups with a restore test every month",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds",
+    "A small job queue on top of PostgreSQL that tries again when a job fails",
+    "Reads health checks from a file and builds one plain HTML page",
+    "Python, Go and TypeScript",
+    "PostgreSQL and Redis",
+    "Docker, GitHub Actions",
+    "BSc Computer Science",
+    "Example State University"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "addeddailybackupswitharestoretesteverymonth",
+    "answerscamebackin",
+    "asmalljobqueueontopofpostgresqlthattriesagainwhenajobfails",
+    "automatedtestsandaloadtestthatrunsbeforeeveryrelease",
+    "backenddeveloper",
+    "backenddeveloper-examplelogistics",
+    "bsccomputerscience-examplestateuniversity",
+    "builttheordersystemforthreeshopsinpythonandpostgresql",
+    "builttheparceltrackingapiingo",
+    "cutthetimetofindafileintheofficearchivefromfourminutestotenseconds",
+    "githubactions",
+    "goandtypescript",
+    "juniordeveloper-samplebakery",
+    "movednightlybatchjobstoaqueue",
+    "msinsteadof",
+    "postgresqlandredis",
+    "queue-lite-postgresql",
+    "readshealthchecksfromafileandbuildsoneplainhtmlpage",
+    "soonefailedjobnolongerstopstherest",
+    "status-page-html"
+   ]
+  },
+  "pypdf": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pypdf, layout": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "developer-example",
+    "developer-sample",
+    "queue-lite-postgresql",
+    "science-example",
+    "status-page-html"
+   ]
+  },
+  "PyMuPDF": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "PyMuPDF, sorted": {
+   "right": 17,
+   "dates": 2,
+   "contact": 4,
+   "broken": [
+    "Cut the time to find a file in the office archive from four minutes to ten seconds",
+    "Reads health checks from a file and builds one plain HTML page"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "fle",
+    "fnd",
+    "ofce",
+    "springfeld"
+   ]
+  },
+  "PDFium": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdftotext": {
+   "right": 19,
+   "dates": 0,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdftotext, layout": {
+   "right": 19,
+   "dates": 1,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "Apache Tika": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  }
+ },
+ "latexcv-sidebar": {
+  "PDF.js": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [
+    "U+0087",
+    "U+F1C0"
+   ],
+   "not written": []
+  },
+  "pdfminer.six": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [
+    "U+F1C0"
+   ],
+   "not written": [
+    "cid"
+   ]
+  },
+  "pdfplumber": {
+   "right": 3,
+   "dates": 0,
+   "contact": 4,
+   "broken": [
+    "Example Logistics",
+    "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
+    "Wrote 210 automated tests and a load test that runs before every release",
+    "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest",
+    "Sample Bakery",
+    "Built the order system for three shops in Python and PostgreSQL",
+    "Added daily backups with a restore test every month",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds",
+    "A small job queue on top of PostgreSQL that tries again when a job fails",
+    "Reads health checks from a file and builds one plain HTML page",
+    "Python, Go and TypeScript",
+    "PostgreSQL and Redis",
+    "Docker, GitHub Actions",
+    "Example State University"
+   ],
+   "elsewhere": [
+    "Backend Developer",
+    "Junior Developer"
+   ],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [
+    "U+F1C0"
+   ],
+   "not written": [
+    "addeddailybackupswitharestoretesteverymonth",
+    "answerscamebackin",
+    "asmalljobqueueontopofpostgresqlthattriesagainwhenajobfails",
+    "automatedtestsandaloadtestthatrunsbeforeeveryrelease",
+    "builttheordersystemforthreeshopsinpythonandpostgresql",
+    "builttheparceltrackingapiingo",
+    "cid",
+    "cutthetimetofindafileintheofficearchivefromfourminutestotenseconds",
+    "examplelogistics",
+    "examplestateuniversity",
+    "githubactions",
+    "goandtypescript",
+    "movednightlybatchjobstoaqueue",
+    "msinsteadof",
+    "postgresqlandredis",
+    "readshealthchecksfromafileandbuildsoneplainhtmlpage",
+    "samplebakery",
+    "soonefailedjobnolongerstopstherest"
+   ]
+  },
+  "pypdf": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [
+    "U+F1C0"
+   ],
+   "not written": []
+  },
+  "pypdf, layout": {
+   "right": 14,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [
+    "Junior Developer",
+    "Sample Bakery",
+    "Built the order system for three shops in Python and PostgreSQL",
+    "Added daily backups with a restore test every month",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds"
+   ],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [
+    "U+F1C0"
+   ],
+   "not written": []
+  },
+  "PyMuPDF": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [
+    "U+0087",
+    "U+F1C0"
+   ],
+   "not written": []
+  },
+  "PyMuPDF, sorted": {
+   "right": 14,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [
+    "Junior Developer",
+    "Sample Bakery",
+    "Built the order system for three shops in Python and PostgreSQL",
+    "Added daily backups with a restore test every month",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds"
+   ],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [
+    "U+0087",
+    "U+F1C0"
+   ],
+   "not written": []
+  },
+  "PDFium": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [
+    "U+0087",
+    "U+F1C0"
+   ],
+   "not written": []
+  },
+  "pdftotext": {
+   "right": 17,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [
+    "BSc Computer Science",
+    "Example State University"
+   ],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [
+    "U+F1C0"
+   ],
+   "not written": []
+  },
+  "pdftotext, layout": {
+   "right": 13,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [
+    "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest",
+    "Junior Developer",
+    "Sample Bakery",
+    "Built the order system for three shops in Python and PostgreSQL",
+    "Added daily backups with a restore test every month",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds"
+   ],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [
+    "U+F1C0"
+   ],
+   "not written": []
+  },
+  "Apache Tika": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [
+    "U+F1C0"
+   ],
+   "not written": [
+    "mailto"
+   ]
+  }
+ },
+ "mcdowell": {
+  "PDF.js": {
+   "right": 19,
+   "dates": 2,
+   "contact": 4,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdfminer.six": {
+   "right": 19,
+   "dates": 0,
+   "contact": 4,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdfplumber": {
+   "right": 2,
+   "dates": 0,
+   "contact": 4,
+   "broken": [
+    "Backend Developer",
+    "Example Logistics",
+    "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
+    "Wrote 210 automated tests and a load test that runs before every release",
+    "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest",
+    "Junior Developer",
+    "Sample Bakery",
+    "Built the order system for three shops in Python and PostgreSQL",
+    "Added daily backups with a restore test every month",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds",
+    "A small job queue on top of PostgreSQL that tries again when a job fails",
+    "Reads health checks from a file and builds one plain HTML page",
+    "Python, Go and TypeScript",
+    "PostgreSQL and Redis",
+    "Docker, GitHub Actions",
+    "BSc Computer Science",
+    "Example State University"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "addeddailybackupswitharestoretesteverymonth",
+    "answerscamebackin",
+    "asmalljobqueueontopofpostgresqlthattriesagainwhenajobfails",
+    "automatedtestsandaloadtestthatrunsbeforeeveryrelease",
+    "backenddeveloper",
+    "bsccomputerscience",
+    "builttheordersystemforthreeshopsinpythonandpostgresql",
+    "builttheparceltrackingapiingo",
+    "cutthetimetofindafileintheofficearchivefromfourminutestotenseconds",
+    "examplelogistics",
+    "examplestateuniversity",
+    "githubactions",
+    "goandtypescript",
+    "juniordeveloper",
+    "movednightlybatchjobstoaqueue",
+    "msinsteadof",
+    "postgresqlandredis",
+    "readshealthchecksfromafileandbuildsoneplainhtmlpage",
+    "samplebakery",
+    "soonefailedjobnolongerstopstherest"
+   ]
+  },
+  "pypdf": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pypdf, layout": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "PyMuPDF": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "PyMuPDF, sorted": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "PDFium": {
+   "right": 19,
+   "dates": 2,
+   "contact": 4,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "ale",
+    "ri",
+    "ver"
+   ]
+  },
+  "pdftotext": {
+   "right": 17,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [
+    "BSc Computer Science",
+    "Example State University"
+   ],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdftotext, layout": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "Apache Tika": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  }
+ },
+ "moderncv-banking": {
+  "PDF.js": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdfminer.six": {
+   "right": 19,
+   "dates": 0,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdfplumber": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pypdf": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "mobile-screen"
+   ]
+  },
+  "pypdf, layout": {
+   "right": 19,
+   "dates": 2,
+   "contact": 4,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "githubalexrivera",
+    "mobile-screen"
+   ]
+  },
+  "PyMuPDF": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "PyMuPDF, sorted": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "PDFium": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdftotext": {
+   "right": 19,
+   "dates": 0,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdftotext, layout": {
+   "right": 19,
+   "dates": 1,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "Apache Tika": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "https",
+    "mailto",
+    "tel"
+   ]
+  }
+ },
+ "moderncv-classic": {
+  "PDF.js": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdfminer.six": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdfplumber": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pypdf": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "mobile-screen"
+   ]
+  },
+  "pypdf, layout": {
+   "right": 19,
+   "dates": 2,
+   "contact": 4,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "datapostgresql",
+    "githubalexrivera",
+    "languagespython",
+    "mobile-screen",
+    "queue-litea",
+    "status-pagereads",
+    "toolsdocker"
+   ]
+  },
+  "PyMuPDF": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "PyMuPDF, sorted": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "PDFium": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdftotext": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdftotext, layout": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "Apache Tika": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "https",
+    "mailto",
+    "tel"
+   ]
+  }
+ },
+ "moderncv-contemporary": {
+  "PDF.js": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdfminer.six": {
+   "right": 12,
+   "dates": 0,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [
+    "queue-lite",
+    "A small job queue on top of PostgreSQL that tries again when a job fails",
+    "status-page",
+    "Reads health checks from a file and builds one plain HTML page",
+    "Python, Go and TypeScript",
+    "PostgreSQL and Redis",
+    "Docker, GitHub Actions"
+   ],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdfplumber": {
+   "right": 19,
+   "dates": 2,
+   "contact": 4,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pypdf": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "mobile-screen"
+   ]
+  },
+  "pypdf, layout": {
+   "right": 19,
+   "dates": 0,
+   "contact": 4,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "datapostgresql",
+    "githubalexrivera",
+    "languagespython",
+    "mobile-screen",
+    "queue-litea",
+    "status-pagereads",
+    "toolsdocker"
+   ]
+  },
+  "PyMuPDF": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "PyMuPDF, sorted": {
+   "right": 18,
+   "dates": 2,
+   "contact": 5,
+   "broken": [
+    "Cut the time to find a file in the office archive from four minutes to ten seconds"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "fnid"
+   ]
+  },
+  "PDFium": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdftotext": {
+   "right": 19,
+   "dates": 0,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdftotext, layout": {
+   "right": 19,
+   "dates": 1,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "Apache Tika": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "https",
+    "mailto",
+    "tel"
+   ]
+  }
+ },
+ "sb2nov": {
+  "PDF.js": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdfminer.six": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdfplumber": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pypdf": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pypdf, layout": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "PyMuPDF": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "PyMuPDF, sorted": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "PDFium": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdftotext": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "pdftotext, layout": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  },
+  "Apache Tika": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": []
+  }
+ },
+ "yaac": {
+  "PDF.js": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "angle-right",
+    "graduation-cap",
+    "laptop",
+    "map-marker-alt",
+    "mobile-alt",
+    "suitcase",
+    "tasks"
+   ]
+  },
+  "pdfminer.six": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "angle-right",
+    "graduation-cap",
+    "laptop",
+    "map-marker-alt",
+    "mobile-alt",
+    "suitcase",
+    "tasks"
+   ]
+  },
+  "pdfplumber": {
+   "right": 2,
+   "dates": 0,
+   "contact": 4,
+   "broken": [
+    "Backend Developer",
+    "Example Logistics",
+    "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
+    "Wrote 210 automated tests and a load test that runs before every release",
+    "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest",
+    "Junior Developer",
+    "Sample Bakery",
+    "Built the order system for three shops in Python and PostgreSQL",
+    "Added daily backups with a restore test every month",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds",
+    "A small job queue on top of PostgreSQL that tries again when a job fails",
+    "Reads health checks from a file and builds one plain HTML page",
+    "Python, Go and TypeScript",
+    "PostgreSQL and Redis",
+    "Docker, GitHub Actions",
+    "BSc Computer Science",
+    "Example State University"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "addeddailybackupswitharestoretesteverymonth",
+    "angle-right",
+    "answerscamebackin",
+    "asmalljobqueueontopofpostgresqlthattriesagainwhenajobfails",
+    "automatedtestsandaloadtestthatrunsbeforeeveryrelease",
+    "backenddeveloper",
+    "bsccomputerscience",
+    "builttheordersystemforthreeshopsinpythonandpostgresql",
+    "builttheparceltrackingapiingo",
+    "cutthetimetofindafileintheofficearchivefromfourminutestotenseconds",
+    "examplelogistics",
+    "examplestateuniversity",
+    "githubactions",
+    "githubgithub",
+    "goandtypescript",
+    "graduation-cap",
+    "juniordeveloper",
+    "laptop",
+    "map-marker-alt",
+    "mobile-alt",
+    "movednightlybatchjobstoaqueue",
+    "msinsteadof",
+    "postgresqlandredis",
+    "readshealthchecksfromafileandbuildsoneplainhtmlpage",
+    "samplebakery",
+    "soonefailedjobnolongerstopstherest",
+    "suitcase",
+    "tasks"
+   ]
+  },
+  "pypdf": {
+   "right": 2,
+   "dates": 0,
+   "contact": 3,
+   "broken": [
+    "Backend Developer",
+    "Example Logistics",
+    "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
+    "Wrote 210 automated tests and a load test that runs before every release",
+    "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest",
+    "Junior Developer",
+    "Sample Bakery",
+    "Built the order system for three shops in Python and PostgreSQL",
+    "Added daily backups with a restore test every month",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds",
+    "A small job queue on top of PostgreSQL that tries again when a job fails",
+    "Reads health checks from a file and builds one plain HTML page",
+    "Python, Go and TypeScript",
+    "PostgreSQL and Redis",
+    "Docker, GitHub Actions",
+    "BSc Computer Science",
+    "Example State University"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "addeddailybackupswitharestoretesteverymonth",
+    "angle-right",
+    "answerscamebackin",
+    "asmalljobqueueontopofpostgresqlthattriesagainwhenajobfails",
+    "automatedtestsandaloadtestthatrunsbeforeeveryrelease",
+    "backenddeveloper",
+    "bsccomputerscience",
+    "builttheordersystemforthreeshopsinpythonandpostgresql",
+    "builttheparceltrackingapiingo",
+    "cutthetimetofindafileintheofficearchivefromfourminutestotenseconds",
+    "examplelogistics",
+    "examplestateuniversity",
+    "githubactions",
+    "goandtypescript",
+    "graduation-cap",
+    "juniordeveloper",
+    "laptop",
+    "map-marker-alt",
+    "mobile-alt",
+    "movednightlybatchjobstoaqueue",
+    "msinsteadof",
+    "postgresqlandredis",
+    "readshealthchecksfromafileandbuildsoneplainhtmlpage",
+    "samplebakery",
+    "soonefailedjobnolongerstopstherest",
+    "suitcase",
+    "tasks"
+   ]
+  },
+  "pypdf, layout": {
+   "right": 2,
+   "dates": 0,
+   "contact": 3,
+   "broken": [
+    "Backend Developer",
+    "Example Logistics",
+    "Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms",
+    "Wrote 210 automated tests and a load test that runs before every release",
+    "Moved nightly batch jobs to a queue, so one failed job no longer stops the rest",
+    "Junior Developer",
+    "Sample Bakery",
+    "Built the order system for three shops in Python and PostgreSQL",
+    "Added daily backups with a restore test every month",
+    "Cut the time to find a file in the office archive from four minutes to ten seconds",
+    "A small job queue on top of PostgreSQL that tries again when a job fails",
+    "Reads health checks from a file and builds one plain HTML page",
+    "Python, Go and TypeScript",
+    "PostgreSQL and Redis",
+    "Docker, GitHub Actions",
+    "BSc Computer Science",
+    "Example State University"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "addeddailybackupswitharestoretesteverymonth",
+    "angle-right",
+    "answerscamebackin",
+    "asmalljobqueueontopofpostgresqlthattriesagainwhenajobfails",
+    "automatedtestsandaloadtestthatrunsbeforeeveryrelease",
+    "backenddeveloper",
+    "bsccomputerscience",
+    "builttheordersystemforthreeshopsinpythonandpostgresql",
+    "builttheparceltrackingapiingo",
+    "cutthetimetofindafileintheofficearchivefromfourminutestotenseconds",
+    "examplelogistics",
+    "examplestateuniversity",
+    "githubactions",
+    "goandtypescript",
+    "graduation-cap",
+    "juniordeveloper",
+    "laptop",
+    "map-marker-alt",
+    "mobile-alt",
+    "movednightlybatchjobstoaqueue",
+    "msinsteadof",
+    "postgresqlandredis",
+    "postgresqlpostgresqlpostgresqlpythonhtmlgo",
+    "readshealthchecksfromafileandbuildsoneplainhtmlpage",
+    "samplebakery",
+    "soonefailedjobnolongerstopstherest",
+    "suitcase",
+    "tasks"
+   ]
+  },
+  "PyMuPDF": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "angle-right",
+    "graduation-cap",
+    "laptop",
+    "map-marker-alt",
+    "mobile-alt",
+    "suitcase",
+    "tasks"
+   ]
+  },
+  "PyMuPDF, sorted": {
+   "right": 18,
+   "dates": 2,
+   "contact": 5,
+   "broken": [
+    "Cut the time to find a file in the office archive from four minutes to ten seconds"
+   ],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "ofice"
+   ]
+  },
+  "PDFium": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "angle-right",
+    "graduation-cap",
+    "laptop",
+    "map-marker-alt",
+    "mobile-alt",
+    "suitcase",
+    "tasks"
+   ]
+  },
+  "pdftotext": {
+   "right": 19,
+   "dates": 0,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "angle-ri",
+    "graduati",
+    "laptop",
+    "map-mark",
+    "mobile-a",
+    "suitcase",
+    "tasks"
+   ]
+  },
+  "pdftotext, layout": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "angle-ri",
+    "graduati",
+    "laptop",
+    "map-mark",
+    "mobile-a",
+    "suitcase",
+    "tasks"
+   ]
+  },
+  "Apache Tika": {
+   "right": 19,
+   "dates": 2,
+   "contact": 5,
+   "broken": [],
+   "elsewhere": [],
+   "joined": [],
+   "soft hyphens": 0,
+   "odd": [],
+   "not written": [
+    "angle-right",
+    "graduation-cap",
+    "https",
+    "laptop",
+    "mailto",
+    "map-marker-alt",
+    "mobile-alt",
+    "suitcase",
+    "tasks",
+    "www"
+   ]
+  }
+ }
+}

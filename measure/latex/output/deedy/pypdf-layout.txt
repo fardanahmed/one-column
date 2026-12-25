@@ -1,0 +1,22 @@
+                                        Alex Rivera
+                               alex.rivera@example.com        | +1 555 0100 | Springfield
+
+EDUCATION                                 EXPERIENCE
+EXAMPLE STATE UNIVERSITY                  EXAMPLE LOGISTICS           | Backend Developer
+BSc Computer Science                      March 2024 - Present | Remote
+2020 -- 2024 | Springfield                   • Builtthe parceltracking API inGo. Answers  came back in 120ms  instead of
+                                               480  ms.
+LINKS                                        • Wrote  210  automated  testsand aload testthat runsbefore every release.
+                                             • Moved   nightlybatch jobstoa queue, so one failedjobno longer stopsthe rest.
+Github://alexrivera
+                                          SAMPLE BAKERY          | Junior Developer
+SKILLS                                    June 2022 - February 2024 | Springfield
+                                             • Builtthe order system forthreeshops  in Python and PostgreSQL.
+LANGUAGES                                    • Added  dailybackups  witha restoretest every month.
+Python,Go  and TypeScript                    • Cut the time tofind afileintheofficearchivefrom  fourminutes  totenseconds.
+DATA
+PostgreSQL  and Redis                     PROJECTS
+TOOLS                                     QUEUE-LITE       | PostgreSQL
+Docker,GitHub  Actions                    A small job queue  on top of PostgreSQL   that triesagain when   ajob fails.
+                                          STATUS-PAGE        | HTML
+                                          Reads  health checks  from a fileand builds one plain HTML   page.

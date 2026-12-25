@@ -1,0 +1,26 @@
+ALEX RIVERA RESUME
+CONTACT
+
+EXPERIENCE Springfield
++15550100
+Backend Developer ExampleLogistics,March2024-now
+alex.rivera@example.com
+BuilttheparceltrackingAPIinGo. Answerscamebackin120msinsteadof480ms. (cid:135) github.com/alexrivera
+Wrote210automatedtestsandaloadtestthatrunsbeforeeveryrelease.
+Movednightlybatchjobstoaqueue,soonefailedjobnolongerstopstherest.
+SKILLS
+Junior Developer SampleBakery,June2022-February /
+2024 Python,GoandTypeScript
+BuilttheordersystemforthreeshopsinPythonandPostgreSQL.  PostgreSQLandRedis
+Addeddailybackupswitharestoretesteverymonth. / Docker,GitHubActions
+Cutthetimetofindafileintheofficearchivefromfourminutestotenseconds.
+PROJECTS
+queue-lite PostgreSQL,2024
+AsmalljobqueueontopofPostgreSQLthattriesagainwhenajobfails.
+status-page HTML,2024
+ReadshealthchecksfromafileandbuildsoneplainHTMLpage.
+EDUCATION
+BSc Computer Science ExampleStateUniversity,2020-
+2024
+Springfield
+1

@@ -1,0 +1,42 @@
+\begin{document}
+\name{Alex Rivera}
+\tagline{Backend Developer}
+\personalinfo{%
+  \email{alex.rivera@example.com}
+  \phone{+1 555 0100}
+  \location{Springfield}
+  \github{alexrivera}
+}
+\makecvheader
+\columnratio{0.6}
+\begin{paracol}{2}
+\cvsection{Experience}
+\cvevent{Backend Developer}{Example Logistics}{March 2024 -- Present}{Remote}
+\begin{itemize}
+\item Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms.
+\item Wrote 210 automated tests and a load test that runs before every release.
+\item Moved nightly batch jobs to a queue, so one failed job no longer stops the rest.
+\end{itemize}
+\divider
+\cvevent{Junior Developer}{Sample Bakery}{June 2022 -- February 2024}{Springfield}
+\begin{itemize}
+\item Built the order system for three shops in Python and PostgreSQL.
+\item Added daily backups with a restore test every month.
+\item Cut the time to find a file in the office archive from four minutes to ten seconds.
+\end{itemize}
+\cvsection{Projects}
+\cvevent{queue-lite}{}{}{}
+A small job queue on top of PostgreSQL that tries again when a job fails.
+\divider
+\cvevent{status-page}{}{}{}
+Reads health checks from a file and builds one plain HTML page.
+\switchcolumn
+\cvsection{Skills}
+\cvtag{Python, Go and TypeScript}\\
+\cvtag{PostgreSQL and Redis}\\
+\cvtag{Docker, GitHub Actions}
+
+\cvsection{Education}
+\cvevent{BSc Computer Science}{Example State University}{2020 -- 2024}{}
+\end{paracol}
+\end{document}

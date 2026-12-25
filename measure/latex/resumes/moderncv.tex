@@ -1,0 +1,30 @@
+\name{Alex}{Rivera}
+\address{Springfield}{}{}
+\phone[mobile]{+1~555~0100}
+\email{alex.rivera@example.com}
+\social[github]{alexrivera}
+\begin{document}
+\makecvtitle
+\section{Experience}
+\cventry{March 2024 -- Present}{Backend Developer}{Example Logistics}{Remote}{}{%
+\begin{itemize}
+\item Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms.
+\item Wrote 210 automated tests and a load test that runs before every release.
+\item Moved nightly batch jobs to a queue, so one failed job no longer stops the rest.
+\end{itemize}}
+\cventry{June 2022 -- February 2024}{Junior Developer}{Sample Bakery}{Springfield}{}{%
+\begin{itemize}
+\item Built the order system for three shops in Python and PostgreSQL.
+\item Added daily backups with a restore test every month.
+\item Cut the time to find a file in the office archive from four minutes to ten seconds.
+\end{itemize}}
+\section{Projects}
+\cvitem{queue-lite}{A small job queue on top of PostgreSQL that tries again when a job fails.}
+\cvitem{status-page}{Reads health checks from a file and builds one plain HTML page.}
+\section{Skills}
+\cvitem{Languages}{Python, Go and TypeScript}
+\cvitem{Data}{PostgreSQL and Redis}
+\cvitem{Tools}{Docker, GitHub Actions}
+\section{Education}
+\cventry{2020 -- 2024}{BSc Computer Science}{Example State University}{Springfield}{}{}
+\end{document}

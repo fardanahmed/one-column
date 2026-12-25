@@ -1,0 +1,30 @@
+\begin{document}
+\fcolorbox{white}{white}{\begin{minipage}[c][0.95\textheight][t]{0.69\linewidth}
+\vspace{-3pt}
+\colorbox{bgcol}{\makebox[\mpwidth][c]{\HUGE{\textcolor{white}{\uppercase{Alex Rivera}} } \textcolor{sectcol}{\rule[-1mm]{1mm}{0.9cm}} \HUGE{\textcolor{white}{\uppercase{Resume}} } }}
+\vspace{12pt}
+\cvsection{Experience}
+\cvevent{March 2024 - now}{Backend Developer}{Example Logistics}{Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms., Wrote 210 automated tests and a load test that runs before every release., Moved nightly batch jobs to a queue{,} so one failed job no longer stops the rest.}
+\cvevent{June 2022 - February 2024}{Junior Developer}{Sample Bakery}{Built the order system for three shops in Python and PostgreSQL., Added daily backups with a restore test every month., Cut the time to find a file in the office archive from four minutes to ten seconds.}
+\vspace{12pt}
+\cvsection{Projects}
+\cvevent{2024}{queue-lite}{PostgreSQL}{A small job queue on top of PostgreSQL that tries again when a job fails.}
+\cvevent{2024}{status-page}{HTML}{Reads health checks from a file and builds one plain HTML page.}
+\vspace{12pt}
+\cvsection{Education}
+\cvevent{2020 - 2024}{BSc Computer Science}{Example State University}{Springfield}
+\end{minipage}}%
+\fcolorbox{white}{sectcol}{\begin{minipage}[c][0.95\textheight][t]{0.33\linewidth}
+\begin{metasection}{Contact}
+    \icontext{MapMarker}{12}{Springfield}{white}\\[6pt]
+    \icontext{MobilePhone}{12}{+1 555 0100}{white}\\[6pt]
+    \iconemail{Send}{12}{alex.rivera@example.com}{alex.rivera@example.com}{white}\\[6pt]
+    \iconhref{Github}{12}{github.com/alexrivera}{https://github.com/alexrivera}{white}\\[6pt]
+\end{metasection}
+\begin{metasection}{Skills}
+	\icontext{Code}{12}{Python, Go and TypeScript}{white} \\[6pt]
+	\icontext{Database}{12}{PostgreSQL and Redis}{white} \\[6pt]
+	\icontext{Code}{12}{Docker, GitHub Actions}{white} \\[6pt]
+\end{metasection}
+\end{minipage}}
+\end{document}

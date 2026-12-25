@@ -1,0 +1,27 @@
+AlexRIVERA
+BackendDeveloper
+Github github.com/alexrivera MOBILE-ALT +15550100 @ alex.rivera@example.com Map-marker-alt Springfield
+SUITCASE EXPERIENCE
+Present BackendDeveloper,EXAMPLELOGISTICS,Remote
+March2024 Angle-Right BuilttheparceltrackingAPIinGo.Answerscamebackin120msinsteadof480ms.
+Angle-Right Wrote210automatedtestsandaloadtestthatrunsbeforeeveryrelease.
+Angle-Right Movednightlybatchjobstoaqueue,soonefailedjobnolongerstopstherest.
+Go PostgreSQL
+February2024 JuniorDeveloper,SAMPLEBAKERY,Springfield
+June2022 Angle-Right BuilttheordersystemforthreeshopsinPythonandPostgreSQL.
+Angle-Right Addeddailybackupswitharestoretesteverymonth.
+Angle-Right Cutthetimetofindafileintheofficearchivefromfourminutestotenseconds.
+Python PostgreSQL
+Laptop PROJECTS
+QUEUE-LITE 2024
+AsmalljobqueueontopofPostgreSQLthattriesagainwhenajobfails.
+PostgreSQL
+STATUS-PAGE 2024
+ReadshealthchecksfromafileandbuildsoneplainHTMLpage.
+HTML
+Tasks SKILLS
+Languages Python,GoandTypeScript
+Data PostgreSQLandRedis
+Tools Docker,GitHubActions
+GRADUATION-CAP EDUCATION
+2024 BScComputerScience,ExampleStateUniversity

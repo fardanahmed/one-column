@@ -1,0 +1,28 @@
+ALEX RIVERA
+BackendDeveloper
+@alex.rivera@example.com (cid:131)+15550100 *Springfield §alexrivera
+EXPERIENCE SKILLS
+Backend Developer Python,GoandTypeScript
+ExampleLogistics PostgreSQLandRedis
+z March2024–Present * Remote Docker,GitHubActions
+• BuilttheparceltrackingAPIinGo.Answerscamebackin120ms
+insteadof480ms. EDUCATION
+• Wrote210automatedtestsandaloadtestthatrunsbefore
+everyrelease. BSc Computer Science
+• Movednightlybatchjobstoaqueue,soonefailedjobnolonger
+ExampleStateUniversity
+stopstherest.
+z 2020–2024
+Junior Developer
+SampleBakery
+z June2022–February2024 * Springfield
+• BuilttheordersystemforthreeshopsinPythonandPostgreSQL.
+• Addeddailybackupswitharestoretesteverymonth.
+• Cutthetimetofindafileintheofficearchivefromfourminutes
+totenseconds.
+PROJECTS
+queue-lite
+AsmalljobqueueontopofPostgreSQLthattriesagainwhenajob
+fails.
+status-page
+ReadshealthchecksfromafileandbuildsoneplainHTMLpage.

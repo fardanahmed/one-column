@@ -1,0 +1,21 @@
+Springfield ALEX RIVERA +15550100
+github.com/alexrivera alex.rivera@example.com
+EXPERIENCE
+BackendDeveloper ExampleLogistics March2024–Present
+• BuilttheparceltrackingAPIinGo. Answerscamebackin120msinsteadof480ms.
+• Wrote210automatedtestsandaloadtestthatrunsbeforeeveryrelease.
+• Movednightlybatchjobstoaqueue,soonefailedjobnolongerstopstherest.
+JuniorDeveloper SampleBakery June2022–February2024
+• BuilttheordersystemforthreeshopsinPythonandPostgreSQL.
+• Addeddailybackupswitharestoretesteverymonth.
+• Cutthetimetofindafileintheofficearchivefromfourminutestotenseconds.
+PROJECTS
+• queue-lite. AsmalljobqueueontopofPostgreSQLthattriesagainwhenajobfails.
+• status-page. ReadshealthchecksfromafileandbuildsoneplainHTMLpage.
+SKILLS
+• Python,GoandTypeScript
+• PostgreSQLandRedis
+• Docker,GitHubActions
+EDUCATION
+Springfield ExampleStateUniversity 2020–2024
+• BScComputerScience

@@ -1,0 +1,48 @@
+Alex RIVERA
+Backend Developer
+Github github.com/alexrivera
+MOBILE-ALT +1 555 0100
+@ alex.rivera@example.com
+Map-marker-alt Springfield
+SUITCASE EXPERIENCE
+Present
+Backend Developer, EXAMPLE LOGISTICS, Remote
+March 2024
+Angle-Right
+Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms.
+Angle-Right
+Wrote 210 automated tests and a load test that runs before every release.
+Angle-Right
+Moved nightly batch jobs to a queue, so one failed job no longer stops the rest.
+Go
+PostgreSQL
+February 2024
+Junior Developer, SAMPLE BAKERY, Springfield
+June 2022
+Angle-Right
+Built the order system for three shops in Python and PostgreSQL.
+Angle-Right
+Added daily backups with a restore test every month.
+Angle-Right
+Cut the time to find a file in the office archive from four minutes to ten seconds.
+Python
+PostgreSQL
+Laptop PROJECTS
+QUEUE-LITE
+2024
+A small job queue on top of PostgreSQL that tries again when a job fails.
+PostgreSQL
+STATUS-PAGE
+2024
+Reads health checks from a file and builds one plain HTML page.
+HTML
+Tasks SKILLS
+Languages
+Python, Go and TypeScript
+Data
+PostgreSQL and Redis
+Tools
+Docker, GitHub Actions
+GRADUATION-CAP EDUCATION
+2024
+BSc Computer Science, Example State University

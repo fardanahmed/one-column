@@ -1,0 +1,28 @@
+Alex Rivera Resume
+BackendDeveloper
+Springfield
+github.com/alexrivera
+alex.rivera@example.com
++15550100
+Experience
+BackendDeveloper-ExampleLogistics March2024-present
+·BuilttheparceltrackingAPIinGo.Answerscamebackin120msinsteadof480ms.
+·Wrote210automatedtestsandaloadtestthatrunsbeforeeveryrelease.
+·Movednightlybatchjobstoaqueue,soonefailedjobnolongerstopstherest.
+JuniorDeveloper-SampleBakery June2022-February
+2024
+·BuilttheordersystemforthreeshopsinPythonandPostgreSQL.
+·Addeddailybackupswitharestoretesteverymonth.
+·Cutthetimetofindafileintheofficearchivefromfourminutestotenseconds.
+Projects
+queue-lite-PostgreSQL 2024
+·AsmalljobqueueontopofPostgreSQLthattriesagainwhenajobfails.
+status-page-HTML 2024
+·ReadshealthchecksfromafileandbuildsoneplainHTMLpage.
+Skills
+Python,GoandTypeScript
+PostgreSQLandRedis
+Docker,GitHubActions
+Education
+BScComputerScience-ExampleStateUniversity 2020-2024
+·Springfield

@@ -1,0 +1,50 @@
+\name{Alex}{Rivera}
+\tagline{Backend Developer}
+\socialinfo{
+	\github{alexrivera}
+	\smartphone{+1 555 0100}
+	\email{alex.rivera@example.com}
+	\address{Springfield}
+}
+\begin{document}
+	\makecvheader
+\sectionTitle{Experience}{\faSuitcase}
+\begin{experiences}
+  \experience
+    {Present}   {Backend Developer}{Example Logistics}{Remote}
+    {March 2024} {
+                      \begin{itemize}
+                        \item Built the parcel tracking API in Go. Answers came back in 120 ms instead of 480 ms.
+                        \item Wrote 210 automated tests and a load test that runs before every release.
+                        \item Moved nightly batch jobs to a queue, so one failed job no longer stops the rest.
+                      \end{itemize}
+                    }
+                    {Go,PostgreSQL}
+  \emptySeparator
+  \experience
+    {February 2024} {Junior Developer}{Sample Bakery}{Springfield}
+    {June 2022}    {
+                      \begin{itemize}
+                        \item Built the order system for three shops in Python and PostgreSQL.
+                        \item Added daily backups with a restore test every month.
+                        \item Cut the time to find a file in the office archive from four minutes to ten seconds.
+                      \end{itemize}
+                    }
+                    {Python,PostgreSQL}
+\end{experiences}
+\sectionTitle{Projects}{\faLaptop}
+\begin{projects}
+	\project{queue-lite}{2024}{}{A small job queue on top of PostgreSQL that tries again when a job fails.}{PostgreSQL}
+	\project{status-page}{2024}{}{Reads health checks from a file and builds one plain HTML page.}{HTML}
+\end{projects}
+\sectionTitle{Skills}{\faTasks}
+	\begin{keywords}
+		\keywordsentry{Languages}{Python, Go and TypeScript}
+		\keywordsentry{Data}{PostgreSQL and Redis}
+		\keywordsentry{Tools}{Docker, GitHub Actions}
+	\end{keywords}
+\sectionTitle{Education}{\faGraduationCap}
+\begin{scholarship}
+	\scholarshipentry{2024}{BSc Computer Science, Example State University}
+\end{scholarship}
+\end{document}

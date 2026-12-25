@@ -85,10 +85,11 @@ function row(parts, tag) {
     right = link(address, escape(address));
   }
   const [title, ...more] = rest;
-  const extra = more.length ? ` <span class="org">· ${inline(more.join(' · '))}</span>` : '';
+  // On a line of its own: parsers that fill in forms take everything on the first line for one field.
+  const org = more.length ? `<p class="org">${inline(more.join(' · '))}</p>` : '';
   const end = right ? ` <span class="when">${right}</span>` : '';
-  const what = `<span class="title">${inline(title.replace(/^\*\*(.+)\*\*$/, '$1'))}</span>${extra}`;
-  return `<${tag} class="row"><span class="what">${what}</span>${end}</${tag}>`;
+  const what = `<span class="title">${inline(title.replace(/^\*\*(.+)\*\*$/, '$1'))}</span>`;
+  return `<${tag} class="row"><span class="what">${what}</span>${end}</${tag}>${org}`;
 }
 
 function blocks(list, kind) {

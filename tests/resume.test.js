@@ -21,7 +21,7 @@ test('dates go right, with either separator', () => {
   for (const mark of ['·', '|']) {
     const out = html(`## Experience\n### Dev ${mark} Acme ${mark} Jan 2026 – present ${mark} remote`);
     assert.match(out, /<span class="when">Jan 2026 – present<\/span>/);
-    assert.match(out, /Dev<\/span> <span class="org">· Acme · remote/);
+    assert.match(out, /Dev<\/span><\/span> <span class="when">.*<\/h3><p class="org">Acme · remote<\/p>/);
   }
 });
 

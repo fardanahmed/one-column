@@ -28,6 +28,32 @@ The first number is how many of 16 pieces stayed whole: a job, a sentence, a con
 
 Written in LaTeX? [The same test with ten LaTeX templates](latex/README.md).
 
+## Which fields does a form filler find? 25 December 2026
+
+Some job pages fill in their form from the resume. The parser inside [OpenResume](https://github.com/xitanggg/open-resume) (commit 4f8255a) works like that: it looks for jobs, projects and schools by headings, bold letters and the space between lines. One made-up resume with two jobs, two projects and one degree, printed in nine ways:
+
+| Printed | Job titles | Projects | School |
+| --- | --- | --- | --- |
+| as One Column prints it | 2 of 2 | 2 of 2 | found |
+| headings in capitals | 2 of 2 | 2 of 2 | found |
+| joined letters on | 2 of 2 | 2 of 2 | found |
+| company behind the job title | **0 of 2** | 2 of 2 | found |
+| school and grade in one line | 2 of 2 | 2 of 2 | **lost** |
+| no gap between two projects | 2 of 2 | **4**, two are not projects | found |
+| Projects start on page 2 | 2 of 2 and a wrong third job | **0 of 2** | found |
+| other words for the headings | **0 of 2** | **0 of 2** | found |
+| two columns | 2 of 2 | 2 of 2 | found, but as a second degree |
+
+Until this day One Column printed the company behind the job title. Now it has a line of its own.
+
+All answers are in [fields.json](fields.json), the files in [fields](fields). The parser gives the same answers with its own version of the PDF library (3.7.107) and with the one used here. This is one parser. Others look for other things.
+
+```sh
+git clone https://github.com/xitanggg/open-resume ../open-resume
+git -C ../open-resume checkout 4f8255a2c763479837f69f1dccf2a3338730cd79
+npm run build && node measure/fields.mjs ../open-resume
+```
+
 ## The files
 
 | File | How it was made |

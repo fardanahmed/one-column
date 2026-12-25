@@ -24,30 +24,31 @@ NODE = {"{awesome-cv}": "{awesome-cv-node}"}  # the same class with "Renderer=No
 
 # file: (repository, commit, its sample file, where the sample text starts, program its author names, changes)
 TEMPLATES = {
-    "awesome-cv": ("posquit0/Awesome-CV", "dfe863541c", "examples/resume.tex", r"\name{", "lualatex", {}),
-    "billryan": ("billryan/resume", "eadc3955cf", "resume.tex", r"\begin{document}", "xelatex", {}),
-    "sb2nov": ("sb2nov/resume", "7b70fe1487", "sourabh_bajaj_resume.tex", r"\begin{document}", "pdflatex", {}),
-    "deedy": ("deedy/Deedy-Resume", "6d06ba7d8e", "OpenFonts/deedy_resume-openfont.xtx", r"\begin{document}", "xelatex", {}),
-    "latexcv-classic": ("jankapunkt/latexcv", "c4284b2ac9", "classic/main.tex", r"\begin{document}", "pdflatex", {}),
-    "latexcv-sidebar": ("jankapunkt/latexcv", "c4284b2ac9", "sidebar/main.tex", r"\begin{document}", "pdflatex", {}),
-    "jake": ("jakegut/resume", "3e64a93314", "resume.tex", r"\begin{document}", "pdflatex", {}),
-    "mcdowell": ("dnl-blkv/mcdowell-cv", "b7e2d271c6", "McDowell_CV_Template.tex", r"\name{", "lualatex", OLDER),
-    "moderncv-classic": ("moderncv/moderncv", "10c5a41671", "template.tex", r"\name{", "pdflatex", {"{contemporary}": "{classic}"}),
-    "moderncv-banking": ("moderncv/moderncv", "10c5a41671", "template.tex", r"\name{", "pdflatex", {"{contemporary}": "{banking}"}),
-    "moderncv-contemporary": ("moderncv/moderncv", "10c5a41671", "template.tex", r"\name{", "pdflatex", WIDER),
-    "altacv": ("liantze/AltaCV", "91373530c5", "sample.tex", r"\begin{document}", "pdflatex", {}),
-    "yaac": ("darwiin/yaac-another-awesome-cv", "31dcdba2e0", "example/cv.tex", r"\name{", "lualatex", {}),
-    "awesome-cv-node": ("posquit0/Awesome-CV", "dfe863541c", "examples/resume.tex", r"\name{", "lualatex", NODE),
-    "altacv-spaces": ("liantze/AltaCV", "91373530c5", "sample.tex", r"\begin{document}", "pdflatex", SPACES),
-    "latexcv-classic-spaces": ("jankapunkt/latexcv", "c4284b2ac9", "classic/main.tex", r"\begin{document}", "pdflatex", SPACES),
+    "awesome-cv": ("posquit0/Awesome-CV", "dfe863541ccc6ea624c48338a7ce550494530b31", "examples/resume.tex", r"\name{", "lualatex", {}),
+    "billryan": ("billryan/resume", "eadc3955cf006254dc8f2419e971fbe3f5bab413", "resume.tex", r"\begin{document}", "xelatex", {}),
+    "sb2nov": ("sb2nov/resume", "7b70fe14876f97180034787f2a7f661597416a17", "sourabh_bajaj_resume.tex", r"\begin{document}", "pdflatex", {}),
+    "deedy": ("deedy/Deedy-Resume", "6d06ba7d8eee5fb8870bb00cb13a777f2083aa18", "OpenFonts/deedy_resume-openfont.xtx", r"\begin{document}", "xelatex", {}),
+    "latexcv-classic": ("jankapunkt/latexcv", "c4284b2ac9d20ba751e272fc805bb00accc6f1a8", "classic/main.tex", r"\begin{document}", "pdflatex", {}),
+    "latexcv-sidebar": ("jankapunkt/latexcv", "c4284b2ac9d20ba751e272fc805bb00accc6f1a8", "sidebar/main.tex", r"\begin{document}", "pdflatex", {}),
+    "jake": ("jakegut/resume", "3e64a933141a7cda3a328f0743f73a201628a4ba", "resume.tex", r"\begin{document}", "pdflatex", {}),
+    "mcdowell": ("dnl-blkv/mcdowell-cv", "b7e2d271c64814ee02b3505b191389c8df614035", "McDowell_CV_Template.tex", r"\name{", "lualatex", OLDER),
+    "moderncv-classic": ("moderncv/moderncv", "10c5a416718489d486fe6276b332d48755a98d29", "template.tex", r"\name{", "pdflatex", {"{contemporary}": "{classic}"}),
+    "moderncv-banking": ("moderncv/moderncv", "10c5a416718489d486fe6276b332d48755a98d29", "template.tex", r"\name{", "pdflatex", {"{contemporary}": "{banking}"}),
+    "moderncv-contemporary": ("moderncv/moderncv", "10c5a416718489d486fe6276b332d48755a98d29", "template.tex", r"\name{", "pdflatex", WIDER),
+    "altacv": ("liantze/AltaCV", "91373530c55843533a4de12a29d28896f9b14c0d", "sample.tex", r"\begin{document}", "pdflatex", {}),
+    "yaac": ("darwiin/yaac-another-awesome-cv", "31dcdba2e0ead49edd665a7c601d60f555d20341", "example/cv.tex", r"\name{", "lualatex", {}),
+    "awesome-cv-node": ("posquit0/Awesome-CV", "dfe863541ccc6ea624c48338a7ce550494530b31", "examples/resume.tex", r"\name{", "lualatex", NODE),
+    "altacv-spaces": ("liantze/AltaCV", "91373530c55843533a4de12a29d28896f9b14c0d", "sample.tex", r"\begin{document}", "pdflatex", SPACES),
+    "latexcv-classic-spaces": ("jankapunkt/latexcv", "c4284b2ac9d20ba751e272fc805bb00accc6f1a8", "classic/main.tex", r"\begin{document}", "pdflatex", SPACES),
 }
 
 
 def template(repo, commit):
     folder = WORK / repo.replace("/", "--")
     if not folder.exists():
-        subprocess.run(["git", "clone", "-q", f"https://github.com/{repo}", folder], check=True)
-        subprocess.run(["git", "-C", folder, "checkout", "-q", commit], check=True)
+        subprocess.run(["git", "init", "-q", folder], check=True)
+        subprocess.run(["git", "-C", folder, "fetch", "-q", "--depth", "1", f"https://github.com/{repo}", commit], check=True)
+        subprocess.run(["git", "-C", folder, "checkout", "-q", "FETCH_HEAD"], check=True)
     return folder
 
 

@@ -1,10 +1,10 @@
 # Do LaTeX resume templates come out right?
 
-The same made-up resume in ten LaTeX templates, thirteen files, read by the eleven programs of [the first measurement](../README.md). Taken were the English resume templates with more than 1,000 stars on GitHub on 25 December 2026, each as it was that day.
+The same made-up resume in ten LaTeX templates, thirteen files, read in the eleven ways of [the first measurement](../README.md): eight programs, three of them in two modes. Taken were the English resume templates with more than 1,000 stars on GitHub on 25 December 2026, each as it was that day.
 
 ## Result, 25 December 2026
 
-In how many of eleven programs everything was right:
+In how many of the eleven everything was right:
 
 | File | Template | Stars | Built with | Text | Dates | Contact |
 |---|---|---|---|---|---|---|
@@ -27,7 +27,7 @@ In how many of eleven programs everything was right:
 - **One is right everywhere:** `sb2nov`. Two more miss a single thing. In `jake` pdftotext puts the dates in the wrong place, and in `moderncv-classic` pypdf in layout mode writes "AlexRivera".
 - **Awesome-CV loses its hyphens in all eleven.** The one in "queue-lite" comes out as a soft hyphen (U+00AD), a sign nobody sees, and PDF.js leaves it out: "queuelite". A search for "queue-lite" finds nothing. The sample PDF in its own repository has it too. The cause is one word in the class: with `Renderer=Node` in place of `Renderer=HarfBuzz` the hyphens are right (`awesome-cv-node`), and at 150 dpi not one pixel of the page is different.
 - **LaTeX writes no spaces.** None of the thirteen files has a single one. The next word just stands further right, and the reader has to guess. pdfplumber, as it comes, writes "BuilttheparceltrackingAPIinGo" for eight of the thirteen, pypdf for the two built with LuaLaTeX and Source Sans. In pdfLaTeX one line switches real spaces on: `\AddToHook{begindocument}{\pdfinterwordspaceon}`. With it pdfplumber goes from 2 right pieces to 19 in `latexcv-classic-spaces`, but pdfminer.six, which guesses well, falls from 16 to 12.
-- **Icons can become words.** `yaac` comes out as "SUITCASE EXPERIENCE", "GRADUATION-CAP EDUCATION" and "MOBILE-ALT +1 555 0100". Ten of eleven programs give at least one icon back by its name in the font.
+- **Icons can become words.** `yaac` comes out as "SUITCASE EXPERIENCE", "GRADUATION-CAP EDUCATION" and "MOBILE-ALT +1 555 0100". Ten of the eleven give at least one icon back by its name in the font.
 - **Two columns** (`altacv`, `deedy`, `latexcv-sidebar`) come out in order when a program follows the file, and mixed when it goes by the place on the page. That is the same as in the first measurement.
 - **A date at the right edge can move behind the whole job.** pdftotext does that with `jake`: title, company, three sentences, then the date. In `moderncv-banking`, `latexcv-classic` and `awesome-cv` it puts both dates behind both jobs.
 - **A name can fall apart.** The one in `mcdowell` has wide letters, and three programs read "A L E X R I V E R A".

@@ -1,112 +1,174 @@
+@font-face { font-family: Lexend; src: url("fonts/lexend.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+/* Holds the place of Lexend until it has arrived, so the lines break in the same places. */
+@font-face { font-family: "Before Lexend"; src: local("Verdana"), local("DejaVu Sans"); size-adjust: 97%; ascent-override: 103%; descent-override: 26%; line-gap-override: 0%; }
+
 :root {
-  /* A light ground with a few soft colours, glass and paper on it. The orange line is the one strong colour, because it is what to look at. */
-  color-scheme: light;
-  --ink: #112f4a;
-  --soft: #3d5a72;
-  --line: #e8450a;
-  --edge: #7a93a8;
-  --hair: #d3e0ea;
-  --glass: linear-gradient(160deg, rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.5) 50%, rgb(255 255 255 / 0.7));
-  --shade: 0 0.8rem 1.2rem -0.8rem rgb(20 60 100 / 0.6);
+  color-scheme: only light;
+  --ground: #7fbdf2;
+  --ink: #0d1b2e;
+  --line: #ff5a00; /* Only the reading line is orange. It is what to look at. */
+  --letters: Lexend, "Before Lexend", Verdana, sans-serif;
 }
-#app { box-sizing: border-box; }
-#app *, #app *::before { box-sizing: border-box; }
-#app [hidden] { display: none; }
-html {
-  background: #f2f7fb no-repeat;
-  background-image:
-    radial-gradient(46rem 34rem at 96% 4rem, #cbe6fc, transparent 70%),
-    radial-gradient(42rem 34rem at 0% 34rem, #ffefb8, transparent 70%),
-    radial-gradient(44rem 36rem at 100% 62rem, #cdf1e5, transparent 70%);
-}
-body { margin: 0; color: var(--ink); font: 1.0625rem/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
-#app { width: min(100% - 2rem, 90rem); margin-inline: auto; padding-block: clamp(1.5rem, 4vw, 3rem) 3rem; }
-#app :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+main *, main *::before { box-sizing: border-box; }
+main { overflow-wrap: break-word; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.5 var(--letters); }
+/* Not plain h1 and h2: the resume that is written here has its own. */
+.side > h1, .part h2, main:not([data-state="sample"]) #verdict { margin: 0; font-weight: 700; letter-spacing: -0.02em; line-height: 1.06; text-wrap: balance; }
+main a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 #print { display: none; }
 
-.top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto; gap: 1rem 3rem; align-items: end; margin-bottom: 2.5rem; }
-.top > * { margin: 0; }
-.top h1 { font-size: min(clamp(2.5rem, 1.5rem + 3.6vw, 4.25rem), 20vw); font-weight: 650; line-height: 1; letter-spacing: -0.035em; }
-.top > p { max-width: 34rem; font-size: 1.1875rem; line-height: 1.4; }
-.actions { display: grid; gap: 0.625rem; }
-.small { margin: 0; color: var(--soft); font-size: 0.9375rem; text-align: center; }
+[data-state="sample"] [data-in]:not([data-in~="sample"]),
+[data-state="pdf"] [data-in]:not([data-in~="pdf"]),
+[data-state="refused"] [data-in]:not([data-in~="refused"]),
+[data-state="write"] [data-in]:not([data-in~="write"]) { display: none; }
 
-#app button, .button {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0.5rem 1.25rem;
-  background: linear-gradient(180deg, #1f74dc, #084a9f); border: 0; border-radius: 1.5rem; color: #fff; font: inherit; font-weight: 600; cursor: pointer;
-  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.6), var(--shade); transition: translate 0.18s, scale 0.12s, filter 0.18s;
+.cols {
+  display: grid; grid-template-columns: minmax(0, 26.875rem) minmax(0, 1fr); gap: 3.5rem; align-items: start;
+  padding: 5.5rem max(2.5rem, 50vw - 45rem) 5.5rem max(3rem, 50vw - 45rem);
 }
-#app button:hover, .button:hover { translate: 0 -2px; filter: brightness(1.07); }
-#app button:active, .button:active { translate: 0 0; scale: 0.97; }
-#app .quiet { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--edge), var(--shade); }
-#app .quiet:hover { filter: none; box-shadow: inset 0 0 0 1.5px var(--ink), var(--shade); }
-#app button.text { padding-inline: 0; background: none; box-shadow: none; color: inherit; font-weight: 400; text-decoration: underline; text-underline-offset: 0.2em; }
-.button { position: relative; }
+.tool { padding-block: 1.5rem 3.5rem; }
+[data-state="write"] .tool { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+/* It stays in view beside long PDFs. A column that is higher than the screen moves up first, until its end is in view. */
+.side { position: sticky; bottom: 0; align-self: end; display: flex; flex-direction: column; min-height: 100vh; padding: 0.25rem 0 2.5rem; }
+.side > * { margin: 0; }
+.side > .name { margin-bottom: 2.75rem; font-size: 1.0625rem; font-weight: 700; }
+.side > h1 { margin-bottom: 1.25rem; font-size: 3.5rem; }
+/* The answer takes the place of the headline, which stays for people who listen to the page. */
+main:not([data-state="sample"]) .side > h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.side > .lede { margin-bottom: 1.5rem; font-size: 1.125rem; }
+.small { font-size: 0.875rem; }
+.side > .small { margin-bottom: 1.75rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.side > .actions { margin-bottom: 0.75rem; }
+
+.button {
+  position: relative; display: inline-block; padding: 0.75rem 1.25rem; background: none; border: 2px solid var(--ink); border-radius: 0.625rem;
+  color: inherit; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; transition: scale 0.12s;
+}
+.button:active { scale: 0.97; }
+.fill { background: var(--ink); color: #fff; }
 .button input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
-.button:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; }
+.button input::file-selector-button { cursor: pointer; }
+.button:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
 
-main { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
-main > section { min-width: 0; }
-.head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; min-height: 3rem; margin-bottom: 0.75rem; }
-.head h2 { margin: 0 auto 0 0; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; }
-.write { position: sticky; top: 1rem; }
+[data-state="sample"] #verdict { margin-bottom: 0.875rem; font-size: 1.25rem; font-weight: 700; }
+main:not([data-state="sample"]) #verdict { margin-bottom: 1.5rem; font-size: 2.5rem; }
+#problems { padding: 0; font-size: 0.9375rem; line-height: 1.42; list-style: none; }
+.side > #problems:not(:empty) { margin-bottom: 1.25rem; }
+#problems li { position: relative; margin-bottom: 0.75rem; padding-left: 2.25rem; }
+#problems li:last-child { margin-bottom: 0; }
+.number {
+  position: absolute; top: -0.125rem; left: 0; display: grid; place-items: center; width: 1.5625rem; height: 1.5625rem;
+  background: var(--ink); border-radius: 50%; color: #fff; font-size: 0.8125rem; font-weight: 700;
+}
+.number:empty { top: 0.4375rem; left: 0.5625rem; width: 0.4375rem; height: 0.4375rem; }
+:is([data-state="pdf"], [data-state="refused"]) :is(#verdict, #problems) { order: -1; }
+:is([data-state="pdf"], [data-state="refused"]) .name { order: -2; }
+
 #text {
-  display: block; width: 100%; height: calc(100vh - 9rem); min-height: 24rem; padding: 1.25rem; resize: vertical;
-  background: rgb(255 255 255 / 0.8); border: 1.5px solid var(--edge); border-radius: 1.25rem; color: inherit; font: 0.9375rem/1.6 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  width: 100%; height: clamp(12rem, 100vh - 18.5rem, 31.25rem); padding: 1.125rem; background: #fff; border: 0; color: var(--ink);
+  font: 0.875rem/1.55 Consolas, "Courier New", monospace; resize: vertical;
 }
-.switch { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; cursor: pointer; }
-.switch input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--line); }
+.side > #text { margin-bottom: 1rem; }
+.more { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; font-size: 0.875rem; }
+.more > :is(a, button, label), summary { min-height: 1.75rem; padding: 0.25rem 0; }
+.more button { background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.more label { display: flex; align-items: center; gap: 0.4rem; cursor: pointer; }
+.more input { width: 1.125rem; height: 1.125rem; margin: 0; accent-color: var(--ink); }
+summary { list-style: none; text-decoration: underline; cursor: pointer; }
+details[open] { flex-basis: 100%; }
+dl { margin: 0.25rem 0 0.75rem; }
+dt { margin-top: 0.5rem; font: 700 0.875rem/1.5 Consolas, "Courier New", monospace; }
+dd { margin: 0; }
 
-details { margin-top: 1rem; }
-summary { padding-block: 0.625rem; font-weight: 600; cursor: pointer; }
-dt { margin-top: 0.5rem; font: 0.9375rem/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; font-weight: 700; }
-dd { margin: 0; color: var(--soft); }
-#read { max-height: 30rem; margin: 0; padding: 1.25rem; overflow: auto; background: rgb(255 255 255 / 0.8); border-radius: 1.25rem; font: 0.875rem/1.55 ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.shown { align-self: stretch; }
+#pages { display: grid; gap: 1.5rem; min-height: 100%; }
+.paper { position: relative; align-self: start; overflow: hidden; background: #fff; }
+.paper > :is(img, canvas, svg) { position: absolute; top: 0; left: 0; display: block; width: 100%; height: auto; }
+.mine { width: 210mm; height: 297mm; }
+.mine .flow { width: 178mm; height: 270mm; margin: 14mm 16mm 13mm; column-width: 178mm; column-gap: 32mm; column-fill: auto; }
+/* The two pictures end shortly after their arrow and run off the bottom edge of the section. */
+.cut { align-self: stretch; }
+.cut::before { content: ""; display: block; padding-top: var(--cut); }
+.tool:has(.cut) { padding-bottom: 0; }
+/* The sample's blue column goes on where its picture ends. */
+.tool .cut { background: linear-gradient(to right, #1d3f94 32.4%, #fff 0); }
 
-.result { margin-bottom: 1.25rem; padding: 1rem min(1.25rem, 5vw); overflow-wrap: break-word; background: var(--glass); border-radius: 1.25rem; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.9), 0 0 0 1px rgb(20 60 100 / 0.07), 0 1.75rem 3rem -2rem rgb(20 60 100 / 0.5); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); }
-.result p { min-height: 1.5em; margin: 0; font-size: 1.1875rem; font-weight: 600; }
-.result ul { margin: 0; padding: 0; list-style: none; }
-.result li { margin-top: 0.375rem; padding-left: 1.25rem; text-indent: -1.25rem; }
-.result li::before { content: ""; display: inline-block; width: 0.625rem; height: 0.625rem; margin-right: 0.625rem; background: var(--line); border-radius: 50%; }
-
-/* Keeps the place of the first page, so nothing jumps when it appears. */
-#pages:empty { aspect-ratio: 210 / 297; }
-#pages { display: grid; gap: 1.5rem; justify-content: center; }
-.page { position: relative; width: 210mm; height: 297mm; overflow: hidden; background: #fff; border-radius: 0.25rem; box-shadow: 0 0 0 1px rgb(20 60 100 / 0.06), 0 2rem 3.5rem -2rem rgb(20 60 100 / 0.5); }
-.page .flow { width: 178mm; height: 270mm; margin: 14mm 16mm 13mm; column-width: 178mm; column-gap: 32mm; column-fill: auto; }
-.page canvas { display: block; width: 100%; height: 100%; }
-.page svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.page path { fill: none; stroke: var(--line); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
-.page circle { fill: var(--line); }
-.fresh path { animation: draw 1.6s ease-in-out; }
+.go { fill: none; stroke: var(--line); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.dot, .tip { fill: var(--line); }
+.mark circle { fill: var(--ink); stroke: #fff; stroke-width: 2.5; }
+.mark text { fill: #fff; font: 700 15px var(--letters); text-anchor: middle; dominant-baseline: central; }
+.draws .go { animation: draw 1.5s cubic-bezier(0.45, 0, 0.2, 1) both; }
+.draws :is(.tip, .mark) { animation: appear 0.15s 1.4s both; }
 @keyframes draw { from { stroke-dashoffset: 1; } }
-.no-line .page svg { display: none; }
+@keyframes appear { from { opacity: 0; } }
+main:not([data-state="sample"]) .no-line svg { display: none; }
 
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 3rem; margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--hair); }
-footer p { max-width: 38rem; margin: 0; }
-footer a { color: inherit; }
+.out, .facts { background: #fff; }
+.part h2 { font-size: 2.5rem; }
+.out p, .ways p { margin: 1.125rem 0 0; font-size: 1.125rem; }
+.out p.lines { position: relative; margin: 0; padding-left: 4.25rem; font-size: min(1.625rem, (100vw - 41.25rem) * 0.0326); line-height: 2.75rem; }
+.lines span { display: block; white-space: nowrap; }
+.lines .right { padding-left: 1.6em; }
+.lines svg { position: absolute; top: 0; left: 0; width: 2.75rem; height: 100%; }
+.lines .go { stroke-dasharray: none; }
+.own .of-sample { display: none; }
+#read { margin: 0; font: 1.0625rem/1.6 var(--letters); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ways { padding-bottom: 0; }
+.ways > div:first-child { padding-bottom: 3.5rem; }
+.ways p.small { margin: 0.625rem 0 1.5rem; font-size: 0.875rem; }
+.facts h2 { font-size: 3.5rem; }
+.facts :is(p, ul) { margin: 0; }
+.facts .say { margin-bottom: 2.25rem; font-size: 1.625rem; line-height: 1.3; text-wrap: balance; }
+.facts ul { margin-bottom: 2.5rem; padding: 0; font-size: 1.0625rem; list-style: none; }
+.facts li { max-width: 38em; margin-bottom: 0.75rem; }
 
-@media (max-width: 64rem) {
-  .top { grid-template-columns: minmax(0, 1fr); }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; }
+@media (max-width: 75em) {
+  /* The lines wrap here, so the zigzag becomes a bar that steps in and out. */
+  .out p.lines { padding: 0; font-size: 1.125rem; line-height: 1.5; }
+  .lines svg { display: none; }
+  .lines span { margin-bottom: 0.375rem; padding-left: 0.75rem; border-left: 5px solid var(--line); white-space: normal; }
+  .lines .right { margin-left: 1.6em; padding-left: 0.75rem; }
 }
-@media (max-width: 27rem) {
-  .result p { min-height: 3em; }
+@media (max-width: 51.25em) {
+  .cols { display: block; padding: 3.5rem 1rem; }
+  /* One row of parts: the page comes after the headline and before the list. */
+  .tool { display: flex; flex-direction: column; gap: 0; padding: 0.875rem 1rem 2.5rem; }
+  .tool:has(.cut) { padding-bottom: 2.5rem; }
+  .side { display: contents; }
+  .shown { order: 1; margin: 0.5rem 0 1.625rem; }
+  [data-state="sample"] #verdict, #verdict ~ :not(textarea) { order: 2; }
+  :is([data-state="pdf"], [data-state="refused"]) #problems { order: 2; }
+  :is([data-state="pdf"], [data-state="refused"]) :is(.actions, .small) { order: 3; }
+  #verdict ~ .more { order: 4; }
+  .side > .name { margin-bottom: 1.375rem; }
+  /* The width counts too, for people who set bigger letters in their browser. */
+  .side > h1 { margin-bottom: 0.875rem; font-size: min(2.1875rem, 12vw); }
+  .side > .lede { margin-bottom: 1.125rem; font-size: 1rem; }
+  .side > .small { margin-bottom: 0.875rem; }
+  main:not([data-state="sample"]) #verdict { margin-bottom: 1rem; font-size: min(1.75rem, 11vw); }
+  .part h2 { font-size: min(1.875rem, 11vw); }
+  #text { height: 18.75rem; }
+  .out p.lines { margin-top: 1.625rem; font-size: 0.9375rem; }
+  #read { margin-top: 1.625rem; font-size: 0.9375rem; }
+  .ways { padding-bottom: 0; }
+  .ways > div:first-child { padding-bottom: 1.75rem; }
+  .facts .say { margin-top: 1.125rem; font-size: 1.25rem; }
 }
-@media (max-width: 52rem) {
-  main { grid-template-columns: minmax(0, 1fr); }
-  .write { position: static; }
-  #text { height: 24rem; }
+@media (max-width: 37.5em) {
+  /* The page is small here, so its line and numbers are bigger. */
+  .paper .go { stroke-width: 9; }
+  .dot { r: 14px; }
+  .mark circle { r: 27px; stroke-width: 5; }
+  .mark text { font-size: 30px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fresh path { animation: none; }
-  #app button, .button { transition: none; }
-}
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  :root { --glass: #fff; }
+  .draws * { animation: none !important; }
+  .button { transition: none; }
 }
 @media print {
-  html { background: none; }
-  #app { display: none; }
+  body { background: none; }
+  main { display: none; }
   #print { display: block; }
 }

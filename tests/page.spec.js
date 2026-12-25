@@ -1,8 +1,13 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 
+const SAMPLE = 'examples/two-columns.pdf';
 const verdict = (page) => page.locator('#verdict');
 const problems = (page) => page.locator('#problems li');
+const papers = (page) => page.locator('.tool .paper');
+/** The points of the reading lines, each as [x, y]. */
+const lines = (page, where) => page.locator(`${where} .go`).evaluateAll((paths) => paths.map((path) => path.getAttribute('d').slice(1).split('L').map((point) => point.split(' ').map(Number))));
 const pdfFile = (buffer) => ({ name: 'resume.pdf', mimeType: 'application/pdf', buffer });
 const textFile = (text) => ({ name: 'cv.md', mimeType: 'text/markdown', buffer: Buffer.from(text) });
 
@@ -14,14 +19,20 @@ async function hold(page, address) {
   return letGo;
 }
 
+async function write(page, answer = 'Reads straight down. Nothing to fix.') {
+  await page.locator('.tool a[href="#write"]').click();
+  await expect(verdict(page)).toHaveText(answer);
+}
+
 test.beforeEach(async ({ page }) => {
   page.on('pageerror', (error) => { throw error; });
   await page.goto('/');
-  await expect(verdict(page)).toHaveText('Reads straight down. Nothing to fix.');
+  await expect(verdict(page)).toHaveText('A bad one: 5 things to look at');
 });
 
 test('the saved PDF reads back in the same order', async ({ page }) => {
   const words = (text) => text.replace(/\s+/g, ' ').trim();
+  await write(page);
   const written = words(await page.locator('#read').textContent());
   const pdf = await page.pdf({ preferCSSPageSize: true });
   await page.setInputFiles('#file', pdfFile(pdf));
@@ -32,19 +43,159 @@ test('the saved PDF reads back in the same order', async ({ page }) => {
 
 test('the preview has as many pages as the PDF', async ({ page }) => {
   const long = Array.from({ length: 14 }, (_, i) => `### Job ${i} | Company | ${2020 - i} – ${2021 - i}\n- One thing.\n- Another thing.\n- A third thing.`);
+  await write(page);
   await page.fill('#text', `# Long\n\na@b.co · +1 555 0100\n\n## Experience\n${long.join('\n')}\n## Education\nx\n## Skills\ny`);
-  await expect(page.locator('.page')).not.toHaveCount(1);
-  const shown = await page.locator('.page').count();
+  await expect(papers(page)).not.toHaveCount(1);
+  const shown = await papers(page).count();
   const pdf = (await page.pdf({ preferCSSPageSize: true })).toString('latin1');
   expect(shown).toBe(pdf.match(/\/Type \/Page\b/g).length);
+  // Each page has its own lines only. A page is 794 px wide.
+  const drawn = await lines(page, '.tool .paper');
+  expect(drawn).toHaveLength(shown);
+  expect(drawn.flat().filter(([x]) => x < 0 || x > 400)).toEqual([]);
 });
 
-test('the bad example: jumps, mixed columns, icons, headings', async ({ page }) => {
-  await page.click('#bad');
+test('the sample in the page is what the tool says about it today', async ({ page }) => {
+  const shown = () => Promise.all([page.locator('.tool .paper svg').innerHTML(), page.locator('#problems').innerHTML()]);
+  const mixed = await page.locator('.lines span').allTextContents();
+  const kept = await shown();
+  await page.setInputFiles('#file', SAMPLE);
+  await expect(verdict(page)).toHaveText('Your PDF: 5 things to look at');
+  expect(await shown()).toEqual(kept);
+  expect(await page.locator('#read').textContent()).toContain(['Things I made', ...mixed].join('\n'));
+});
+
+test('the pictures of the two examples end below their arrow', async ({ page }) => {
+  for (const paper of await page.locator('.cut').all()) {
+    const [{ bottom }, tip] = await Promise.all([paper, paper.locator('.tip')].map((part) => part.evaluate((node) => node.getBoundingClientRect().toJSON())));
+    expect(bottom).toBeGreaterThan(tip.bottom + 10);
+  }
+});
+
+test('the sample comes back as it was, from a PDF and from the text box', async ({ page }) => {
+  const shown = () => page.evaluate(() => {
+    const [paper, picture] = ['.tool .paper', '.tool img'].map((part) => document.querySelector(part).getBoundingClientRect().toJSON());
+    return { paper, picture, line: document.querySelector('.tool svg').innerHTML, list: document.querySelector('#problems').innerHTML };
+  });
+  const kept = await shown();
+  const own = async () => {
+    await expect(page.locator('#read')).toBeVisible();
+    await expect(page.locator('.lines')).toBeHidden();
+    await page.click('text=Back to the sample');
+    await expect(verdict(page)).toHaveText('A bad one: 5 things to look at');
+    await expect(page.locator('#read')).toBeHidden();
+    await expect(page.locator('.lines')).toBeVisible();
+    expect(await shown()).toEqual(kept);
+  };
+  await page.setInputFiles('#file', 'measure/files/doc-rows.pdf');
+  await expect(verdict(page)).toHaveText('Your PDF: 3 things to look at');
+  await own();
+  await write(page);
+  await page.locator('#text').press('End');
+  await page.keyboard.type(' the Second');
+  await own();
+  await page.waitForTimeout(300); // The timer of the text box is over by now.
   await expect(verdict(page)).toHaveText('A bad one: 5 things to look at');
-  await expect(problems(page)).toContainText([/jumps back/, /across two columns/, /nonsense/, /phone/, /Experience or Skills/]);
-  await page.click('#back');
+});
+
+test('the line of a resume written here goes from line to line, also after typing', async ({ page }) => {
+  // The build put the same resume below, with the line it had on the maker's computer.
+  const [kept] = await lines(page, '.ways .paper');
+  const same = async () => {
+    const [now] = await lines(page, '.tool .paper');
+    expect(now.length).toBe(kept.length);
+    now.forEach(([x, y], i) => expect(Math.hypot(x - kept[i][0], y - kept[i][1]), `line ${i + 1}`).toBeLessThan(3));
+    const [paper, place] = await Promise.all(['.tool .paper', '.shown'].map((part) => page.locator(part).evaluate((node) => node.getBoundingClientRect().toJSON())));
+    expect(Math.abs(paper.width - place.width)).toBeLessThan(1);
+    expect(paper.height / paper.width).toBeCloseTo(297 / 210, 2);
+  };
+  await write(page);
+  await same();
+  await page.fill('#text', (await page.inputValue('#text')).replace('graduated May 2024', 'graduated May 2025'));
+  await expect(papers(page).locator('.flow')).toContainText('May 2025');
+  await same();
+});
+
+test('the number of a problem is on the line, where the problem is', async ({ page }) => {
+  await page.setInputFiles('#file', SAMPLE);
+  await expect(problems(page)).toHaveText([/^1The line jumps/, /^27 lines run/, /^315 characters/, /^No phone/, /^No heading/]);
+  const [points] = await lines(page, '.tool .paper');
+  const marks = await page.locator('.tool .mark').evaluateAll((all) => all.map((mark) => [mark.textContent, ...mark.getAttribute('transform').match(/[\d.]+/g).map(Number)]));
+  const step = (found) => points.findIndex((point, i) => i && found(points[i - 1], point));
+  const between = (i) => [0, 1].map((axis) => (points[i - 1][axis] + points[i][axis]) / 2);
+  const icon = (await page.locator('#read').textContent()).split('\n').findIndex((line) => /[\uE000-\uF8FF]/.test(line));
+  const places = [between(step((a, b) => b[1] < a[1] - 100)), between(step((a, b) => b[1] === a[1])), points[icon]];
+  expect(marks.map(([number]) => number)).toEqual(['1', '2', '3']);
+  marks.forEach(([, x, y], i) => {
+    expect(x).toBeCloseTo(places[i][0], 0);
+    expect(y).toBeCloseTo(places[i][1], 0);
+  });
+});
+
+test('a second PDF replaces the numbers of the first, each on its own page', async ({ page }) => {
+  await page.setInputFiles('#file', SAMPLE);
+  await expect(page.locator('.tool .mark')).toHaveCount(3);
+  await page.setInputFiles('#file', 'measure/files/doc-rows.pdf');
+  await expect(verdict(page)).toHaveText('Your PDF: 3 things to look at');
+  await expect(page.locator('.tool .mark')).toHaveText(['1']);
+  await expect(page.locator('#problems .number')).toHaveText(['1', '', '']);
+});
+
+test('the line draws itself for every new page, and is there at once for people who want no motion', async ({ page }) => {
+  const line = () => page.locator('.tool .go').evaluate((path) => {
+    const { animationName, animationDuration, strokeDashoffset } = getComputedStyle(path);
+    return [animationName, animationDuration, parseFloat(strokeDashoffset)];
+  });
+  const [name, time] = await line();
+  expect([name, time]).toEqual(['draw', '1.5s']);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  expect(await line()).toEqual(['none', '0s', 0]);
+  await expect(page.locator('.tool .mark').first()).toHaveCSS('opacity', '1');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await write(page);
+  await expect(page.locator('.tool .draws')).toHaveCount(1);
+  await page.locator('#text').press('End');
+  await page.keyboard.type(' Now');
+  await expect(page.locator('.tool .draws')).toHaveCount(0); // Not again for every word.
+});
+
+test('the main button is on the first screen', async ({ page }) => {
+  for (const [width, height] of [[1280, 720], [1366, 768], [390, 844]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/#sample');
+    await expect(page.locator('.tool .fill:visible')).toHaveText(/Check my PDF/);
+    await expect(page.locator('.tool .fill:visible')).toBeInViewport({ ratio: 1 });
+    if (width === 390) continue; // There the page that is written comes first.
+    await write(page);
+    await expect(page.locator('#save')).toBeInViewport({ ratio: 1 });
+  }
+});
+
+test('beside a long resume the whole left column can be read', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 600 });
+  await write(page);
+  await page.fill('#text', '# Alex Rivera\n\n' + '## Work\n\n### Job | Shop\n- Did it\n\n'.repeat(60));
+  await expect(papers(page)).not.toHaveCount(1);
+  await expect(page.locator('#problems li').last()).not.toBeInViewport();
+  await page.mouse.move(1200, 300); // Over the page, because the text box scrolls by itself.
+  const { bottom } = await page.locator('.side').evaluate((side) => side.getBoundingClientRect());
+  for (const way of [bottom - 600, 700]) {
+    await page.mouse.wheel(0, way);
+    await expect(page.locator('#problems li').last()).toBeInViewport();
+    await expect(page.locator('text=Back to the sample')).toBeInViewport();
+  }
+});
+
+test('the address keeps the place, also after a PDF', async ({ page }) => {
+  await write(page);
+  await page.reload();
   await expect(verdict(page)).toHaveText('Reads straight down. Nothing to fix.');
+  await page.setInputFiles('#file', SAMPLE);
+  await expect(verdict(page)).toHaveText('Your PDF: 5 things to look at');
+  expect(new URL(page.url()).hash).toBe('');
+  await write(page);
+  await page.goBack();
+  await expect(verdict(page)).toHaveText('A bad one: 5 things to look at');
 });
 
 test('a broken file is explained and the resume stays', async ({ page }) => {
@@ -61,15 +212,25 @@ trailer <</Root 1 0 R/Encrypt 4 0 R/ID[<41><41>]>>`;
     ['PK\x03\x04', 'This is a Word file or something like it. Save it as a PDF first, then open the PDF here.'],
     ['', 'This file is empty.'],
   ];
-  const mine = await page.inputValue('#text');
   for (const [content, said] of cases) {
     await page.setInputFiles('#file', pdfFile(Buffer.from(content, 'latin1')));
     await expect(verdict(page)).toHaveText(said);
   }
   await page.setInputFiles('#file', { name: 'photo.jpg', mimeType: 'image/jpeg', buffer: Buffer.concat([Buffer.from([255, 216, 255, 224]), Buffer.alloc(100_000, 77)]) });
   await expect(verdict(page)).toHaveText('This is a picture. Software does not read what is in it.');
-  await expect(page.locator('#text')).toHaveValue(mine);
-  await expect(page.locator('.page .flow')).toHaveCount(1);
+  await expect(page.locator('.tool .paper img')).toHaveCount(1);
+  await expect(page.locator('#file')).toHaveValue(''); // So the same file can be chosen again.
+  await write(page);
+  await page.fill('#text', '# Grace Hopper');
+  await expect(papers(page).locator('h1')).toHaveText('Grace Hopper');
+  await page.setInputFiles('#file', textFile('PK\x03\x04'));
+  await expect(verdict(page)).toContainText('This is a Word file');
+  await expect(papers(page).locator('h1')).toHaveText('Grace Hopper');
+  await write(page, /look at/);
+  await expect(page.locator('#text')).toHaveValue('# Grace Hopper');
+  await page.evaluate(() => (File.prototype.arrayBuffer = () => Promise.reject(new Error('gone'))));
+  await page.setInputFiles('#file', textFile('moved away in the meantime'));
+  await expect(verdict(page)).toHaveText('This file could not be opened.');
   await expect.poll(() => page.workers().length, 'readers still running').toBe(0);
 });
 
@@ -77,7 +238,7 @@ test('a scanned page behind a page of text is named, and shown', async ({ page }
   await page.setInputFiles('#file', 'tests/files/text-then-scan.pdf');
   await expect(problems(page)).toHaveText(['Page 2 is only a picture. Software does not read what is in it.']);
   // Dark dots: a scan like from a fax needs its own decoder, or the page stays white.
-  const dark = await page.locator('.page canvas').last().evaluate((canvas) => {
+  const dark = await papers(page).locator('canvas').last().evaluate((canvas) => {
     const { data } = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
     let count = 0;
     for (let i = 0; i < data.length; i += 4) if (data[i] < 100) count++;
@@ -91,9 +252,19 @@ test('a scanned page behind a page of text is named, and shown', async ({ page }
 test('an Urdu PDF reads in the right order', async ({ page, context }) => {
   const text = ['ثنا ملک', 'سافٹ ویئر ڈویلپر، Acme کمپنی، مارچ 2024 سے اب تک', 'sana@example.com، +92 300 1234567، لاہور'];
   const other = await context.newPage();
-  await other.setContent(`<div dir="rtl" lang="ur">${text.map((line) => `<p>${line}</p>`).join('')}</div>`);
-  await page.setInputFiles('#file', pdfFile(await other.pdf()));
-  await expect(page.locator('#read')).toHaveText(text.join('\n'), { useInnerText: false });
+  for (const margin of [60, 8]) {
+    await other.setContent(`<body dir="rtl" lang="ur" style="margin: ${margin}px">${text.map((line) => `<p>${line}</p>`).join('')}`);
+    await page.setInputFiles('#file', pdfFile(await other.pdf()));
+    await expect(page.locator('#read')).toHaveText(text.join('\n'), { useInnerText: false });
+    // The line starts right of the first word, and stays on the paper.
+    const width = await page.locator('.tool .paper svg').evaluate((svg) => svg.viewBox.baseVal.width);
+    await expect.poll(async () => (await lines(page, '.tool .paper'))[0][0][0]).toBeGreaterThan(width - margin - 1);
+    expect((await lines(page, '.tool .paper'))[0][0][0]).toBeLessThan(width);
+    await page.click('text=Back to the sample');
+  }
+  await page.setInputFiles('#file', smallPdf({ draw: 'BT /F1 12 Tf 2 700 Td (Close to the edge) Tj ET' }));
+  await expect(page.locator('#read')).toHaveText('Close to the edge');
+  expect((await lines(page, '.tool .paper'))[0][0][0]).toBeGreaterThan(0);
 });
 
 /** A small PDF with one page. `letters` says what the codes in the drawing mean, and `field` is a form field. */
@@ -145,62 +316,75 @@ test('a browser without the newest functions can read a PDF', async ({ page }) =
       await route.fulfill({ response, body: old + (await response.text()) });
     });
   }
-  await page.click('#bad');
-  await expect(verdict(page)).toHaveText('A bad one: 5 things to look at');
+  await page.setInputFiles('#file', SAMPLE);
+  await expect(verdict(page)).toHaveText('Your PDF: 5 things to look at');
 });
 
 test('a file opened before the letters have arrived is kept', async ({ page }) => {
-  const early = async (open) => {
-    const arrive = await hold(page, /woff2?$/);
-    await page.reload({ waitUntil: 'commit' });
-    await expect(page.locator('#text')).toHaveValue(/Alex Rivera/);
-    await open();
+  const early = async (file, isThere) => {
+    const arrive = await hold(page, /carlito.*woff2?$/);
+    await page.goto('/?again#write', { waitUntil: 'commit' });
+    await expect(papers(page).locator('h1')).toHaveText('Alex Rivera');
+    await page.setInputFiles('#file', file);
+    await isThere();
     arrive();
     await page.evaluate(() => Promise.all([document.fonts.load('16px Carlito'), document.fonts.load('bold 16px Carlito')]));
     await page.unrouteAll({ behavior: 'wait' });
+    await isThere();
   };
-  await early(async () => {
-    await page.click('#bad');
-    await expect(verdict(page)).toHaveText('A bad one: 5 things to look at');
+  await early(SAMPLE, async () => {
+    await expect(verdict(page)).toHaveText('Your PDF: 5 things to look at');
+    await expect(papers(page).locator('canvas')).toHaveCount(1);
   });
-  await expect(verdict(page)).toHaveText('A bad one: 5 things to look at');
-  await expect(page.locator('#back')).toBeVisible();
-  await early(() => page.setInputFiles('#file', textFile('# Early Bird')));
-  await expect(page.locator('.page h1')).toHaveText('Early Bird');
+  await early(textFile('# Early Bird'), () => expect(papers(page).locator('h1')).toHaveText('Early Bird'));
 });
 
-test('what is typed before the sample has arrived is kept', async ({ page }) => {
-  const arrive = await hold(page, '**/sample.md');
-  await page.reload({ waitUntil: 'commit' });
-  await page.fill('#text', '# Early Bird');
+test('the line is drawn again when the letters have arrived', async ({ page }) => {
+  const arrive = await hold(page, /carlito.*woff2?$/);
+  await page.goto('/?again#write', { waitUntil: 'commit' });
+  await expect(papers(page).locator('h1')).toHaveText('Alex Rivera');
+  await papers(page).evaluate((paper) => paper.classList.add('before'));
   arrive();
-  await expect(verdict(page)).toContainText('look at');
-  await expect(page.locator('.page h1')).toHaveText('Early Bird');
-  await expect(page.locator('#text')).toHaveValue('# Early Bird');
+  await expect(page.locator('.tool .before')).toHaveCount(0);
+  await expect(papers(page).locator('h1')).toHaveText('Alex Rivera');
 });
 
-test('a reader that does not load leaves the resume alone', async ({ page }) => {
+test('a file chosen before the script has arrived is opened', async ({ page }) => {
+  const arrive = await hold(page, '**/app.js');
+  await page.reload({ waitUntil: 'commit' });
+  await page.setInputFiles('#file', 'measure/files/doc-rows.pdf');
+  arrive();
+  await expect(verdict(page)).toHaveText('Your PDF: 3 things to look at');
+});
+
+test('a reader that does not load leaves the page alone', async ({ page }) => {
   await page.route('**/vendor/pdf.min.mjs', (route) => route.abort());
-  await page.click('#bad');
+  await page.setInputFiles('#file', SAMPLE);
   await expect(verdict(page)).toHaveText('The PDF reader did not load. Check your connection and try again.');
-  await expect(page.locator('.page .flow')).toHaveCount(1);
+  await expect(page.locator('.tool .paper img')).toHaveCount(1);
 });
 
 test('a slow PDF does not replace what was opened after it', async ({ page }) => {
-  const arrive = await hold(page, '**/two-columns.pdf');
-  await page.click('#bad');
-  await page.setInputFiles('#file', textFile('# From a file'));
-  await expect(page.locator('.page h1')).toHaveText('From a file');
-  const reader = page.waitForEvent('worker');
-  arrive();
-  await (await reader).waitForEvent('close');
-  await expect(page.locator('.page h1')).toHaveText('From a file');
-  await expect(verdict(page)).toContainText('look at');
+  for (const slow of [SAMPLE, pdfFile(readFileSync(SAMPLE).subarray(0, 3000))]) {
+    const arrive = await hold(page, '**/vendor/pdf.min.mjs');
+    await page.goto('/?again');
+    await page.setInputFiles('#file', slow);
+    await expect(verdict(page)).toHaveText('Reading the PDF');
+    await page.setInputFiles('#file', textFile('# From a file'));
+    await expect(papers(page).locator('h1')).toHaveText('From a file');
+    const reader = page.waitForEvent('worker');
+    arrive();
+    await (await reader).waitForEvent('close');
+    await expect(papers(page).locator('h1')).toHaveText('From a file');
+    await expect(verdict(page)).toContainText('look at');
+    await page.unrouteAll({ behavior: 'wait' });
+  }
 });
 
 test('typing updates the page, and the text is there after a reload', async ({ page }) => {
+  await write(page);
   await page.fill('#text', '# Grace Hopper');
-  await expect(page.locator('.page h1')).toHaveText('Grace Hopper');
+  await expect(papers(page).locator('h1')).toHaveText('Grace Hopper');
   await expect(problems(page).first()).toHaveText('No email address found.');
   await page.reload();
   await expect(page.locator('#text')).toHaveValue('# Grace Hopper');
@@ -208,15 +392,84 @@ test('typing updates the page, and the text is there after a reload', async ({ p
 
 test('a PDF opened right after a text file stays', async ({ page }) => {
   await page.setInputFiles('#file', textFile('# From a file'));
-  await page.setInputFiles('#file', 'site/two-columns.pdf');
+  await page.setInputFiles('#file', SAMPLE);
   await expect(verdict(page)).toHaveText('Your PDF: 5 things to look at');
 });
 
 test('opening a text file can be undone', async ({ page }) => {
   await page.setInputFiles('#file', textFile('# From a file'));
-  await expect(page.locator('.page h1')).toHaveText('From a file');
+  await expect(papers(page).locator('h1')).toHaveText('From a file');
+  expect(new URL(page.url()).hash).toBe('#write'); // So it is there after a reload.
   await page.locator('#text').press('ControlOrMeta+z');
-  await expect(page.locator('.page h1')).toHaveText('Alex Rivera');
+  await expect(papers(page).locator('h1')).toHaveText('Alex Rivera');
+});
+
+test('a file can be dropped anywhere, and dragged text is left alone', async ({ page }) => {
+  // The two answers are false when the page keeps the browser from leaving it for the file.
+  const drop = (name, content) => page.evaluate(([file, text]) => {
+    const facts = document.querySelector('.facts');
+    facts.scrollIntoView();
+    const dataTransfer = new DataTransfer();
+    if (file) dataTransfer.items.add(new File([Uint8Array.from(atob(text), (letter) => letter.charCodeAt(0))], file));
+    else dataTransfer.setData('text/plain', atob(text));
+    return ['dragover', 'drop'].map((type) => facts.dispatchEvent(new DragEvent(type, { dataTransfer, bubbles: true, cancelable: true })));
+  }, [name, Buffer.from(content).toString('base64')]);
+  expect(await drop('', '# Dragged')).toEqual([true, true]);
+  await expect(verdict(page)).toHaveText('A bad one: 5 things to look at');
+  for (const [name, content, said] of [
+    ['cv.pdf', readFileSync(SAMPLE), 'Your PDF: 5 things to look at'],
+    ['cv.docx', 'PK\x03\x04', /^This is a Word file/],
+    ['cv.md', '# Dropped', /things to look at$/],
+  ]) {
+    expect(await drop(name, content)).toEqual([false, false]);
+    await expect(verdict(page)).toHaveText(said);
+    await expect(verdict(page)).toBeInViewport();
+  }
+  await expect(papers(page).locator('h1')).toHaveText('Dropped');
+});
+
+test('saving: the PDF gets the name of the person, and the text is a file too', async ({ page }) => {
+  await page.evaluate(() => {
+    window.print = () => {
+      dispatchEvent(new Event('beforeprint'));
+      window.printedAs = document.title;
+      dispatchEvent(new Event('afterprint'));
+    };
+  });
+  const title = await page.title();
+  // From the menu of the browser, before anyone has opened the text box.
+  expect(await page.evaluate(() => (print(), window.printedAs))).toBe('Alex Rivera - Resume');
+  await expect(page.locator('#print h1')).toHaveText('Alex Rivera');
+  await write(page);
+  await page.fill('#text', '# Grace Hopper');
+  await expect(papers(page).locator('h1')).toHaveText('Grace Hopper');
+  await page.click('#save');
+  expect(await page.evaluate(() => window.printedAs)).toBe('Grace Hopper - Resume');
+  expect(await page.title()).toBe(title);
+  const file = page.waitForEvent('download');
+  await page.click('#download');
+  expect((await file).suggestedFilename()).toBe('resume.md');
+  expect(readFileSync(await (await file).path(), 'utf8')).toBe(await page.inputValue('#text'));
+});
+
+test('beside the text box, a PDF can be checked and the reading line hidden, but not on the sample', async ({ page }) => {
+  const line = page.locator('.tool .paper svg');
+  await write(page);
+  const chooser = page.waitForEvent('filechooser');
+  await page.click('text=Check a PDF');
+  await chooser;
+  await page.uncheck('#line');
+  await expect(line).toBeHidden();
+  await page.click('text=Back to the sample');
+  await expect(line).toBeVisible();
+});
+
+test('it works without storage, as in some private windows', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }));
+  await page.reload();
+  await write(page);
+  await page.fill('#text', '# Grace Hopper');
+  await expect(papers(page).locator('h1')).toHaveText('Grace Hopper');
 });
 
 test('nothing is sent anywhere', async ({ page, baseURL }) => {
@@ -234,17 +487,22 @@ test('nothing is sent anywhere', async ({ page, baseURL }) => {
 });
 
 test('no accessibility problems, and it fits every width', async ({ page }) => {
-  for (const summary of await page.locator('summary').all()) await summary.click();
-  for (const step of ['mine', 'bad']) {
-    if (step === 'bad') {
-      await page.click('#bad');
-      await expect(verdict(page)).toContainText('A bad one');
-    }
+  const states = {
+    sample: () => {},
+    pdf: () => page.setInputFiles('#file', SAMPLE),
+    refused: () => page.setInputFiles('#file', pdfFile(Buffer.from('no pdf'))),
+    write: async () => { await write(page); await page.click('summary'); },
+  };
+  for (const [state, open] of Object.entries(states)) {
+    await open();
+    await expect(page.locator('main')).toHaveAttribute('data-state', state);
+    await expect(verdict(page)).not.toHaveText('Reading the PDF');
+    await page.waitForTimeout(1700); // The line has arrived and the numbers are there.
     expect((await new AxeBuilder({ page }).analyze()).violations.map(({ id, nodes }) => [id, nodes[0].html])).toEqual([]);
-    for (const width of [320, 390, 768, 1024, 1280, 1920]) {
+    for (const width of [320, 390, 768, 820, 1024, 1280, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 });
       // The preview is scaled one frame after the window changes.
-      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${step} at ${width}`).toBeLessThanOrEqual(0);
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${state} at ${width}`).toBeLessThanOrEqual(0);
     }
   }
 });
@@ -259,8 +517,8 @@ test('nothing jumps while the page loads', async ({ page }) => {
       }).observe({ type: 'layout-shift', buffered: true });
     });
     await page.reload();
-    await expect(page.locator('.page')).toHaveCount(1);
-    await expect(verdict(page)).not.toBeEmpty();
+    await expect(page.locator('main')).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(300);
     expect(await page.evaluate(() => window.moved), `at ${width}`).toBeLessThan(0.05);
   }

@@ -5,7 +5,7 @@ import { contentOf } from '../site/file.js';
 import { keepJoined, linesOf, problemsOf } from '../site/pdf.js';
 import { check, checkText, parse, range, render } from '../site/resume.js';
 
-const sample = readFileSync(new URL('../site/sample.md', import.meta.url), 'utf8');
+const sample = readFileSync(new URL('../examples/one-column.md', import.meta.url), 'utf8');
 const html = (text) => render(parse(text));
 const problems = (text, pages = 1) => check(parse(text), text, pages);
 const job = (...lines) => sample.replace(/## Experience[\s\S]*?## Projects/, `## Experience\n\n${lines.join('\n')}\n\n## Projects`);

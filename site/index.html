@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- connect-src 'self': the browser itself stops this page from sending your resume anywhere. -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'" />
-    <title>One Column: a resume that software reads in the right order</title>
+    <title>One Column: see how software reads your resume</title>
     <meta name="description" content="See the order in which software reads your resume, then write one that reads straight down and save it as a PDF. Free, no account, nothing leaves your browser." />
     <link rel="canonical" href="https://fardanahmed.github.io/one-column/" />
     <meta property="og:title" content="One Column" />
@@ -14,77 +14,112 @@
     <meta property="og:url" content="https://fardanahmed.github.io/one-column/" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="icon.svg" />
+    <link rel="preload" href="fonts/lexend.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="sheet.css" />
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="app.js"></script>
   </head>
   <body>
-    <noscript><p class="note">This page works in your browser alone, so it needs JavaScript. Please switch it on.</p></noscript>
-    <div id="app">
-      <header class="top">
-        <h1>One Column</h1>
-        <p>
-          See how software reads your resume. In two columns the text can come
-          out mixed up. Check your own PDF, or write one here that reads straight
-          down.
-        </p>
-        <div class="actions">
-          <button id="bad">Show me a bad one</button>
-          <label class="button quiet">Check my PDF<input type="file" id="file" accept=".pdf,.md,.txt" /></label>
-          <p class="small">Your file stays in this browser.</p>
+    <!-- What the page shows is its state: sample, pdf, refused or write. data-in lists the states a part belongs to.
+         The build fills in the parts in double braces with what the tool says about the sample. -->
+    <main id="sample" data-state="sample">
+      <section id="write" class="cols tool">
+        <div class="side">
+          <p class="name">One Column</p>
+          <h1>See how software reads your resume.</h1>
+          <p class="lede" data-in="sample">
+            In two columns the text can come out mixed up. Check your own PDF, or
+            write one here that reads straight down.
+          </p>
+          <div class="actions" data-in="sample pdf refused">
+            <label class="button fill">
+              <span data-in="sample">Check my PDF</span><span data-in="pdf refused">Check another PDF</span>
+              <input type="file" id="file" accept=".pdf,.md,.txt" />
+            </label>
+            <a class="button" href="#write">Write one here</a>
+          </div>
+          <p class="small" data-in="sample pdf refused">Your file stays in this browser. There is no score here.</p>
+          <noscript><p class="small">This page works in your browser alone, so it needs JavaScript. Please switch it on.</p></noscript>
+
+          <p id="verdict" role="status">{{verdict}}</p>
+          <textarea id="text" data-in="write" spellcheck="true" aria-label="Your resume as plain text" aria-describedby="how">
+{{resume}}</textarea>
+          <div class="actions" data-in="write">
+            <button id="save" class="button fill">Save as PDF</button>
+            <button id="download" class="button">Keep a copy of the text</button>
+          </div>
+          <ul id="problems">{{problems}}</ul>
+          <p class="small" data-in="sample">The resume is made up. The line shows the order in which its text is stored.</p>
+
+          <div class="more" data-in="pdf refused write">
+            <details id="how" data-in="write">
+              <summary>How to write it</summary>
+              <dl>
+                <dt># Your name</dt><dd>The first line. Below it: contact details, one line about your work, and a short summary, with an empty line between them.</dd>
+                <dt>## Experience</dt><dd>A section.</dd>
+                <dt>### Title | Company | Mar 2024 – present</dt><dd>A job, or a project with its web address.</dd>
+                <dt>- What you did</dt><dd>A bullet.</dd>
+                <dt>**Languages:** English, Urdu</dt><dd>A row of skills. Stars make text bold.</dd>
+              </dl>
+            </details>
+            <button id="check" data-in="write">Check a PDF</button>
+            <a href="#sample">Back to the sample</a>
+            <label data-in="pdf write"><input type="checkbox" id="line" checked /> Reading line</label>
+          </div>
         </div>
-      </header>
+        <div class="shown">
+          <div id="pages">{{sample}}</div>
+        </div>
+      </section>
 
-      <main>
-        <section class="see" aria-labelledby="see-title">
-          <div class="head">
-            <h2 id="see-title">See</h2>
-            <label class="switch"><input type="checkbox" id="line" checked /> Reading line</label>
-            <button id="save" class="quiet">Save as PDF</button>
-            <button id="back" class="quiet" hidden>Back to my resume</button>
-          </div>
-          <div class="result">
-            <p id="verdict" role="status"></p>
-            <ul id="problems"></ul>
-          </div>
-          <div id="pages"></div>
-          <details>
-            <summary>The text that software gets</summary>
-            <pre id="read" tabindex="0" aria-label="The text that software gets"></pre>
-          </details>
-        </section>
+      <section class="cols part out">
+        <div>
+          <h2>The text that software gets</h2>
+          <p class="of-sample">
+            This is the bottom of the sample as it comes out. Two projects stood
+            side by side. Now their lines take turns.
+          </p>
+        </div>
+        <div>
+          <p class="lines of-sample">{{lines}}</p>
+          <pre id="read" hidden></pre>
+        </div>
+      </section>
 
-        <section class="write" aria-labelledby="write-title">
-          <div class="head">
-            <h2 id="write-title">Write</h2>
-            <button id="download" class="text">Keep a copy of the text</button>
-          </div>
-          <textarea id="text" spellcheck="true" aria-labelledby="write-title" aria-describedby="how"></textarea>
-          <details id="how">
-            <summary>How to write it</summary>
-            <dl>
-              <dt># Your name</dt><dd>The first line. Below it: contact details, one line about your work, and a short summary, with an empty line between them.</dd>
-              <dt>## Experience</dt><dd>A section.</dd>
-              <dt>### Title | Company | Mar 2024 – present</dt><dd>A job, or a project with its web address.</dd>
-              <dt>- What you did</dt><dd>A bullet.</dd>
-              <dt>**Languages:** English, Urdu</dt><dd>A row of skills. Stars make text bold.</dd>
-            </dl>
-          </details>
-        </section>
-      </main>
+      <section class="cols part ways">
+        <div>
+          <h2>Write one that reads straight down.</h2>
+          <p>One column. Reads straight down.</p>
+          <p class="small">You type plain text, the page builds beside it, and Save as PDF gives you the file.</p>
+          <a class="button fill" href="#write">Write one here</a>
+        </div>
+        {{written}}
+      </section>
 
-      <footer>
-        <p>
-          There is no score here. Nobody outside a company knows how its software
-          ranks you, and this page won't pretend to.
-        </p>
-        <p>
-          Free and open source, by
-          <a href="https://fardanahmed.github.io/">Fardan Ahmed Khan</a>.
-          <a href="https://github.com/fardanahmed/one-column">Code on GitHub</a>
-        </p>
-      </footer>
-    </div>
+      <section class="cols part facts">
+        <h2>There is no score here.</h2>
+        <div>
+          <p class="say">Nobody outside a company knows how its software ranks you, and this page won't pretend to.</p>
+          <ul>
+            <li>Your file never leaves this browser.</li>
+            <li>More than 40 tests run on every change.</li>
+            <li>Tried on 12 real resume PDFs.</li>
+            <li>
+              One made-up resume in eight layouts went through eleven PDF readers.
+              One column came out right in all eleven. Five readers mixed the
+              columns in every two-column file.
+              <a href="https://github.com/fardanahmed/one-column/tree/main/measure">The measurement</a>
+            </li>
+            <li>Online since December 2026. Plain JavaScript, HTML, CSS and PDF.js.</li>
+          </ul>
+          <p class="small">
+            Free and open source, by
+            <a href="https://fardanahmed.github.io/">Fardan Ahmed Khan</a>.
+            <a href="https://github.com/fardanahmed/one-column">Code on GitHub</a>
+          </p>
+        </div>
+      </section>
+    </main>
     <div id="print" class="sheet"></div>
   </body>
 </html>

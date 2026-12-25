@@ -7,7 +7,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.js",
-    "example": "node examples/make.js",
+    "example": "npm run build && node examples/make.js && npm run build",
     "start": "npm run build && npx http-server dist -c-1 -p 4173",
     "test": "node --test \"tests/*.test.js\"",
     "test:browser": "npm run build && playwright test"

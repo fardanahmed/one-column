@@ -43,7 +43,7 @@ const [right] = points.at(-1);
 const across = has('Runs on top of PostgreSQL and Reads health checks from a file');
 function closeUp() {
   const [x, y] = points[near];
-  const [left, top, width, height] = [x - 19, y - 24, 809 - x, points.at(-1)[1] + 51 - y];
+  const [left, top, width, height] = [x - 4, y - 24, 794 - x, points.at(-1)[1] + 48 - y];
   const percent = (part) => `${(part * 100).toFixed(1)}%`;
   // One arrow for every row, from the first project into the second. It comes with the line of text that it leads to.
   const rows = lines.flatMap((line, i) => (i < near ? [] : line === across ? [[i - near, points[i][1]]] : points[i][0] === right ? [[i - near, points[i - 1][1]]] : []));
@@ -78,7 +78,7 @@ if (problems.length !== shows.length) throw new Error('The sample has other prob
 const parts = {
   verdict: sample.verdict.replace('Your PDF: ', ''),
   // The first sentence is what is wrong, the rest says why it matters.
-  problems: problems.map((problem, i) => `${problem.replace(/<\/span>([^.]+\.)(.*)/, '</span><p><b>$1</b>$2</p>')}${shows[i] && `<p class="shows">${shows[i]}</p>`}</li>`).join(''),
+  problems: problems.map((problem, i) => `${problem.replace(/<\/span>([^.]+\.)(.*)/, '</span><p><b>$1</b>$2</p>').replace('<li>', `<li style="--place: ${i + 1}">`)}${shows[i] && `<p class="shows">${shows[i]}</p>`}</li>`).join(''),
   sample: closeUp(),
   whole: paper('two-columns', sample.line, 'loading="lazy" alt="The whole made-up resume in two columns, with the line software follows through it and the numbers of three findings"'),
   lines: lines.slice(near).map((line) => `<span>${cameOut(line)}</span>`).join(' '),

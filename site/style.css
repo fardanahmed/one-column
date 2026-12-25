@@ -106,7 +106,7 @@ dd { margin: 0; }
 .close > :is(img, svg) { top: calc(var(--y) / var(--h) * -100%); left: calc(var(--x) / var(--w) * -100%); width: calc(794 / var(--w) * 100%); }
 .close > i { position: absolute; background: #ffd2b8; border-radius: 0.375rem; mix-blend-mode: multiply; }
 
-.go { fill: none; stroke: var(--line); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.go { fill: none; stroke: var(--line); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
 .dot, .tip { fill: var(--line); }
 .hop { fill: none; stroke: var(--line); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .mark circle { fill: var(--ink); stroke: #fff; stroke-width: 2.5; }
@@ -160,17 +160,20 @@ mark { padding: 0.08em 0; background: #ffd2b8; border-radius: 0.125rem; box-shad
 .found li p { margin: 0; }
 .found li b { display: block; font-size: 1.25rem; line-height: 1.4; }
 .found .number { position: static; width: 2.25rem; height: 2.25rem; font-size: 1rem; }
-.found .number:empty { width: 0.625rem; height: 0.625rem; margin: 0.625rem 0 0 0.8125rem; }
+/* These two have no place on the page, so their numbers are not filled. */
+.found .number:empty { inset: auto; background: none; box-shadow: inset 0 0 0 2px var(--ink); color: var(--ink); }
+.found .number:empty::before { counter-reset: place var(--place); content: counter(place); }
 .found li .shows { grid-column: 2; margin-top: 0.75rem; padding: 0.5rem 0.875rem; background: #e3f1fd; border-radius: 0.5rem; line-height: 1.75; }
 
 .ways { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 36rem); gap: 0 2rem; background: #cfe5fa; }
 .ways h2, .ways > p { grid-column: 1 / -1; }
 .ways .button { justify-self: start; align-self: start; grid-column: 1; margin: 1.5rem 0 2.5rem; }
-/* So many whole lines. The text goes on. */
+/* As high as the page beside it, with as many whole lines as fit. The text goes on. */
 .typed {
-  grid-area: 4 / 1; align-self: start; height: calc(28 * 1.62em + 3.25rem); margin: 0; overflow: hidden; padding: 1.75rem 2rem 0 1.75rem; background: #fff; border-bottom: 1.5rem solid #fff; border-radius: 1rem;
+  grid-area: 4 / 1; container-type: size; overflow: hidden; background: #fff; border-radius: 1rem;
   font: 0.875rem/1.62 Consolas, "Courier New", monospace; white-space: pre-wrap;
 }
+.typed pre { max-height: round(down, 100cqh - 3.5rem, 1.62em); margin: 1.75rem 2rem 1.75rem 1.75rem; overflow: hidden; font: inherit; white-space: inherit; }
 .ways > .paper { grid-area: 4 / 2; }
 
 .facts .say { max-width: 40rem; margin-top: 1.5rem; font-size: 1.625rem; line-height: 1.35; text-wrap: pretty; }
@@ -196,6 +199,7 @@ mark { padding: 0.08em 0; background: #ffd2b8; border-radius: 0.125rem; box-shad
   .glass { padding: 1rem 1.125rem 0.625rem; }
   [data-state="sample"] .cols { align-items: stretch; }
   [data-state="sample"] .shown { margin-bottom: 0.875rem; }
+  .close { margin-inline: -1rem; } /* From edge to edge, or its letters are too small. */
   /* The width counts too, for people who set bigger letters in their browser. */
   .side > h1 { margin: 0.75rem 0 0.875rem; font-size: min(2.1875rem, 12vw); }
   .side > .lede { margin-bottom: 1.125rem; font-size: 1rem; }
@@ -212,18 +216,18 @@ mark { padding: 0.08em 0; background: #ffd2b8; border-radius: 0.125rem; box-shad
   .found li { grid-template-columns: 1.75rem minmax(0, 1fr); gap: 0 0.875rem; }
   .found li b { font-size: 1.0625rem; }
   .found .number { width: 1.75rem; height: 1.75rem; font-size: 0.875rem; }
-  .found .number:empty { margin: 0.5rem 0 0 0.5625rem; }
   .ways { display: block; }
   .ways .button { margin: 1.25rem 0 2rem; }
-  .ways > .typed { height: calc(12 * 1.62em + 2rem); margin-bottom: 1.25rem; padding: 1rem 1.125rem 0; border-bottom-width: 1rem; border-radius: 0.75rem; font-size: 0.8125rem; }
+  .typed { height: calc(12 * 1.62em + 2rem); margin-bottom: 1.25rem; border-radius: 0.75rem; font-size: 0.8125rem; }
+  .typed pre { max-height: calc(12 * 1.62em); margin: 1rem 1.125rem; }
   .facts .say { margin-top: 0.875rem; font-size: 1.25rem; }
   .facts ul { display: block; margin: 2rem 0; }
   .facts li { margin-bottom: 0.875rem; font-size: 1rem; }
 }
 @media (max-width: 37.5em) {
   /* A whole page is small here, so its line and numbers are bigger. Not bigger than the gap between two columns. */
-  .go { stroke-width: 5; }
-  .dot { r: 12px; }
+  .go { stroke-width: 3.8; }
+  .dot { r: 10px; }
   .mark circle { r: 18px; stroke-width: 4; }
   .mark text { font-size: 23px; }
 }

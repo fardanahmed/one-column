@@ -117,7 +117,7 @@ main:not([data-state="sample"]) .no-line svg { display: none; }
 #read { margin: 0; font: 1.0625rem/1.6 var(--letters); white-space: pre-wrap; overflow-wrap: anywhere; }
 .ways { padding-bottom: 0; }
 .ways > div:first-child { padding-bottom: 3.5rem; }
-.ways p.small { margin: 0.625rem 0 1.5rem; font-size: 0.875rem; }
+.ways p { margin-bottom: 1.5rem; }
 .facts h2 { font-size: 3.5rem; }
 .facts :is(p, ul) { margin: 0; }
 .facts .say { margin-bottom: 2.25rem; font-size: 1.625rem; line-height: 1.3; text-wrap: balance; }

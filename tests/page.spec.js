@@ -108,6 +108,40 @@ test('a browser without the newest functions can read a PDF', async ({ page }) =
   await expect(verdict(page)).toHaveText('A bad one: 5 things to look at');
 });
 
+test('a file opened before the letters have arrived is kept', async ({ page }) => {
+  const early = async (open) => {
+    let arrive;
+    const later = new Promise((done) => (arrive = done));
+    await page.route(/woff2?$/, async (route) => { await later; await route.continue(); });
+    await page.reload({ waitUntil: 'commit' });
+    await expect(page.locator('#text')).toHaveValue(/Alex Rivera/);
+    await open();
+    arrive();
+    await page.evaluate(() => Promise.all([document.fonts.load('16px Carlito'), document.fonts.load('bold 16px Carlito')]));
+    await page.unrouteAll({ behavior: 'wait' });
+  };
+  await early(async () => {
+    await page.click('#bad');
+    await expect(verdict(page)).toHaveText('A bad one: 5 things to look at');
+  });
+  await expect(verdict(page)).toHaveText('A bad one: 5 things to look at');
+  await expect(page.locator('#back')).toBeVisible();
+  await early(() => page.setInputFiles('#file', { name: 'cv.md', mimeType: 'text/markdown', buffer: Buffer.from('# Early Bird') }));
+  await expect(page.locator('.page h1')).toHaveText('Early Bird');
+});
+
+test('what is typed before the sample has arrived is kept', async ({ page }) => {
+  let arrive;
+  const later = new Promise((done) => (arrive = done));
+  await page.route('**/sample.md', async (route) => { await later; await route.continue(); });
+  await page.reload({ waitUntil: 'commit' });
+  await page.fill('#text', '# Early Bird');
+  arrive();
+  await expect(verdict(page)).toContainText('look at');
+  await expect(page.locator('.page h1')).toHaveText('Early Bird');
+  await expect(page.locator('#text')).toHaveValue('# Early Bird');
+});
+
 test('a reader that does not load, and a slow one, leave the resume alone', async ({ page }) => {
   await page.route('**/vendor/pdf.min.mjs', (route) => route.abort());
   await page.click('#bad');

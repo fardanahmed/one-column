@@ -6,6 +6,14 @@ const problems = (page) => page.locator('#problems li');
 const pdfFile = (buffer) => ({ name: 'resume.pdf', mimeType: 'application/pdf', buffer });
 const textFile = (text) => ({ name: 'cv.md', mimeType: 'text/markdown', buffer: Buffer.from(text) });
 
+/** Keeps a request waiting until the returned function is called. */
+async function hold(page, address) {
+  let letGo;
+  const waiting = new Promise((done) => (letGo = done));
+  await page.route(address, async (route) => { await waiting; await route.continue(); });
+  return letGo;
+}
+
 test.beforeEach(async ({ page }) => {
   page.on('pageerror', (error) => { throw error; });
   await page.goto('/');
@@ -119,9 +127,7 @@ test('a browser without the newest functions can read a PDF', async ({ page }) =
 
 test('a file opened before the letters have arrived is kept', async ({ page }) => {
   const early = async (open) => {
-    let arrive;
-    const later = new Promise((done) => (arrive = done));
-    await page.route(/woff2?$/, async (route) => { await later; await route.continue(); });
+    const arrive = await hold(page, /woff2?$/);
     await page.reload({ waitUntil: 'commit' });
     await expect(page.locator('#text')).toHaveValue(/Alex Rivera/);
     await open();
@@ -140,9 +146,7 @@ test('a file opened before the letters have arrived is kept', async ({ page }) =
 });
 
 test('what is typed before the sample has arrived is kept', async ({ page }) => {
-  let arrive;
-  const later = new Promise((done) => (arrive = done));
-  await page.route('**/sample.md', async (route) => { await later; await route.continue(); });
+  const arrive = await hold(page, '**/sample.md');
   await page.reload({ waitUntil: 'commit' });
   await page.fill('#text', '# Early Bird');
   arrive();
@@ -151,21 +155,23 @@ test('what is typed before the sample has arrived is kept', async ({ page }) => 
   await expect(page.locator('#text')).toHaveValue('# Early Bird');
 });
 
-test('a reader that does not load, and a slow one, leave the resume alone', async ({ page }) => {
+test('a reader that does not load leaves the resume alone', async ({ page }) => {
   await page.route('**/vendor/pdf.min.mjs', (route) => route.abort());
   await page.click('#bad');
   await expect(verdict(page)).toHaveText('The PDF reader did not load. Check your connection and try again.');
   await expect(page.locator('.page .flow')).toHaveCount(1);
-  await page.reload();
-  await page.route('**/two-columns.pdf', async (route) => {
-    await new Promise((done) => setTimeout(done, 800));
-    await route.continue();
-  });
-  await page.unroute('**/vendor/pdf.min.mjs');
+});
+
+test('a slow PDF does not replace what was opened after it', async ({ page }) => {
+  const arrive = await hold(page, '**/two-columns.pdf');
   await page.click('#bad');
   await page.setInputFiles('#file', textFile('# From a file'));
-  await page.waitForTimeout(1500);
   await expect(page.locator('.page h1')).toHaveText('From a file');
+  const reader = page.waitForEvent('worker');
+  arrive();
+  await (await reader).waitForEvent('close');
+  await expect(page.locator('.page h1')).toHaveText('From a file');
+  await expect(verdict(page)).toContainText('look at');
 });
 
 test('typing updates the page, and the text is there after a reload', async ({ page }) => {

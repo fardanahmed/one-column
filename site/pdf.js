@@ -2,6 +2,7 @@
 import { checkText } from './resume.js';
 
 const MAX_PAGES = 6;
+const PAGE_WIDTH = 794; // A4 in CSS pixels.
 const SIDE_NOTE = /\b(19|20)\d\d\b|\bpresent\b|[\w-]\.[a-z]{2,}\b/i;
 
 const RIGHT_TO_LEFT = /[\p{Script=Arabic}\p{Script=Hebrew}]/gu;
@@ -50,7 +51,8 @@ function piecesFromRight(row, pageFromRight) {
     if (gap > item.size * 2.5) parts.push([]);
     else if (gap > item.size * 0.15) parts.at(-1).push({ text: ' ' });
     // The shapes that letters take inside a word become the letters themselves.
-    parts.at(-1).push({ ...item, text: item.text.replace(/[\uFB50-\uFDFF\uFE70-\uFEFC]+/g, (shapes) => shapes.normalize('NFKC')) });
+    const text = item.text.replace(/[\uFB50-\uFDFF\uFE70-\uFEFC]+/g, (shapes) => shapes.normalize('NFKC'));
+    parts.at(-1).push({ ...item, text });
   });
   const found = parts.map((part) => {
     const ways = part.map(({ text }) => (amount(text, RIGHT_TO_LEFT) ? true : amount(text, LEFT_TO_RIGHT) ? false : undefined));
@@ -64,8 +66,8 @@ function piecesFromRight(row, pageFromRight) {
       else runs.push({ way, items: [item] });
     });
     if (pageFromRight) runs.reverse();
-    const end = part.at(-1).x + part.at(-1).width;
-    return { text: runs.map(({ way, items }) => textOf(way ? items.toReversed() : items)).join('').trim(), x: pageFromRight ? end : part[0].x };
+    const text = runs.map(({ way, items }) => textOf(way ? items.toReversed() : items)).join('');
+    return { text: text.trim(), x: pageFromRight ? part.at(-1).x + part.at(-1).width : part[0].x };
   });
   return [pageFromRight ? found.reverse() : found];
 }
@@ -77,7 +79,7 @@ export function linesOf(items) {
     const { y, size } = row[0];
     const mixed = amount(textOf(row), RIGHT_TO_LEFT);
     return (mixed ? piecesFromRight(row, fromRight) : pieces(row)).flatMap((parts) => {
-      const line = { y, size, ...(mixed && fromRight && { fromRight }) };
+      const line = { y, size, fromRight: mixed > 0 && fromRight };
       // A date or an address on the right belongs to its line. A long text there is another column.
       const split = parts.length > 1 && parts.every(({ text }) => text.length >= 20 && !SIDE_NOTE.test(text));
       if (split) return parts.map((part, i) => ({ ...line, ...part, across: i > 0 }));
@@ -113,46 +115,62 @@ export function keepJoined(texts, glyphs) {
   });
 }
 
-/** `marks`: what else is on each page. Nothing, a picture, form fields, and how high it is. */
-export function problemsOf(pages, count, marks = []) {
-  const texts = pages.map((lines) => lines.map((line) => line.text).join('\n'));
+const amountOfText = (text) => text.replace(/\s/g, '').length;
+const LITTLE = 40; // Characters. An app that scans leaves about that much on a page.
+
+function whyNoText(text, pages) {
+  if (!text.trim() && pages.every(({ empty }) => empty)) return 'This PDF is empty.';
+  if (text.trim() && !pages.some(({ picture }) => picture)) return 'There is hardly any text in this PDF. Software reads next to nothing.';
+  return 'There is no text in this PDF, only a picture of text. Software reads nothing.';
+}
+
+/** How often the text goes back up a page. */
+function jumpsOn({ lines, height }) {
+  // Many programs store the page number and the header before the text. That does no harm.
+  const body = Math.max(0, lines.findIndex(({ y }) => y > height * 0.08 && y < height * 0.92));
+  return lines.filter((line, i) => i > body && lines[i - 1].y - line.y > line.size * 2.5).length;
+}
+
+/** `pages` as readPage returns them, `count` is how many the file has. */
+export function problemsOf(pages, count) {
+  const texts = pages.map(({ lines }) => lines.map((line) => line.text).join('\n'));
   const text = texts.join('\n');
-  const bare = texts.map((page) => page.replace(/\s/g, '').length < 40);
-  const form = marks.some((mark) => mark.form)
-    ? ['What you typed is in form fields, and some software does not read those. Print the form to a new PDF.']
-    : [];
-  if (bare.every(Boolean) && (form.length || text.replace(/\s/g, '').length < 40 || marks.every((mark) => mark.picture))) {
-    if (form.length) return { text, problems: form };
-    if (!text.trim() && marks.length === pages.length && marks.every((mark) => mark.empty)) return { text, problems: ['This PDF is empty.'] };
-    if (text.trim() && !marks.some((mark) => mark.picture)) return { text, problems: ['There is hardly any text in this PDF. Software reads next to nothing.'] };
-    return { text, problems: ['There is no text in this PDF, only a picture of text. Software reads nothing.'] };
+  const bare = texts.map((page) => amountOfText(page) < LITTLE);
+  const form = pages.some((page) => page.form);
+  const problems = [];
+
+  if (form) {
+    problems.push('What you typed is in form fields, and some software does not read those. Print the form to a new PDF.');
   }
-  const problems = checkText(text, count);
-  if (count > pages.length) problems.push(`Only the first ${pages.length} were read here.`);
-  const apart = text.match(/(?<!\S)(?:\p{L} ){4,}\p{L}(?!\S)/u)?.[0];
-  if (apart) problems.unshift(`Letters stand apart (“${apart}”), so software reads single letters. Take out the letter spacing.`);
+  if (bare.every(Boolean) && (form || amountOfText(text) < LITTLE || pages.every(({ picture }) => picture))) {
+    if (!form) problems.push(whyNoText(text, pages));
+    return { text, problems };
+  }
+
+  const scans = pages.flatMap(({ picture }, n) => (bare[n] && picture ? [n + 1] : []));
+  if (scans.length === 1) problems.push(`Page ${scans[0]} is only a picture. Software does not read what is in it.`);
+  else if (scans.length) {
+    problems.push(`Pages ${scans.slice(0, -1).join(', ')} and ${scans.at(-1)} are only pictures. Software does not read what is in them.`);
+  }
+  const jumps = pages.reduce((sum, page) => sum + jumpsOn(page), 0);
+  if (jumps) {
+    const often = jumps === 1 ? 'once' : `${jumps} times`;
+    problems.push(`The line jumps back up the page ${often}. That happens with columns and side boxes, and some software then mixes them up.`);
+  }
+  const across = pages.flatMap(({ lines }) => lines).filter((line) => line.across).length;
+  if (across) {
+    problems.push(`${across} ${across === 1 ? 'line runs' : 'lines run'} straight across two columns, so words from both sides get mixed.`);
+  }
   // Bullets of office programs look like icons to a computer, but nothing is lost with them.
   const odd = text.replace(/^\s*[\uF0B7\uF0A7]/gm, '').match(/[\uE000-\uF8FF\uFFFD\x00-\x08\x0E-\x1F]/g)?.length;
   if (odd) {
-    problems.unshift(`${odd} ${odd === 1 ? 'character comes' : 'characters come'} out as nonsense. These are usually icons, or joined letters like fi.`);
+    problems.push(`${odd} ${odd === 1 ? 'character comes' : 'characters come'} out as nonsense. These are usually icons, or joined letters like fi.`);
   }
-  const across = pages.flat().filter((line) => line.across).length;
-  if (across) problems.unshift(`${across} ${across === 1 ? 'line runs' : 'lines run'} straight across two columns, so words from both sides get mixed.`);
-  const jumps = pages.reduce((sum, lines, n) => {
-    // Many programs store the page number and the header before the text. That does no harm.
-    const { height } = marks[n] ?? {};
-    const body = height ? lines.findIndex(({ y }) => y > height * 0.08 && y < height * 0.92) : 0;
-    return sum + lines.filter((line, i) => i > Math.max(0, body) && lines[i - 1].y - line.y > line.size * 2.5).length;
-  }, 0);
-  if (jumps) {
-    problems.unshift(
-      `The line jumps back up the page ${jumps === 1 ? 'once' : `${jumps} times`}. That happens with columns and side boxes, and some software then mixes them up.`,
-    );
-  }
-  const scans = pages.flatMap((_, n) => (bare[n] && marks[n]?.picture ? [n + 1] : []));
-  if (scans.length === 1) problems.unshift(`Page ${scans[0]} is only a picture. Software does not read what is in it.`);
-  else if (scans.length) problems.unshift(`Pages ${scans.slice(0, -1).join(', ')} and ${scans.at(-1)} are only pictures. Software does not read what is in them.`);
-  return { text, problems: [...form, ...problems] };
+  const apart = text.match(/(?<!\S)(?:\p{L} ){4,}\p{L}(?!\S)/u)?.[0];
+  if (apart) problems.push(`Letters stand apart (“${apart}”), so software reads single letters. Take out the letter spacing.`);
+  problems.push(...checkText(text, count));
+  if (count > pages.length) problems.push(`Only the first ${pages.length} were read here.`);
+  return { text, problems };
 }
 
 const vendor = new URL('vendor/', import.meta.url).href;
@@ -165,45 +183,53 @@ export async function readPdf(pdfjs, data) {
   const task = pdfjs.getDocument({ data, isEvalSupported: false, useWasm: false, wasmUrl: vendor, cMapUrl: `${vendor}cmaps/` });
   try {
     const pdf = await task.promise;
-    const pictures = Object.entries(pdfjs.OPS).filter(([name]) => /^paint.*Image/.test(name)).map(([, op]) => op);
-    const drawing = [...pictures, pdfjs.OPS.constructPath, pdfjs.OPS.showText, pdfjs.OPS.shadingFill];
-    const pages = [];
-    const marks = [];
-    for (let n = 1; n <= Math.min(pdf.numPages, MAX_PAGES); n++) {
-      const page = await pdf.getPage(n);
-      const view = page.getViewport({ scale: 794 / page.getViewport({ scale: 1 }).width });
-      // Joined letters are taken apart after PDF.js has turned the text round. Before that, their letters would swap.
-      const { items } = await page.getTextContent({ disableNormalization: true });
-      const { fnArray, argsArray } = await page.getOperatorList();
-      const glyphs = argsArray.flatMap((args, i) => (fnArray[i] === pdfjs.OPS.showText ? args[0].flatMap((shape) => shape?.unicode ?? []) : []));
-      const texts = keepJoined(items.map((item) => item.str), glyphs);
-      const lines = linesOf(
-        items
-          .map((item, i) => {
-            const [x, y] = view.convertToViewportPoint(item.transform[4], item.transform[5]);
-            const size = Math.hypot(item.transform[2], item.transform[3]) * view.scale;
-            return { text: pdfjs.normalizeUnicode(texts[i]), x, y, size, width: item.width * view.scale };
-          }),
-      );
-      const canvas = document.createElement('canvas');
-      // A browser gives up on a canvas that is too big, and a phone does so first.
-      const sharp = Math.min(2, devicePixelRatio || 1, Math.sqrt(16e6 / (view.width * view.height)));
-      canvas.width = view.width * sharp;
-      canvas.height = view.height * sharp;
-      await page.render({ canvas, viewport: view, transform: [sharp, 0, 0, sharp, 0, 0] }).promise;
-      pages.push({ canvas, lines, width: view.width, height: view.height });
-      const fields = await page.getAnnotations();
-      marks.push({
-        picture: fnArray.some((op) => pictures.includes(op)),
-        empty: !fnArray.some((op) => drawing.includes(op)),
-        form: fields.some(({ fieldType, fieldValue }) => fieldType === 'Tx' && fieldValue),
-        height: view.height,
-      });
-    }
     const count = pdf.numPages;
-    return { pages, count, ...problemsOf(pages.map(({ lines }) => lines), count, marks) };
+    const pages = [];
+    for (let n = 1; n <= Math.min(count, MAX_PAGES); n++) pages.push(await readPage(pdfjs, await pdf.getPage(n)));
+    return { pages, count, ...problemsOf(pages, count) };
   } finally {
     // Also after a damaged file, or its worker runs until the page is closed.
     await task.destroy();
   }
+}
+
+/** The lines and the picture of a page, how big it is, and what else is on it. */
+async function readPage(pdfjs, page) {
+  const { OPS } = pdfjs;
+  const view = page.getViewport({ scale: PAGE_WIDTH / page.getViewport({ scale: 1 }).width });
+  // Joined letters are taken apart after PDF.js has turned the text round. Before that, their letters would swap.
+  const { items } = await page.getTextContent({ disableNormalization: true });
+  const { fnArray, argsArray } = await page.getOperatorList();
+  const shown = argsArray.filter((_, i) => fnArray[i] === OPS.showText).flatMap(([shapes]) => shapes);
+  const texts = keepJoined(items.map(({ str }) => str), shown.flatMap((shape) => shape?.unicode ?? []));
+  const lines = linesOf(
+    items.map(({ transform, width }, i) => {
+      const [x, y] = view.convertToViewportPoint(transform[4], transform[5]);
+      const size = Math.hypot(transform[2], transform[3]) * view.scale;
+      return { text: pdfjs.normalizeUnicode(texts[i]), x, y, size, width: width * view.scale };
+    }),
+  );
+  const canvas = await draw(page, view);
+  const fields = await page.getAnnotations();
+  const pictures = Object.keys(OPS).filter((name) => /^paint.*Image/.test(name)).map((name) => OPS[name]);
+  const drawing = [...pictures, OPS.constructPath, OPS.showText, OPS.shadingFill];
+  return {
+    lines,
+    canvas,
+    width: view.width,
+    height: view.height,
+    picture: fnArray.some((op) => pictures.includes(op)),
+    empty: !fnArray.some((op) => drawing.includes(op)),
+    form: fields.some(({ fieldType, fieldValue }) => fieldType === 'Tx' && fieldValue),
+  };
+}
+
+async function draw(page, view) {
+  const canvas = document.createElement('canvas');
+  // A browser gives up on a canvas that is too big, and a phone does so first.
+  const sharp = Math.min(2, devicePixelRatio || 1, Math.sqrt(16e6 / (view.width * view.height)));
+  canvas.width = view.width * sharp;
+  canvas.height = view.height * sharp;
+  await page.render({ canvas, viewport: view, transform: [sharp, 0, 0, sharp, 0, 0] }).promise;
+  return canvas;
 }

@@ -20,7 +20,15 @@ WIDER = {r"%\setlength{\hintscolumnwidth}{3cm}": r"\setlength{\hintscolumnwidth}
 
 # Two attempts to mend what the readers found. pdfTeX can write real spaces between words, it only has to be told.
 SPACES = {"\n\\documentclass": "\n\\AddToHook{begindocument}{\\pdfinterwordspaceon}\n\\documentclass"}
-NODE = {"{awesome-cv}": "{awesome-cv-node}"}  # the same class with "Renderer=Node", made in build()
+# In Source Sans 3 the hyphen, the soft hyphen and two more signs share one glyph, and the font loader remembers the wrong one.
+KEEP_HYPHENS = r"""
+\directlua{luatexbase.add_to_callback("luaotfload.patch_font_unsafe", function(font)
+  local data = type(font) == "table" and font.hb and font.hb.shared
+  local hyphen = data and data.unicodes[0x2D]
+  if hyphen then data.nominals[hyphen] = 0x2D end
+end, "a hyphen stays a hyphen")}
+\documentclass"""
+HYPHENS = {"\n\\documentclass": KEEP_HYPHENS}
 
 # file: (repository, commit, its sample file, where the sample text starts, program its author names, changes)
 TEMPLATES = {
@@ -37,7 +45,7 @@ TEMPLATES = {
     "moderncv-contemporary": ("moderncv/moderncv", "10c5a416718489d486fe6276b332d48755a98d29", "template.tex", r"\name{", "pdflatex", WIDER),
     "altacv": ("liantze/AltaCV", "91373530c55843533a4de12a29d28896f9b14c0d", "sample.tex", r"\begin{document}", "pdflatex", {}),
     "yaac": ("darwiin/yaac-another-awesome-cv", "31dcdba2e0ead49edd665a7c601d60f555d20341", "example/cv.tex", r"\name{", "lualatex", {}),
-    "awesome-cv-node": ("posquit0/Awesome-CV", "dfe863541ccc6ea624c48338a7ce550494530b31", "examples/resume.tex", r"\name{", "lualatex", NODE),
+    "awesome-cv-hyphens": ("posquit0/Awesome-CV", "dfe863541ccc6ea624c48338a7ce550494530b31", "examples/resume.tex", r"\name{", "lualatex", HYPHENS),
     "altacv-spaces": ("liantze/AltaCV", "91373530c55843533a4de12a29d28896f9b14c0d", "sample.tex", r"\begin{document}", "pdflatex", SPACES),
     "latexcv-classic-spaces": ("jankapunkt/latexcv", "c4284b2ac9d20ba751e272fc805bb00accc6f1a8", "classic/main.tex", r"\begin{document}", "pdflatex", SPACES),
 }
@@ -67,10 +75,6 @@ def build(name):
     for old, new in changes.items():
         assert old in text, (name, old)
         text = text.replace(old, new)
-    if changes is NODE:
-        text_of_class = (root / "awesome-cv.cls").read_text(encoding="utf-8")
-        assert text_of_class.count("Renderer=HarfBuzz") == 1
-        (root / "awesome-cv-node.cls").write_text(text_of_class.replace("Renderer=HarfBuzz", "Renderer=Node"), encoding="utf-8")
     own = resume(name)
     (folder / f"our-{name}.tex").write_text(text + own.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
     for _ in range(2):  # the second run knows the widths the first one found

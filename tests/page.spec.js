@@ -118,6 +118,7 @@ test('the line of a resume written here goes from line to line, also after typin
 
 test('the number of a problem is on the line, where the problem is', async ({ page }) => {
   await page.setInputFiles('#file', SAMPLE);
+  await expect(verdict(page)).toHaveText('Your PDF: 5 things to look at');
   await expect(problems(page)).toHaveText([/^1The line jumps/, /^27 lines run/, /^315 characters/, /^No phone/, /^No heading/]);
   const [points] = await lines(page, '.tool .paper');
   const marks = await page.locator('.tool .mark').evaluateAll((all) => all.map((mark) => [mark.textContent, ...mark.getAttribute('transform').match(/[\d.]+/g).map(Number)]));
@@ -134,6 +135,7 @@ test('the number of a problem is on the line, where the problem is', async ({ pa
 
 test('a second PDF replaces the numbers of the first, each on its own page', async ({ page }) => {
   await page.setInputFiles('#file', SAMPLE);
+  await expect(verdict(page)).toHaveText('Your PDF: 5 things to look at');
   await expect(page.locator('.tool .mark')).toHaveCount(3);
   await page.setInputFiles('#file', 'measure/files/doc-rows.pdf');
   await expect(verdict(page)).toHaveText('Your PDF: 3 things to look at');

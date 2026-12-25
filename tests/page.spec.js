@@ -63,21 +63,23 @@ test('the preview has as many pages as the PDF', async ({ page }) => {
 });
 
 test('the sample in the page is what the tool says about it today', async ({ page }) => {
-  const line = () => page.locator('.tool .paper svg').evaluate((svg) => svg.innerHTML.replace(/ style="[^"]*"/g, ''));
-  const kept = await line();
+  const line = (where) => page.locator(`${where} .paper svg`).evaluate((svg) => svg.innerHTML.replace(/ style="[^"]*"/g, ''));
+  const way = (where) => page.locator(`${where} .go`).getAttribute('d');
+  const [kept, whole, near] = [await line('.found'), await way('.found'), await way('.tool')];
+  expect(whole.endsWith(near.slice(near.indexOf('L')))).toBe(true); // The first screen shows the end of the same line.
   const [said, texts, came] = await Promise.all(['.found h2', '.found li > :not(.shows)', '#got span'].map((part) => page.locator(part).allTextContents()));
   await page.setInputFiles('#file', SAMPLE);
   await expect(verdict(page)).toHaveText(`Your PDF: ${said}`);
-  expect(await line()).toEqual(kept);
+  expect(await line('.tool')).toEqual(kept);
   expect(texts.join('')).toBe((await problems(page).allTextContents()).join(''));
   const text = await page.locator('#read').textContent();
-  expect(came.join('\n')).toBe(text.replace(/[\uE000-\uF8FF]/g, ''));
-  await expect(page.locator('#got .box')).toHaveCount(text.match(/[\uE000-\uF8FF]/g).length); // An icon is a drawn box there.
+  expect(came[0]).toBe('Things I made');
+  expect(text.endsWith(`\n${came.join('\n')}`)).toBe(true);
 });
 
 test('every finding shows the words it is about, and the text marks what stood in the right column', async ({ page }) => {
   await expect(page.locator('.found b')).toHaveText([/^The line jumps[^.]+\.$/, /^7 lines run[^.]+\.$/, /^15 characters[^.]+\.$/, /^No phone[^.]+\.$/, /^No heading[^.]+\.$/]);
-  await expect(page.locator('.found .shows')).toHaveText([/^2024My journey$/, /^Runs on top of PostgreSQL and Reads health checks/, /alex\.rivera@example\.com.*Python/, /alex\.rivera@example\.com.*Springfield/, /^My journey, What I know/]);
+  await expect(page.locator('.found .shows')).toHaveText([/^Example State University2024My journey$/, /^Runs on top of PostgreSQL and Reads health checks/, /alex\.rivera@example\.com.*Python/, /alex\.rivera@example\.com.*Springfield/, /^My journey, What I know/]);
   const [points] = await lines(page, '.tool .paper');
   const marked = await page.locator('#got span').evaluateAll((all) => all.map((line) => [line.textContent, line.querySelector('mark')?.textContent]));
   marked.forEach(([line, mark], i) => expect(mark, line).toBe(points[i][0] > 400 ? line : line.startsWith('Runs on top') ? 'Reads health checks from a file' : undefined));
@@ -98,16 +100,12 @@ const along = (page) => page.evaluate(() => {
 
 test('the arrow runs along the line of the sample, and the text comes out beside it', async ({ page }) => {
   const slider = page.locator('#along');
-  const mark = page.locator('.tool .mark').first();
   await expect(slider).not.toHaveValue('0'); // It runs by itself once, and can be seen while it does.
   expect(Number(await slider.inputValue())).toBeLessThan(400);
   expect(await page.evaluate(() => ['.tool .paper svg', '#got'].map((part) => getComputedStyle(document.querySelector(part)).opacity))).toEqual(['1', '1']);
   await expect(slider).toHaveValue('1000', { timeout: 15_000 });
-  expect(await along(page)).toMatchObject({ last: 48, away: 0 });
-  await expect(mark).toHaveCSS('opacity', '1');
-  // The numbers come when the line has arrived. Before the run starts there is only the first line.
-  await slider.fill('970');
-  await expect(mark).toHaveCSS('opacity', '0');
+  expect(await along(page)).toMatchObject({ last: 15, away: 0 });
+  // Before the run starts there is only the first line.
   await page.evaluate(() => { for (const animation of document.getAnimations()) animation.currentTime = 0; });
   expect(await along(page)).toMatchObject({ last: 0, away: 0 });
   await slider.fill('800');
@@ -129,12 +127,12 @@ test('with the keyboard the arrow goes from line to line, and the slider says th
   for (const [i, text] of texts.entries()) {
     if (i) await slider.press('ArrowRight');
     expect(await along(page), text).toMatchObject({ last: i, away: 0 });
-    await expect(slider).toHaveAttribute('aria-valuetext', `Line ${i + 1} of 49: ${text.trim()}`);
+    await expect(slider).toHaveAttribute('aria-valuetext', `Line ${i + 1} of 16: ${text.trim()}`);
     values.push(Number(await slider.inputValue()));
   }
   await slider.press('ArrowRight');
-  expect(await along(page)).toMatchObject({ last: 48, away: 0 });
-  for (const [key, last] of [['ArrowDown', 47], ['ArrowUp', 48], ['ArrowLeft', 47]]) {
+  expect(await along(page)).toMatchObject({ last: 15, away: 0 });
+  for (const [key, last] of [['ArrowDown', 14], ['ArrowUp', 15], ['ArrowLeft', 14]]) {
     await slider.press(key);
     expect(await along(page), key).toMatchObject({ last, away: 0 });
   }
@@ -142,7 +140,7 @@ test('with the keyboard the arrow goes from line to line, and the slider says th
   for (const held of ['altKey', 'ctrlKey', 'metaKey']) {
     expect(await slider.evaluate((node, key) => node.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', [key]: true, cancelable: true })), held), held).toBe(true);
   }
-  expect(await along(page)).toMatchObject({ last: 47, away: 0 });
+  expect(await along(page)).toMatchObject({ last: 14, away: 0 });
   await slider.press('Tab');
   await expect(slider).not.toBeFocused();
   // From column to column it takes longer, and points to where it goes.
@@ -162,9 +160,10 @@ test('the text and the arrow stay together when the window changes', async ({ pa
   const rows = () => page.locator('#got').evaluate((text) => text.offsetHeight);
   const before = await rows();
   await page.setViewportSize({ width: 320, height: 800 });
-  expect(await rows()).toBeGreaterThan(before); // More lines are too long for one row.
+  await page.addStyleTag({ content: '.glass { width: 11rem; }' });
+  expect(await rows()).toBeGreaterThan(before); // Now some lines are too long for one row.
   await slider.press('Home');
-  for (let i = 1; i < 49; i++) {
+  for (let i = 1; i < 16; i++) {
     await slider.press('ArrowRight');
     expect(await along(page)).toMatchObject({ last: i, away: 0 });
   }
@@ -177,11 +176,10 @@ test('a wrong file while the arrow runs: the answer has its place already, and t
   await page.setInputFiles('#file', textFile('PK\x03\x04'));
   await expect(page.getByRole('status')).toHaveText(/^This is a Word file/);
   await expect(page.locator('.tool .go')).toHaveCSS('stroke-dashoffset', '0px');
-  await expect(page.locator('.tool .mark').first()).toHaveCSS('opacity', '1');
   await page.click('text=Back to the sample');
   await sampleIsHere(page);
   await expect(page.getByRole('status')).toHaveText('');
-  await expect(page.locator('.tool .mark').first()).toHaveCSS('opacity', '0'); // It runs again.
+  await expect(page.locator('.tool .go')).not.toHaveCSS('stroke-dashoffset', '0px'); // It runs again.
   // Held by the slider, then left: the old run does not stay under the new one.
   await page.locator('#along').fill('300');
   await write(page);
@@ -193,7 +191,6 @@ test('for people who want no motion, everything has come out at once', async ({ 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.reload();
   await expect(page.locator('#got span').last()).toBeInViewport();
-  await expect(page.locator('.tool .mark').first()).toHaveCSS('opacity', '1');
   await expect(page.locator('#along')).toHaveValue('1000');
 });
 
@@ -213,12 +210,21 @@ test('when the script does not come, the sample is there after three seconds', a
   await expect.poll(opacity).toEqual(['1', '1']);
 });
 
-test('the pictures of the two examples end below their arrow, on a phone', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 }); // On a wide screen the second one runs off its section.
-  await expect(page.locator('.cut .draws')).toHaveCount(0); // Nobody sees the second one draw itself.
-  for (const paper of await page.locator('.cut').all()) {
-    const [{ bottom }, tip] = await Promise.all([paper, paper.locator('.tip')].map((part) => part.evaluate((node) => node.getBoundingClientRect().toJSON())));
-    expect(bottom).toBeGreaterThan(tip.bottom + 10);
+test('the pictures end below their arrow, and nothing lies on the words of the first one', async ({ page }) => {
+  await expect(page.locator('.paper .draws')).toHaveCount(0); // They are there from the start, or run with the slider.
+  await expect(page.locator('.paper')).toHaveCount(3);
+  await page.locator('#along').fill('1000');
+  for (const width of [390, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    const boxOf = (part) => part.evaluate((node) => node.getBoundingClientRect().toJSON());
+    for (const paper of await page.locator('.paper').all()) {
+      const [{ bottom }, tip] = await Promise.all([paper, paper.locator('.tip')].map(boxOf));
+      expect(bottom).toBeGreaterThan(tip.bottom + 5);
+    }
+    // The tint covers the second project, words and all. The glass stays off it.
+    const [tint, glass, tip] = await Promise.all(['.close > i', '.glass', '.close .tip'].map((part) => boxOf(page.locator(part))));
+    expect(glass.left >= tint.right || glass.top >= tint.bottom, `at ${width}`).toBe(true);
+    expect(tint.bottom).toBeGreaterThan(tip.top + tip.height / 2);
   }
 });
 

@@ -10,14 +10,15 @@ await page.route('http://tool/**', (route) => {
 await page.goto('http://tool/');
 await page.addStyleTag({
   content: `
-    header a, .side > :not(h1), .mark, .out-of-it > p, .glass label { display: none !important; }
+    header a, .side > :not(h1), .glass label { display: none !important; }
     header, .cols { padding-inline: 3.5rem !important; }
     header { padding-block: 2rem 1rem; }
     .name { font-size: 1.5rem; }
     .name svg { width: 2.25rem; }
-    [data-state="sample"] .cols { grid-template-columns: 23rem 36rem 1fr; gap: 0 2rem; }
-    .side > h1 { font-size: 4rem; }
-    .out-of-it { grid-column: 3; margin: 1.5rem -1.5rem 0 -14.5rem; }
+    [data-state="sample"] .cols { grid-template-columns: 42rem 1fr; gap: 1.75rem 0; }
+    [data-state="sample"] .side { grid-area: 1 / 1 / 2 / 3; padding: 0; }
+    .side > h1 { margin: 0; font-size: 4rem; }
+    .out-of-it { grid-column: 2; margin: 0 0 0 -1rem; }
     .glass { padding-bottom: 1.25rem; }`,
 });
 await page.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((image) => image.decode().catch(() => {}))]));

@@ -70,15 +70,16 @@
           </div>
         </div>
         <div class="shown">
+          <h2 data-in="sample">On the page</h2>
           <div id="pages">{{sample}}</div>
         </div>
         <div class="out-of-it" data-in="sample">
           <div class="glass">
             <h2>What software gets</h2>
+            <p>The lines of both projects, mixed.</p>
             <div class="window"><p id="got">{{lines}}</p></div>
             <label>Drag to read along <input type="range" id="along" max="1000" value="1000" /></label>
           </div>
-          <p>Two projects stood side by side. In the text their lines take turns.</p>
         </div>
       </section>
 
@@ -89,7 +90,8 @@
 
       <section class="part found">
         <h2>{{verdict}}</h2>
-        <p>This is what One Column says about the resume above, and what came out of the file. The person is made up.</p>
+        <p>This is what One Column says about this resume. The text on blue is what came out of the file. The person is made up.</p>
+        {{whole}}
         <ol>{{problems}}</ol>
       </section>
 

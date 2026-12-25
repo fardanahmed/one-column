@@ -102,7 +102,7 @@ function readAlong() {
   last.slice(1).forEach((end, i) => {
     const part = steps.slice(last[i], end);
     // Slower where it crosses from column to column: that is what to see.
-    for (const step of part) step.time = ((part.length > 1 ? 240 : 65) * step.length) / part.reduce((all, { length }) => all + length, 0);
+    for (const step of part) step.time = ((part.length > 1 ? 300 : 80) * step.length) / part.reduce((all, { length }) => all + length, 0);
   });
   stops = last.map((i) => sum('time', i) / sum('time'));
   const frames = { line: [], tip: [] };
@@ -116,7 +116,6 @@ function readAlong() {
     path.animate(frames.line, options),
     tip.animate(frames.tip, options),
     $('got').animate(textFrames(), options),
-    ...[...pages.querySelectorAll('.mark')].map((mark) => mark.animate([{ opacity: 0 }, { opacity: 0, offset: 0.98 }, { opacity: 1 }], options)),
   ];
   main.classList.add('reads');
   if (calm.matches) for (const animation of along) animation.finish();

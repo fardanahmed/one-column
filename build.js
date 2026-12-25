@@ -26,17 +26,33 @@ const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
 const pointsOf = (line) => / d="M([^"]+)"/.exec(line)[1].split('L').map((part) => part.split(' ').slice(-2).map(Number));
 
 /** The paper ends shortly after its arrow. */
-function paper(picture, line, about) {
+function paper(picture, line, about, sizes = '(max-width: 51.25em) 100vw, 50vw') {
   const lowest = Math.max(...pointsOf(line).map(([, y]) => y));
   const cut = (((lowest + 64) / 794) * 100).toFixed(1);
-  const sizes = `srcset="${picture}-794.webp 794w, ${picture}-1588.webp 1588w" sizes="(max-width: 51.25em) 100vw, 50vw"`;
-  return `<div class="paper cut" style="--cut: ${cut}%"><img src="${picture}-1588.webp" ${sizes} width="1588" height="2246" ${about} />${line.replace(' class="draws"', '')}</div>`;
+  const files = `srcset="${picture}-794.webp 794w, ${picture}-1588.webp 1588w" sizes="${sizes}"`;
+  return `<div class="paper cut" style="--cut: ${cut}%"><img src="${picture}-1588.webp" ${files} width="1588" height="2246" ${about} />${line.replace(' class="draws"', '')}</div>`;
 }
 
 const lines = sample.text.split('\n');
 const points = pointsOf(sample.line);
 const has = (text) => { if (!sample.text.includes(text)) throw new Error(`The sample has changed: ${text}`); return text; };
 if (lines.length !== points.length) throw new Error('The sample needs one point for every line.');
+
+/** The first screen shows one part of the sample from near: the two projects side by side, the second one tinted like its lines in the text. */
+const near = lines.indexOf(has('Things I made'));
+function closeUp() {
+  const [[x, y], [right]] = [points[near], points.at(-1)];
+  const [left, top, width, height] = [x - 19, y - 24, 809 - x, points.at(-1)[1] + 51 - y];
+  const rows = points.slice(near).filter(([at]) => at === right).map(([, at]) => at);
+  const parts = [(right + 6 - left) / width, (rows[0] - 24 - top) / height, (766 - right) / width, (rows.at(-1) - rows[0] + 34) / height].map((part) => `${(part * 100).toFixed(1)}%`);
+  const line = sample.line
+    .replace(/ d="M[^"]+"/, ` d="M${points[near].join(' ')}L${/ d="M([^"]+)"/.exec(sample.line)[1].split('L').slice(near + 1).join('L')}"`)
+    .replace(/cx="[^"]+" cy="[^"]+"/, `cx="${x}" cy="${y}"`)
+    .replace(/<g class="mark".*<\/g>/, '');
+  const place = `--x: ${left.toFixed(1)}; --y: ${top.toFixed(1)}; --w: ${width.toFixed(1)}; --h: ${height.toFixed(1)}`;
+  const picture = paper('two-columns', line, 'fetchpriority="high" alt="Two projects side by side on a made-up resume, with the line software follows from one to the other and back"', '(max-width: 51.25em) 150vw, 60vw');
+  return picture.replace(/class="paper cut" style="[^"]*"/, `class="paper close" style="${place}"`).replace('/><svg', `/><i style="left: ${parts[0]}; top: ${parts[1]}; width: ${parts[2]}; height: ${parts[3]}"></i><svg`);
+}
 
 /** A line as it came out. What stood in the other column is marked, and an icon is a box, as on a computer that doesn't know it. */
 function cameOut(line) {
@@ -46,7 +62,7 @@ function cameOut(line) {
 const jump = points.findIndex(([, y], i) => i && y < points[i - 1][1] - 100);
 /** For each problem of the sample, the place in the text that shows it. */
 const shows = [
-  `${cameOut(lines[jump - 1])}<br /><mark>${lines[jump]}</mark>`,
+  `${lines.slice(jump - 2, jump).map(cameOut).join('<br />')}<br /><mark>${lines[jump]}</mark>`,
   cameOut(lines.find((line) => line.includes('Reads health'))),
   lines.filter((line) => /alex|^Python/.test(line)).map(cameOut).join('<br />'),
   lines.filter((line) => /alex|Springfield/.test(line)).map(cameOut).join('<br />'),
@@ -59,8 +75,9 @@ const parts = {
   verdict: sample.verdict.replace('Your PDF: ', ''),
   // The first sentence is what is wrong, the rest says why it matters.
   problems: problems.map((problem, i) => `${problem.replace(/<\/span>([^.]+\.)(.*)/, '</span><p><b>$1</b>$2</p>')}<p class="shows">${shows[i]}</p></li>`).join(''),
-  sample: paper('two-columns', sample.line, 'fetchpriority="high" alt="A made-up resume in two columns, with the line software follows through it"'),
-  lines: lines.map((line) => `<span>${cameOut(line)}</span>`).join(''),
+  sample: closeUp(),
+  whole: paper('two-columns', sample.line, 'loading="lazy" alt="The whole made-up resume in two columns, with the line software follows through it and the numbers of three findings"'),
+  lines: lines.slice(near).map((line) => `<span>${cameOut(line)}</span>`).join(''),
   written: paper('one-column', written.line, 'loading="lazy" alt="The same resume in one column, with a straight line down its left side"'),
   resume: escape(readFileSync('examples/one-column.md', 'utf8')),
 };

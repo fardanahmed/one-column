@@ -1,5 +1,6 @@
 import { contentOf } from './file.js';
 import { check, parse, render } from './resume.js';
+import { placeOn, wayThrough } from './way.js';
 
 const $ = (id) => document.getElementById(id);
 const KEY = 'one-column';
@@ -48,21 +49,20 @@ function showText(text) {
   main.classList.toggle('own', text !== undefined);
 }
 
-/** One stroke through the start of every line, in reading order. A number stands between the lines it is about. */
-function drawLine(paper, starts, width, height, { problems = [], draws = true } = {}) {
-  if (!starts.length) return;
-  const points = starts.map(([x, y]) => [Math.min(width - 8, Math.max(8, x - 14)), y]);
+/** One stroke past the start of every line, in reading order. Each L begins the way to the next line, and may have corners. */
+function drawLine(paper, lines, width, height, { problems = [], draws = true } = {}) {
+  if (!lines.length) return;
   const at = ([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`;
-  const middle = (lines) => [0, 1].map((axis) => lines.reduce((sum, i) => sum + points[i][axis], 0) / lines.length);
-  const [from, to] = points.slice(-2);
+  const way = wayThrough(lines, width);
+  const [from, to] = way.flat().slice(-2);
   const turn = to && (Math.atan2(to[1] - from[1], to[0] - from[0]) * 180) / Math.PI;
-  const [cx, cy] = at(points[0]).split(' ');
+  const [cx, cy] = at(way[0][0]).split(' ');
   paper.insertAdjacentHTML(
     'beforeend',
     `<svg${draws ? ' class="draws"' : ''} viewBox="0 0 ${width} ${height}" aria-hidden="true">` +
-      `<path class="go" pathLength="1" d="M${points.map(at).join('L')}" /><circle class="dot" cx="${cx}" cy="${cy}" r="8" />` +
+      `<path class="go" pathLength="1" d="M${way.map((corners) => corners.map(at).join(' ')).join('L')}" /><circle class="dot" cx="${cx}" cy="${cy}" r="8" />` +
       (to ? `<path class="tip" d="M-2 -10L17 0L-2 10Z" transform="translate(${at(to)}) rotate(${turn.toFixed(1)})" />` : '') +
-      problems.map(({ number, lines }) => `<g class="mark" transform="translate(${at(middle(lines))})"><circle r="13" /><text>${number}</text></g>`).join('') +
+      problems.map(({ number, lines: on }) => `<g class="mark" transform="translate(${at(placeOn(way, lines, on))})"><circle r="13" /><text>${number}</text></g>`).join('') +
       '</svg>',
   );
 }
@@ -91,17 +91,23 @@ let stops = []; // For every line, the part of the run after which the arrow is 
 function readAlong() {
   for (const animation of along) animation.cancel();
   const [path, tip] = ['.go', '.tip'].map((part) => pages.querySelector(part));
-  const points = path.getAttribute('d').slice(1).split('L').map((point) => point.split(' ').map(Number));
+  const way = path.getAttribute('d').slice(1).split('L').map((part) => part.match(/\S+ \S+/g).map((point) => point.split(' ').map(Number)));
+  const points = way.flat();
   const steps = points.slice(1).map(([x, y], i) => {
     const [dx, dy] = [x - points[i][0], y - points[i][1]];
-    // Slower where it crosses from column to column: that is what to see.
-    return { length: Math.hypot(dx, dy), turn: Math.atan2(dy, dx), time: Math.abs(dx) > 100 ? 240 : 65 };
+    return { length: Math.hypot(dx, dy), turn: Math.atan2(dy, dx) };
   });
   const sum = (key, end) => steps.slice(0, end).reduce((all, step) => all + step[key], 0);
-  stops = points.map((_, i) => sum('time', i) / sum('time'));
+  const last = way.map((_, i) => way.slice(0, i + 1).flat().length - 1); // The number of the point beside each line.
+  last.slice(1).forEach((end, i) => {
+    const part = steps.slice(last[i], end);
+    // Slower where it crosses from column to column: that is what to see.
+    for (const step of part) step.time = ((part.length > 1 ? 240 : 65) * step.length) / part.reduce((all, { length }) => all + length, 0);
+  });
+  stops = last.map((i) => sum('time', i) / sum('time'));
   const frames = { line: [], tip: [] };
   points.forEach(([x, y], i) => {
-    const offset = stops[i];
+    const offset = sum('time', i) / sum('time');
     frames.line.push({ offset, strokeDashoffset: 1 - sum('length', i) / sum('length') });
     for (const step of [steps[i - 1], steps[i]]) if (step) frames.tip.push({ offset, transform: `translate(${x}px, ${y}px) rotate(${step.turn}rad)` });
   });
@@ -196,7 +202,7 @@ function showMine({ draws }) {
   pages.replaceChildren(...all);
   all.forEach((paper, n) => {
     paper.setAttribute('aria-label', `Page ${n + 1} of ${count}`);
-    drawLine(paper, lineStarts(paper), paper.offsetWidth, paper.offsetHeight, { draws });
+    drawLine(paper, linesOn(paper), paper.offsetWidth, paper.offsetHeight, { draws });
   });
   fit();
 
@@ -206,22 +212,24 @@ function showMine({ draws }) {
   showText(text);
 }
 
-function lineStarts(page) {
+function linesOn(page) {
   const box = page.getBoundingClientRect();
-  const points = [];
+  const lines = [];
   const walker = document.createTreeWalker(page, NodeFilter.SHOW_TEXT);
   const range = document.createRange();
   while (walker.nextNode()) {
     range.selectNodeContents(walker.currentNode);
     for (const rect of range.getClientRects()) {
       const x = rect.left - box.left;
-      const y = rect.top - box.top + rect.height / 2;
-      const last = points.at(-1);
-      if (x < 0 || x > box.width || !rect.width || (last && Math.abs(last[1] - y) < 6)) continue;
-      points.push([x, y]);
+      const size = rect.height * 0.82; // Around the letters there is some air.
+      const y = rect.top - box.top + rect.height / 2 + size * 0.35;
+      const last = lines.at(-1);
+      if (x < 0 || x > box.width || !rect.width) continue;
+      if (last && Math.abs(last.y - y) < 6) last.end = x + rect.width;
+      else lines.push({ x, y, size, end: x + rect.width });
     }
   }
-  return points;
+  return lines;
 }
 
 function plain(html) {
@@ -251,9 +259,7 @@ async function showPdf(bytes) {
         const paper = newPaper(`Page ${n + 1} of ${result.count}`);
         paper.style.aspectRatio = `${width} / ${height}`;
         paper.append(canvas);
-        // Beside the first word, which is on the right in Urdu.
-        const starts = lines.map((line) => [line.x + (line.fromRight ? 28 : 0), line.y - line.size * 0.35]);
-        drawLine(paper, starts, width, height, { problems: result.problems.filter(({ page }) => page === n) });
+        drawLine(paper, lines, width, height, { problems: result.problems.filter(({ page }) => page === n) });
         return paper;
       }),
     );

@@ -100,7 +100,7 @@ dd { margin: 0; }
 /* The two pictures end shortly after their arrow. */
 .cut::before { content: ""; display: block; padding-top: var(--cut); }
 
-.go { fill: none; stroke: var(--line); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.go { fill: none; stroke: var(--line); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
 .dot, .tip { fill: var(--line); }
 .mark circle { fill: var(--ink); stroke: #fff; stroke-width: 2.5; }
 .mark text { fill: #fff; font: 700 15px var(--letters); text-anchor: middle; dominant-baseline: central; }
@@ -216,7 +216,7 @@ mark { padding: 0.08em 0; background: #ffd2b8; border-radius: 0.125rem; box-shad
 }
 @media (max-width: 37.5em) {
   /* The page is small here, so its line and numbers are bigger. */
-  .paper .go { stroke-width: 9; }
+  .paper .go { stroke-width: 5; }
   .dot { r: 14px; }
   .mark circle { r: 27px; stroke-width: 5; }
   .mark text { font-size: 30px; }

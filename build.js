@@ -22,7 +22,8 @@ cpSync('node_modules/@fontsource/carlito/LICENSE', 'dist/vendor/LICENSE-carlito.
 // What the tool itself said about the two examples. `npm run example` asks it again.
 const { sample, written } = JSON.parse(readFileSync('examples/answers.json', 'utf8'));
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
-const pointsOf = (line) => / d="M([^"]+)"/.exec(line)[1].split('L').map((point) => point.split(' ').map(Number));
+/** The place beside each line of the text. What stands before it are corners on the way. */
+const pointsOf = (line) => / d="M([^"]+)"/.exec(line)[1].split('L').map((part) => part.split(' ').slice(-2).map(Number));
 
 /** The paper ends shortly after its arrow. */
 function paper(picture, line, about) {

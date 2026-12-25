@@ -29,6 +29,18 @@ test('a title with a year in it stays a title', () => {
   assert.match(html('## Projects\n### Census 2021 | example.com/census'), /class="title">Census 2021<.*href="https:\/\/example.com\/census"/);
 });
 
+test('a title that is only an address stays, and a date is not taken from the title', () => {
+  assert.match(html('## Projects\n### example.com'), /class="title">example\.com</);
+  assert.match(html('## Projects\n### Census 2021 | Acme | 2022 – 2023'), /class="title">Census 2021<.*class="when">2022 – 2023</);
+});
+
+test('a degree in one line gets its date on the right, and a stack its own line', () => {
+  assert.match(html('## Education\n**BSc** · Example University · May 2024'), /class="title">BSc<.*class="when">May 2024</);
+  assert.match(html('## Projects\n### queue\nA small queue.\nStack: Go'), /<p>A small queue\.<\/p><p class="stack"><b>Stack:<\/b> Go<\/p>/);
+});
+
+test('notes in the text are not printed', () => assert.equal(html('# Ada<!-- ask\nfor the phone -->'), '<h1>Ada</h1>'));
+
 test('bullets are real characters in one list', () => {
   assert.equal(html('## Other\n- a\n- b').match(/<ul>/g).length, 1);
   assert.match(html('## Other\n* a'), /•<\/span> a<\/li>/);
@@ -38,7 +50,13 @@ test('skill groups become rows', () => {
   assert.equal(html('## Skills\n**A:** x, y · **B:** z').match(/class="skill"/g).length, 2);
 });
 
+test('an address in the contact line becomes a link, a sentence with one does not', () => {
+  assert.match(html('# A\n\na@b.co · example.com'), /href="mailto:a@b\.co">a@b\.co<.*href="https:\/\/example\.com"/);
+  assert.doesNotMatch(html('# A\n\nMail a@b.co please'), /href/);
+});
+
 test('text can not become code', () => {
+  assert.equal(html('# <b> & "c"'), '<h1>&lt;b&gt; &amp; &quot;c&quot;</h1>');
   assert.doesNotMatch(html('# <img src=x onerror=alert(1)>'), /<img/);
   assert.doesNotMatch(html('# N\n\n[a](javascript:alert)'), /href/);
   assert.doesNotMatch(html('# N\n\n[a](https://x.co/"onclick="alert)'), /"onclick/);
@@ -56,6 +74,7 @@ test('jobs: missing, backwards and unsorted dates are found', () => {
   assert.match(problems(job('### Dev | Acme | May 2024 – Jan 2023')).join(), /ends before it starts/);
   assert.match(problems(job('### Old | A | 2019 – 2020', '### New | B | 2021 – present')).join(), /not in order/);
   assert.deepEqual(problems(job('### New | B | 2021 – present', '### Old | A | 2019 – 2021')), []);
+  assert.deepEqual(problems(job('### Two | B | 2021 – present', '### At once | A | 2019 – present')), []);
 });
 
 test('unfinished text, long bullets and long resumes are found', () => {
@@ -73,6 +92,7 @@ test('missing contact details and headings are found', () => {
   ]);
   assert.deepEqual(checkText('a@b.co\n+92 300 0000000\nWORK EXPERIENCE\nEDUCATION\nTechnical Skills', 1), []);
   assert.match(checkText('2019 – 2021', 1).join(), /No phone/);
+  assert.deepEqual(checkText('a@b.co\n+92 300 0000000\nExperience\nEducation', 1), ['No heading called Skills. Software looks for the usual names.']);
 });
 
 /** A page as the reader gives it to the checker, A4 high. */
@@ -87,6 +107,16 @@ test('pdf: pieces of one line are joined, a date on the right too', () => {
   assert.equal(rest.length, 0);
 });
 
+test('pdf: what stays on one line, and what does not', () => {
+  const read = (...items) => linesOf(items).map(({ text }) => text);
+  assert.deepEqual(read(piece('Water is H', 0, 100), piece('2', 50, 104), piece('O', 55, 100)), ['Water is H2O']);
+  assert.deepEqual(read(piece('Built in Lahore', 200, 100), piece('Page 1', 0, 100)), ['Built in Lahore', 'Page 1']); // Back to the left: something else.
+  assert.deepEqual(read(piece('Backend Developer, Example Logistics', 0, 100), piece('Lahore', 400, 100)), ['Backend Developer, Example Logistics  Lahore']);
+  assert.deepEqual(read(piece('Backend Developer, Example Logistics', 0, 100), piece('from March 2024 until now', 400, 100)), [
+    'Backend Developer, Example Logistics  from March 2024 until now',
+  ]);
+});
+
 test('pdf: two texts side by side are two columns', () => {
   const lines = linesOf([piece('Built the order system for three', 0, 100), piece('Wrote the tests that run each night', 300, 100)]);
   assert.equal(lines.length, 2);
@@ -98,6 +128,7 @@ test('pdf: a jump back up is found, a new page is not a jump', () => {
   assert.match(problemsIn([at(100, 500, 100)])[0], /jumps back up the page once/);
   assert.match(problemsIn([at(100, 500, 100, 500, 100), at(100, 500, 100)])[0], /jumps back up the page 3 times/);
   assert.doesNotMatch(problemsIn([at(100, 500), at(100)]).join(), /jumps/);
+  assert.doesNotMatch(problemsIn([at(100, 500, 480, 520)]).join(), /jumps/); // Two lines that stand a little apart.
 });
 
 test('pdf: a scan has no text', () => {
@@ -159,6 +190,9 @@ test('pdf: Urdu and Arabic are put into reading order, whichever way they are st
   assert.equal(linesOf(stored.toReversed())[0].text, 'مارچ 2024 سے');
   assert.equal(linesOf(stored)[0].fromRight, true);
   assert.equal(linesOf([piece('میں', 300, 100, 20), piece('Acme', 324, 100, 20), piece('Ltd', 348, 100, 15), piece('سافٹ ویئر', 367, 100, 40)])[0].text, 'سافٹ ویئر Acme Ltd میں');
+  // The date at the far left is the end of the line, and an English line on such a page still starts at the left.
+  const lines = linesOf([piece('2024', 40, 100, 20), piece('سافٹ ویئر ڈویلپر', 400, 100, 90), piece('Acme', 40, 120, 20)]);
+  assert.deepEqual(lines.map(({ text, fromRight }) => [text, fromRight]), [['سافٹ ویئر ڈویلپر  2024', true], ['Acme', false]]);
   // An English line with an Urdu name in it stays English.
   assert.equal(linesOf([piece('Sana Malik', 0, 100, 50), piece('\uFE8E', 54, 100, 6), piece('\uFEE7', 60, 100, 6), piece('\uFE9B', 66, 100, 6), piece('Lahore', 76, 100, 30)])[0].text, 'Sana Malik ثنا Lahore');
 });

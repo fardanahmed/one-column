@@ -96,20 +96,44 @@ test('an Urdu PDF reads in the right order', async ({ page, context }) => {
   await expect(page.locator('#read')).toHaveText(text.join('\n'), { useInnerText: false });
 });
 
-test('joined Arabic letters keep their order in a PDF of an office program', async ({ page }) => {
-  // One shape stands for two letters there: A is لا, B is ہ, C is و, D is ر.
-  const map = '/CIDInit /ProcSet findresource begin begincmap 1 begincodespacerange <00> <FF> endcodespacerange 4 beginbfchar <41> <06440627> <42> <06C1> <43> <0648> <44> <0631> endbfchar endcmap end';
-  const draw = 'BT /F 20 Tf 100 700 Td (DCBA) Tj ET';
-  const pdf = `%PDF-1.4
-1 0 obj <</Type/Catalog/Pages 2 0 R>> endobj
+/** A small PDF with one page. `letters` says what the codes in the drawing mean, and `field` is a form field. */
+function smallPdf({ draw = '', letters = {}, field = '' }) {
+  const pairs = Object.entries(letters).map(([code, text]) => `<${Buffer.from(code).toString('hex')}> <${Buffer.from(text, 'utf16le').swap16().toString('hex')}>`);
+  const map = `/CIDInit /ProcSet findresource begin begincmap 1 begincodespacerange <00> <FF> endcodespacerange ${pairs.length} beginbfchar ${pairs.join(' ')} endbfchar endcmap end`;
+  return pdfFile(Buffer.from(`%PDF-1.4
+1 0 obj <</Type/Catalog/Pages 2 0 R/AcroForm<</Fields[7 0 R]>>>> endobj
 2 0 obj <</Type/Pages/Kids[3 0 R]/Count 1>> endobj
-3 0 obj <</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R/Resources<</Font<</F 5 0 R>>>>>> endobj
+3 0 obj <</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R/Annots[7 0 R]/Resources<</Font<</F 5 0 R>>>>>> endobj
 4 0 obj <</Length ${draw.length}>> stream\n${draw}\nendstream endobj
-5 0 obj <</Type/Font/Subtype/Type1/BaseFont/Helvetica/ToUnicode 6 0 R>> endobj
+5 0 obj <</Type/Font/Subtype/Type1/BaseFont/Helvetica${pairs.length ? '/ToUnicode 6 0 R' : ''}>> endobj
 6 0 obj <</Length ${map.length}>> stream\n${map}\nendstream endobj
-trailer <</Root 1 0 R>>`;
-  await page.setInputFiles('#file', pdfFile(Buffer.from(pdf)));
-  await expect(page.locator('#read')).toHaveText('لاہور', { useInnerText: false });
+7 0 obj <<${field}>> endobj
+trailer <</Root 1 0 R>>`));
+}
+
+test('joined letters keep their order in a PDF of an office program', async ({ page }) => {
+  const write = (codes) => `BT /F 20 Tf 100 700 Td (${codes}) Tj ET`;
+  // One shape stands for two letters: written as two letters, or as the one sign that Unicode has for it.
+  for (const joined of ['لا', '\uFEFB']) {
+    await page.setInputFiles('#file', smallPdf({ draw: write('DCBA'), letters: { A: joined, B: 'ہ', C: 'و', D: 'ر' } }));
+    await expect(page.locator('#read')).toHaveText('لاہور', { useInnerText: false });
+  }
+  await page.setInputFiles('#file', smallPdf({ draw: write('ABC'), letters: { A: 'pro', B: '\uFB01', C: 'le' } }));
+  await expect(page.locator('#read')).toHaveText('profile', { useInnerText: false });
+});
+
+test('an empty page, drawn letters and a form are told apart', async ({ page }) => {
+  const form = '/Type/Annot/Subtype/Widget/FT/Tx/T(name)/Rect[50 700 300 720]';
+  const cases = [
+    [{}, 'This PDF is empty.'],
+    [{ draw: '100 700 m 200 700 l 200 720 l f' }, 'There is no text in this PDF, only a picture of text. Software reads nothing.'],
+    [{ field: `${form}/V(Sana Malik)` }, 'What you typed is in form fields, and some software does not read those. Print the form to a new PDF.'],
+    [{ field: form }, 'This PDF is empty.'],
+  ];
+  for (const [parts, said] of cases) {
+    await page.setInputFiles('#file', smallPdf(parts));
+    await expect(problems(page)).toHaveText([said]);
+  }
 });
 
 test('a browser without the newest functions can read a PDF', async ({ page }) => {

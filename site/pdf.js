@@ -119,7 +119,7 @@ const amountOfText = (text) => text.replace(/\s/g, '').length;
 const LITTLE = 40; // Characters. An app that scans leaves about that much on a page.
 
 function whyNoText(text, pages) {
-  if (!text.trim() && pages.every(({ empty }) => empty)) return 'This PDF is empty.';
+  if (pages.every(({ empty }) => empty)) return 'This PDF is empty.';
   if (text.trim() && !pages.some(({ picture }) => picture)) return 'There is hardly any text in this PDF. Software reads next to nothing.';
   return 'There is no text in this PDF, only a picture of text. Software reads nothing.';
 }

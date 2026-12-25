@@ -1,5 +1,5 @@
-// Copies the site and the two libraries it uses into dist/. There is nothing to compile.
-import { cpSync, mkdirSync, rmSync } from 'node:fs';
+// Copies the site and the two libraries it uses into dist/, and writes the sample into the page.
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 rmSync('dist', { recursive: true, force: true });
 cpSync('site', 'dist', { recursive: true });
@@ -18,3 +18,50 @@ for (const set of ['latin', 'latin-ext']) {
 }
 cpSync('node_modules/pdfjs-dist/LICENSE', 'dist/vendor/LICENSE-pdfjs.txt');
 cpSync('node_modules/@fontsource/carlito/LICENSE', 'dist/vendor/LICENSE-carlito.txt');
+
+// What the tool itself said about the two examples. `npm run example` asks it again.
+const { sample, written } = JSON.parse(readFileSync('examples/answers.json', 'utf8'));
+const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
+const pointsOf = (line) => / d="M([^"]+)"/.exec(line)[1].split('L').map((point) => point.split(' ').map(Number));
+
+/** The paper ends shortly after its arrow. */
+function paper(picture, line, about) {
+  const lowest = Math.max(...pointsOf(line).map(([, y]) => y));
+  const cut = (((lowest + 64) / 794) * 100).toFixed(1);
+  const sizes = `srcset="${picture}-794.webp 794w, ${picture}-1588.webp 1588w" sizes="(max-width: 51.25em) 100vw, 50vw"`;
+  return `<div class="paper cut" style="--cut: ${cut}%"><img src="${picture}-1588.webp" ${sizes} width="1588" height="2246" ${about} />${line.replace(' class="draws"', '')}</div>`;
+}
+
+const lines = sample.text.split('\n');
+const points = pointsOf(sample.line);
+const has = (text) => { if (!sample.text.includes(text)) throw new Error(`The sample has changed: ${text}`); return text; };
+if (lines.length !== points.length) throw new Error('The sample needs one point for every line.');
+
+/** A line as it came out. What stood in the other column is marked, and an icon is a box, as on a computer that doesn't know it. */
+function cameOut(line) {
+  const other = points[lines.indexOf(line)][0] > 400 ? line : has('Reads health checks from a file');
+  return escape(line).replace(escape(other), '<mark>$&</mark>').replace(/[\uE000-\uF8FF]/g, '<i class="box"></i>');
+}
+const jump = points.findIndex(([, y], i) => i && y < points[i - 1][1] - 100);
+/** For each problem of the sample, the place in the text that shows it. */
+const shows = [
+  `${cameOut(lines[jump - 1])}<br /><mark>${lines[jump]}</mark>`,
+  cameOut(lines.find((line) => line.includes('Reads health'))),
+  lines.filter((line) => /alex|^Python/.test(line)).map(cameOut).join('<br />'),
+  lines.filter((line) => /alex|Springfield/.test(line)).map(cameOut).join('<br />'),
+  ['My journey', 'What I know', 'What I use', 'Things I made'].map(has).join(', '),
+];
+const problems = sample.problems.split('</li>').slice(0, -1);
+if (problems.length !== shows.length) throw new Error('The sample has other problems now.');
+
+const parts = {
+  verdict: sample.verdict.replace('Your PDF: ', ''),
+  // The first sentence is what is wrong, the rest says why it matters.
+  problems: problems.map((problem, i) => `${problem.replace(/<\/span>([^.]+\.)(.*)/, '</span><p><b>$1</b>$2</p>')}<p class="shows">${shows[i]}</p></li>`).join(''),
+  sample: paper('two-columns', sample.line, 'fetchpriority="high" alt="A made-up resume in two columns, with the line software follows through it"'),
+  lines: lines.map((line) => `<span>${cameOut(line)}</span>`).join(''),
+  written: paper('one-column', written.line, 'loading="lazy" alt="The same resume in one column, with a straight line down its left side"'),
+  resume: escape(readFileSync('examples/one-column.md', 'utf8')),
+};
+const page = readFileSync('site/index.html', 'utf8').replace(/\{\{(\w+)\}\}/g, (_, part) => parts[part]);
+writeFileSync('dist/index.html', page);

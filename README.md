@@ -4,7 +4,7 @@ See the order in which software reads your resume, and write one that reads stra
 
 **[Try it](https://fardanahmed.github.io/one-column/)** (free, no account)
 
-![A two-column resume with an orange line that jumps from the left column to the right, then zigzags](site/og.png)
+![A two-column resume with an orange line that jumps and zigzags, and beside it the mixed-up text that software gets](site/og.png)
 
 Job sites and hiring software take the text out of your PDF in some order. In a
 one-column resume that order is simple. In two columns it jumps, and words from
@@ -14,7 +14,8 @@ PDF, so this page draws it.
 ## What it does
 
 - **Check a PDF.** It draws a line through the text in the order it is stored,
-  shows the text that comes out, and lists what to fix.
+  shows the text that comes out, and lists what to fix. What has a place on the
+  page gets a number there.
 - **Write a resume.** Plain text on one side, the finished page on the other.
   "Save as PDF" uses your browser's own print window.
 - **Keep it private.** There is no server. The page's security policy also stops
@@ -39,8 +40,12 @@ Plain HTML, CSS and JavaScript. Nothing is compiled.
 - `site/resume.js` turns the text into HTML and finds the problems. No browser needed.
 - `site/file.js` looks at the first bytes of a file, because a name can say anything.
 - `site/pdf.js` reads a PDF with [PDF.js](https://mozilla.github.io/pdf.js/) and works out lines, columns and jumps.
-- `site/app.js` is the page. The preview is one long text in CSS columns, each as
-  wide as a printed page, so the browser splits the pages for me.
+- `site/app.js` is the page. It shows the sample, your PDF, or the text you write,
+  always in the same place. The preview of your text is one long text in CSS
+  columns, each as wide as a printed page, so the browser splits the pages for me.
+- `examples/` is the resume on the first screen. Nothing about it is typed by hand:
+  `npm run example` prints it, checks it with the page itself and keeps the answer,
+  and `build.js` writes that into the page. A test checks the kept answer again.
 
 ## Run it
 
@@ -56,9 +61,9 @@ npm start          # http://localhost:4173
 ## Tests
 
 ```bash
-npm test                          # 30 tests of the rules
+npm test                          # 31 tests of the rules
 npx playwright install chromium   # once
-npm run test:browser              # 20 tests in a real browser
+npm run test:browser              # 37 tests in a real browser
 ```
 
 The one I care about most writes a resume, saves it as a PDF, reads that PDF back
@@ -80,4 +85,5 @@ and expects the same words in the same order.
 ## License
 
 MIT. The page also carries [PDF.js](https://github.com/mozilla/pdf.js) (Apache 2.0)
-with its decoders for scans, and the font [Carlito](https://fontsource.org/fonts/carlito) (OFL 1.1).
+with its decoders for scans, and the fonts [Carlito](https://fontsource.org/fonts/carlito)
+and [Lexend](https://fontsource.org/fonts/lexend) (both OFL 1.1).

@@ -4,11 +4,14 @@ import { check, parse, render } from './resume.js';
 const $ = (id) => document.getElementById(id);
 const KEY = 'one-column';
 const PAGE = 210; // mm, and the step from one text column to the next: 178 wide, 32 between.
-const pages = $('pages');
 const TITLE = document.title;
+const main = $('sample');
+const pages = $('pages');
+const box = $('text');
+// The sample stands here from the start, as the build wrote it.
+const sample = pages.innerHTML;
 let name = '';
-let showing = 'mine';
-let opened = 0; // Counts up, so that a slow file can not replace what came after it.
+let opened = 0;
 let typing; // The timer that draws the page again a moment after the last key.
 
 const store = {
@@ -16,51 +19,141 @@ const store = {
   write: (text) => { try { localStorage.setItem(KEY, text); } catch { /* Private window: it still works, it is just not kept. */ } },
 };
 
-const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+/** Every change starts here, so that neither a slow file nor a late timer can replace what came after it. */
+function turnTo(state) {
+  clearTimeout(typing);
+  main.dataset.state = state;
+  return ++opened;
+}
 
-function report(verdict, problems, text) {
+/** Without a new entry in the history, and without the event that following a link brings. */
+const setAddress = (hash) => history.replaceState(null, '', hash || location.pathname + location.search);
+
+function say(verdict, problems = []) {
   $('verdict').textContent = verdict;
   $('problems').replaceChildren(
-    ...problems.map((problem) => Object.assign(document.createElement('li'), { textContent: problem })),
+    ...problems.map(({ text, number = '' }) => {
+      const item = document.createElement('li');
+      item.append(Object.assign(document.createElement('span'), { className: 'number', textContent: number }), text);
+      return item;
+    }),
   );
-  $('read').textContent = text;
 }
 
-/** One stroke through the start of every line, in reading order. */
-function drawLine(page, points, width, height) {
-  if (!points.length) return;
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
-  const add = (tag, attributes) => {
-    const node = document.createElementNS(svg.namespaceURI, tag);
-    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
-    svg.append(node);
-  };
-  const at = ([x, y]) => `${Math.max(8, x - 14).toFixed(1)} ${y.toFixed(1)}`;
-  add('path', { d: `M${points.map(at).join('L')}`, pathLength: 1 });
-  for (const point of [points[0], points.at(-1)]) {
-    const [cx, cy] = at(point).split(' ');
-    add('circle', { cx, cy, r: 7 });
+const answer = (count, inOrder) => (count ? `${count} ${count === 1 ? 'thing' : 'things'} to look at` : inOrder);
+
+/** The text of what was opened or written here. Without one, the sample explains itself. */
+function showText(text) {
+  $('read').textContent = text ?? '';
+  main.classList.toggle('own', text !== undefined);
+}
+
+/** One stroke through the start of every line, in reading order. A number stands between the lines it is about. */
+function drawLine(paper, starts, width, height, { problems = [], draws = true } = {}) {
+  if (!starts.length) return;
+  const points = starts.map(([x, y]) => [Math.min(width - 8, Math.max(8, x - 14)), y]);
+  const at = ([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`;
+  const middle = (lines) => [0, 1].map((axis) => lines.reduce((sum, i) => sum + points[i][axis], 0) / lines.length);
+  const [from, to] = points.slice(-2);
+  const turn = to && (Math.atan2(to[1] - from[1], to[0] - from[0]) * 180) / Math.PI;
+  const [cx, cy] = at(points[0]).split(' ');
+  paper.insertAdjacentHTML(
+    'beforeend',
+    `<svg${draws ? ' class="draws"' : ''} viewBox="0 0 ${width} ${height}" aria-hidden="true">` +
+      `<path class="go" pathLength="1" d="M${points.map(at).join('L')}" /><circle class="dot" cx="${cx}" cy="${cy}" r="8" />` +
+      (to ? `<path class="tip" d="M-2 -10L17 0L-2 10Z" transform="translate(${at(to)}) rotate(${turn.toFixed(1)})" />` : '') +
+      problems.map(({ number, lines }) => `<g class="mark" transform="translate(${at(middle(lines))})"><circle r="13" /><text>${number}</text></g>`).join('') +
+      '</svg>',
+  );
+}
+
+function newPaper(label, kind = '') {
+  const paper = document.createElement('div');
+  paper.className = `paper ${kind}`;
+  paper.setAttribute('role', 'img');
+  paper.setAttribute('aria-label', label);
+  return paper;
+}
+
+function showSample() {
+  turnTo('sample');
+  pages.innerHTML = sample;
+  say('');
+  showText();
+  fit();
+  readAlong();
+}
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let along = [];
+/** The arrow runs along the line of the sample, and beside it the text comes out line by line. The slider holds both. */
+function readAlong() {
+  for (const animation of along) animation.cancel();
+  const [path, tip] = ['.go', '.tip'].map((part) => pages.querySelector(part));
+  const points = path.getAttribute('d').slice(1).split('L').map((point) => point.split(' ').map(Number));
+  const steps = points.slice(1).map(([x, y], i) => {
+    const [dx, dy] = [x - points[i][0], y - points[i][1]];
+    // Slower where it crosses from column to column: that is what to see.
+    return { length: Math.hypot(dx, dy), turn: Math.atan2(dy, dx), time: Math.abs(dx) > 100 ? 240 : 65 };
+  });
+  const sum = (key, end) => steps.slice(0, end).reduce((all, step) => all + step[key], 0);
+  const texts = [...$('got').children];
+  const height = $('got').offsetHeight;
+  const frames = { line: [], tip: [], text: [] };
+  points.forEach(([x, y], i) => {
+    const offset = sum('time', i) / sum('time');
+    frames.line.push({ offset, strokeDashoffset: 1 - sum('length', i) / sum('length') });
+    frames.text.push({ offset, translate: `0 ${100 - ((texts[i].offsetTop + texts[i].offsetHeight) / height) * 100}%` });
+    for (const step of [steps[i - 1], steps[i]]) if (step) frames.tip.push({ offset, transform: `translate(${x}px, ${y}px) rotate(${step.turn}rad)` });
+  });
+  const options = { duration: sum('time'), delay: 400, fill: 'both' };
+  along = [
+    path.animate(frames.line, options),
+    tip.animate(frames.tip, options),
+    $('got').animate(frames.text, options),
+    ...[...pages.querySelectorAll('.mark')].map((mark) => mark.animate([{ opacity: 0 }, { opacity: 0, offset: 0.98 }, { opacity: 1 }], options)),
+  ];
+  main.classList.add('reads');
+  if (calm.matches) for (const animation of along) animation.finish();
+  requestAnimationFrame(moveSlider);
+}
+
+function moveSlider() {
+  const { progress } = along[0].effect.getComputedTiming();
+  $('along').value = progress * 1000;
+  if (along[0].playState === 'running') requestAnimationFrame(moveSlider);
+}
+
+$('along').oninput = ({ target }) => {
+  for (const animation of along) {
+    const { delay, duration } = animation.effect.getTiming();
+    animation.pause();
+    animation.currentTime = delay + (target.value / 1000) * duration;
   }
-  page.append(svg);
+};
+
+/** What is written here, also for the printer, which may be asked at any time. */
+function readBox() {
+  const resume = parse(box.value);
+  const html = render(resume);
+  name = resume.name;
+  $('print').innerHTML = html;
+  return { resume, html };
 }
 
-function sheet(label) {
-  const page = document.createElement('div');
-  page.className = 'page';
-  page.setAttribute('role', 'img');
-  page.setAttribute('aria-label', label);
-  return page;
+let letters;
+async function showWriter() {
+  const turn = turnTo('write');
+  showMine({ draws: true });
+  letters ??= Promise.allSettled([document.fonts.load('16px Carlito'), document.fonts.load('bold 16px Carlito')]);
+  await letters; // Without them the page still works, in another font.
+  if (turn === opened) showMine({ draws: true });
 }
 
 /** The browser breaks the text into columns by the same rules it uses for printed pages. */
-function showMine() {
-  const resume = parse($('text').value);
-  name = resume.name;
-  const html = render(resume);
-  $('print').innerHTML = html;
-
-  const first = sheet('');
+function showMine({ draws }) {
+  const { resume, html } = readBox();
+  const first = newPaper('', 'mine');
   const flow = document.createElement('div');
   flow.className = 'flow sheet';
   flow.inert = true;
@@ -73,20 +166,21 @@ function showMine() {
 
   const all = [first];
   for (let n = 1; n < count; n++) {
-    const page = first.cloneNode(true);
-    page.firstChild.style.translate = `${-n * PAGE}mm`;
-    all.push(page);
+    const paper = first.cloneNode(true);
+    paper.firstChild.style.translate = `${-n * PAGE}mm`;
+    all.push(paper);
   }
   pages.replaceChildren(...all);
-  all.forEach((page, n) => {
-    page.setAttribute('aria-label', `Page ${n + 1} of ${count}`);
-    drawLine(page, lineStarts(page), page.offsetWidth, page.offsetHeight);
+  all.forEach((paper, n) => {
+    paper.setAttribute('aria-label', `Page ${n + 1} of ${count}`);
+    drawLine(paper, lineStarts(paper), paper.offsetWidth, paper.offsetHeight, { draws });
   });
   fit();
 
   const text = plain(html);
-  const problems = check(resume, text, count);
-  report(problems.length ? `${plural(problems.length, 'thing')} to look at` : 'Reads straight down. Nothing to fix.', problems, text);
+  const problems = check(resume, text, count).map((sentence) => ({ text: sentence }));
+  say(answer(problems.length, 'Reads straight down. Nothing to fix.'), problems);
+  showText(text);
 }
 
 function lineStarts(page) {
@@ -113,76 +207,52 @@ function plain(html) {
   return box.textContent.trim();
 }
 
+/** The pages written here have the size of paper. They are made as wide as their place. */
 function fit() {
-  const page = pages.firstElementChild;
-  if (page) pages.style.zoom = Math.min(1, pages.parentElement.clientWidth / page.offsetWidth);
+  const mine = pages.querySelector('.mine');
+  pages.style.zoom = mine ? pages.parentElement.clientWidth / mine.offsetWidth : 1;
 }
 
-function mode(next) {
-  showing = next;
-  $('save').hidden = next !== 'mine';
-  $('back').hidden = next === 'mine';
-  pages.classList.remove('fresh');
-  void pages.offsetWidth; // Starts the drawing again.
-  pages.classList.add('fresh');
-}
-
-async function showPdf(load, title) {
-  const turn = ++opened;
-  clearTimeout(typing);
-  showing = 'pdf';
-  report('Reading the PDF', [], '');
-  let loaded;
+async function showPdf(bytes) {
+  const turn = turnTo('pdf');
+  setAddress('');
+  say('Reading the PDF');
+  let pdfjs;
   try {
     const { loadPdfjs, readPdf } = await import('./pdf.js');
-    loaded = await Promise.all([loadPdfjs(), load()]);
-    const result = await readPdf(...loaded);
+    pdfjs = await loadPdfjs();
+    const result = await readPdf(pdfjs, bytes);
     if (turn !== opened) return;
     pages.replaceChildren(
       ...result.pages.map(({ canvas, lines, width, height }, n) => {
-        const page = sheet(`Page ${n + 1} of ${result.count}`);
-        page.style.cssText = `width:${width}px;height:${height}px`;
-        page.append(canvas);
+        const paper = newPaper(`Page ${n + 1} of ${result.count}`);
+        paper.style.aspectRatio = `${width} / ${height}`;
+        paper.append(canvas);
         // Beside the first word, which is on the right in Urdu.
-        drawLine(page, lines.map((line) => [line.x + (line.fromRight ? 28 : 0), line.y - line.size * 0.35]), width, height);
-        return page;
+        const starts = lines.map((line) => [line.x + (line.fromRight ? 28 : 0), line.y - line.size * 0.35]);
+        drawLine(paper, starts, width, height, { problems: result.problems.filter(({ page }) => page === n) });
+        return paper;
       }),
     );
     fit();
-    mode('pdf');
-    const n = result.problems.length;
-    report(`${title}: ${n ? `${plural(n, 'thing')} to look at` : 'reads in order'}`, result.problems, result.text);
+    say(`Your PDF: ${answer(result.problems.length, 'reads in order')}`, result.problems);
+    showText(result.text);
   } catch (error) {
     if (turn !== opened) return;
-    if (!loaded) return refuse('The PDF reader did not load. Check your connection and try again.');
+    if (!pdfjs) return refuse('The PDF reader did not load. Check your connection and try again.');
     if (error?.name === 'PasswordException') return refuse('This PDF has a password. Save a copy without one first.');
     return refuse('This PDF is damaged or not complete. Download or save it again.');
   }
   $('verdict').scrollIntoView({ block: 'nearest' });
 }
 
-/** Says why, and leaves the resume as it was. */
+/** Says why, and leaves the page as it was. */
 function refuse(why) {
-  back();
-  report(why, [], '');
+  turnTo('refused');
+  setAddress('');
+  say(why);
   $('verdict').scrollIntoView({ block: 'nearest' });
 }
-
-function back() {
-  opened++;
-  clearTimeout(typing);
-  mode('mine');
-  showMine();
-}
-
-$('text').addEventListener('input', () => {
-  store.write($('text').value);
-  clearTimeout(typing);
-  typing = setTimeout(() => (showing === 'mine' ? showMine() : back()), 150);
-});
-$('back').onclick = back;
-$('line').onchange = (event) => pages.classList.toggle('no-line', !event.target.checked);
-$('bad').onclick = () => showPdf(async () => new Uint8Array(await (await fetch('two-columns.pdf')).arrayBuffer()), 'A bad one');
 
 async function open(file) {
   if (!file) return;
@@ -193,15 +263,28 @@ async function open(file) {
     return refuse('This file could not be opened.');
   }
   const { pdf, problem, text } = contentOf(bytes, /\.pdf$/i.test(file.name));
-  if (pdf) return showPdf(() => bytes, 'Your PDF');
+  if (pdf) return showPdf(bytes);
   if (problem) return refuse(problem);
-  $('text').focus();
-  $('text').select();
+  setAddress('#write');
+  turnTo('write');
+  box.focus();
+  box.select();
   // execCommand keeps the old text one Ctrl+Z away.
-  if (!document.execCommand('insertText', false, text)) $('text').value = text;
+  if (!document.execCommand('insertText', false, text)) box.value = text;
   store.write(text);
-  back();
+  showWriter();
 }
+
+const showAddress = () => (location.hash === '#write' ? showWriter() : showSample());
+addEventListener('hashchange', showAddress);
+
+box.addEventListener('input', () => {
+  store.write(box.value);
+  clearTimeout(typing);
+  typing = setTimeout(() => showMine({ draws: false }), 150);
+});
+$('line').onchange = (event) => pages.classList.toggle('no-line', !event.target.checked);
+$('check').onclick = () => $('file').click();
 $('file').onchange = async (event) => {
   await open(event.target.files[0]);
   event.target.value = '';
@@ -220,15 +303,15 @@ $('save').onclick = () => print();
 addEventListener('beforeprint', () => (document.title = name ? `${name} - Resume` : 'Resume'));
 addEventListener('afterprint', () => (document.title = TITLE));
 $('download').onclick = () => {
-  const url = URL.createObjectURL(new Blob([$('text').value], { type: 'text/markdown' }));
+  const url = URL.createObjectURL(new Blob([box.value], { type: 'text/markdown' }));
   Object.assign(document.createElement('a'), { href: url, download: 'resume.md' }).click();
   URL.revokeObjectURL(url);
 };
 
 new ResizeObserver(fit).observe(pages.parentElement);
-const start = store.read() ?? (await fetch('sample.md').then((sample) => sample.text(), () => ''));
-// On a slow line someone may have written or opened something by now.
-$('text').value ||= start;
-// Without the font the page still works, in another one.
-await Promise.allSettled([document.fonts.load('16px Carlito'), document.fonts.load('bold 16px Carlito')]);
-if (showing === 'mine') back();
+box.value = store.read() ?? box.value;
+readBox();
+if (location.hash === '#write') showWriter();
+else readAlong();
+// On a slow line someone may have chosen a file before this script was here.
+void open($('file').files[0]);

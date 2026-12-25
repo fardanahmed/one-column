@@ -6,18 +6,17 @@ test.use({ launchOptions: { args: ['--blink-settings=defaultFontSize=32'] } });
 test('letters twice as big fit a phone', async ({ page }) => {
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 800 });
-    await page.goto('/');
-    await expect(page.locator('.page')).not.toHaveCount(0);
-    expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe('32px');
-    for (const summary of await page.locator('summary').all()) await summary.click();
-    for (const step of ['mine', 'bad']) {
-      if (step === 'bad') await page.click('#bad');
-      await expect(page.locator('#verdict')).toContainText(step === 'bad' ? 'A bad one' : 'Reads straight down');
+    for (const address of ['/', '/#write']) {
+      await page.goto('/?new');
+      await page.goto(address);
+      expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe('32px');
+      await (address === '/' ? expect(page.locator('.glass')).toBeVisible() : expect(page.locator('#verdict')).toContainText('Reads straight down'));
+      if (address !== '/') await page.click('summary');
       // Nothing wider than the screen, and no field or button that cuts its own words.
       const cut = await page.evaluate(() => [document.documentElement, ...document.querySelectorAll('h1, h2, button, .button, dt, dd, li, p')]
-        .filter((node) => !node.closest('.page, #print') && node.scrollWidth > node.clientWidth + 1 && node.clientWidth)
+        .filter((node) => !node.closest('.paper, #print') && node.scrollWidth > node.clientWidth + 1 && node.clientWidth > 1)
         .map((node) => `${node.tagName} ${node.textContent.trim().slice(0, 30)}`));
-      expect(cut, `${step} at ${width}`).toEqual([]);
+      expect(cut, `${address} at ${width}`).toEqual([]);
     }
   }
 });

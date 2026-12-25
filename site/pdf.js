@@ -163,43 +163,47 @@ export async function readPdf(pdfjs, data) {
   // Fax and JPEG 2000 scans need a decoder, and old Asian fonts a table. They are loaded only for such a file.
   // The decoders are the ones without WebAssembly, which the rules of this page do not allow.
   const task = pdfjs.getDocument({ data, isEvalSupported: false, useWasm: false, wasmUrl: vendor, cMapUrl: `${vendor}cmaps/` });
-  const pdf = await task.promise;
-  const pictures = Object.entries(pdfjs.OPS).filter(([name]) => /^paint.*Image/.test(name)).map(([, op]) => op);
-  const drawing = [...pictures, pdfjs.OPS.constructPath, pdfjs.OPS.showText, pdfjs.OPS.shadingFill];
-  const pages = [];
-  const marks = [];
-  for (let n = 1; n <= Math.min(pdf.numPages, MAX_PAGES); n++) {
-    const page = await pdf.getPage(n);
-    const view = page.getViewport({ scale: 794 / page.getViewport({ scale: 1 }).width });
-    // Joined letters are taken apart after PDF.js has turned the text round. Before that, their letters would swap.
-    const { items } = await page.getTextContent({ disableNormalization: true });
-    const { fnArray, argsArray } = await page.getOperatorList();
-    const glyphs = argsArray.flatMap((args, i) => (fnArray[i] === pdfjs.OPS.showText ? args[0].flatMap((shape) => shape?.unicode ?? []) : []));
-    const texts = keepJoined(items.map((item) => item.str), glyphs);
-    const lines = linesOf(
-      items
-        .map((item, i) => {
-          const [x, y] = view.convertToViewportPoint(item.transform[4], item.transform[5]);
-          const size = Math.hypot(item.transform[2], item.transform[3]) * view.scale;
-          return { text: pdfjs.normalizeUnicode(texts[i]), x, y, size, width: item.width * view.scale };
-        }),
-    );
-    const canvas = document.createElement('canvas');
-    // A browser gives up on a canvas that is too big, and a phone does so first.
-    const sharp = Math.min(2, devicePixelRatio || 1, Math.sqrt(16e6 / (view.width * view.height)));
-    canvas.width = view.width * sharp;
-    canvas.height = view.height * sharp;
-    await page.render({ canvas, viewport: view, transform: [sharp, 0, 0, sharp, 0, 0] }).promise;
-    pages.push({ canvas, lines, width: view.width, height: view.height });
-    const fields = await page.getAnnotations();
-    marks.push({
-      picture: fnArray.some((op) => pictures.includes(op)),
-      empty: !fnArray.some((op) => drawing.includes(op)),
-      form: fields.some(({ fieldType, fieldValue }) => fieldType === 'Tx' && fieldValue),
-      height: view.height,
-    });
+  try {
+    const pdf = await task.promise;
+    const pictures = Object.entries(pdfjs.OPS).filter(([name]) => /^paint.*Image/.test(name)).map(([, op]) => op);
+    const drawing = [...pictures, pdfjs.OPS.constructPath, pdfjs.OPS.showText, pdfjs.OPS.shadingFill];
+    const pages = [];
+    const marks = [];
+    for (let n = 1; n <= Math.min(pdf.numPages, MAX_PAGES); n++) {
+      const page = await pdf.getPage(n);
+      const view = page.getViewport({ scale: 794 / page.getViewport({ scale: 1 }).width });
+      // Joined letters are taken apart after PDF.js has turned the text round. Before that, their letters would swap.
+      const { items } = await page.getTextContent({ disableNormalization: true });
+      const { fnArray, argsArray } = await page.getOperatorList();
+      const glyphs = argsArray.flatMap((args, i) => (fnArray[i] === pdfjs.OPS.showText ? args[0].flatMap((shape) => shape?.unicode ?? []) : []));
+      const texts = keepJoined(items.map((item) => item.str), glyphs);
+      const lines = linesOf(
+        items
+          .map((item, i) => {
+            const [x, y] = view.convertToViewportPoint(item.transform[4], item.transform[5]);
+            const size = Math.hypot(item.transform[2], item.transform[3]) * view.scale;
+            return { text: pdfjs.normalizeUnicode(texts[i]), x, y, size, width: item.width * view.scale };
+          }),
+      );
+      const canvas = document.createElement('canvas');
+      // A browser gives up on a canvas that is too big, and a phone does so first.
+      const sharp = Math.min(2, devicePixelRatio || 1, Math.sqrt(16e6 / (view.width * view.height)));
+      canvas.width = view.width * sharp;
+      canvas.height = view.height * sharp;
+      await page.render({ canvas, viewport: view, transform: [sharp, 0, 0, sharp, 0, 0] }).promise;
+      pages.push({ canvas, lines, width: view.width, height: view.height });
+      const fields = await page.getAnnotations();
+      marks.push({
+        picture: fnArray.some((op) => pictures.includes(op)),
+        empty: !fnArray.some((op) => drawing.includes(op)),
+        form: fields.some(({ fieldType, fieldValue }) => fieldType === 'Tx' && fieldValue),
+        height: view.height,
+      });
+    }
+    const count = pdf.numPages;
+    return { pages, count, ...problemsOf(pages.map(({ lines }) => lines), count, marks) };
+  } finally {
+    // Also after a damaged file, or its worker runs until the page is closed.
+    await task.destroy();
   }
-  const count = pdf.numPages;
-  await task.destroy();
-  return { pages, count, ...problemsOf(pages.map(({ lines }) => lines), count, marks) };
 }

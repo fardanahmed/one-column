@@ -39,9 +39,16 @@ test('the bad example: jumps, mixed columns, icons, headings', async ({ page }) 
 });
 
 test('a broken file is explained and the resume stays', async ({ page }) => {
+  const locked = `%PDF-1.4
+1 0 obj <</Type/Catalog/Pages 2 0 R>> endobj
+2 0 obj <</Type/Pages/Kids[3 0 R]/Count 1>> endobj
+3 0 obj <</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]>> endobj
+4 0 obj <</Filter/Standard/V 1/R 2/P -4/O<${'41'.repeat(32)}>/U<${'42'.repeat(32)}>>> endobj
+trailer <</Root 1 0 R/Encrypt 4 0 R/ID[<41><41>]>>`;
   const cases = [
     ['not a pdf', 'This is not a PDF, whatever its name says. Download or save it again.'],
     ['%PDF-1.7 and then nothing', 'This PDF is damaged or not complete. Download or save it again.'],
+    [locked, 'This PDF has a password. Save a copy without one first.'],
     ['PK\x03\x04', 'This is a Word file or something like it. Save it as a PDF first, then open the PDF here.'],
     ['', 'This file is empty.'],
   ];
@@ -54,6 +61,7 @@ test('a broken file is explained and the resume stays', async ({ page }) => {
   await expect(verdict(page)).toHaveText('This is a picture. Software does not read what is in it.');
   await expect(page.locator('#text')).toHaveValue(mine);
   await expect(page.locator('.page .flow')).toHaveCount(1);
+  await expect.poll(() => page.workers().length, 'readers still running').toBe(0);
 });
 
 test('a scanned page behind a page of text is named, and shown', async ({ page }) => {

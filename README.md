@@ -4,7 +4,7 @@ See the order in which software reads your resume, and write one that reads stra
 
 **[Try it](https://fardanahmed.github.io/one-column/)** (free, no account)
 
-![A two-column resume with an orange line that jumps and zigzags, and beside it the mixed-up text that software gets](site/og.png)
+![Two projects side by side on a resume, with an arrow from every line of the first into the second, and beside them the mixed text that software gets](site/og.png)
 
 Job sites and hiring software take the text out of your PDF in some order. In a
 one-column resume that order is simple. In two columns it jumps, and words from

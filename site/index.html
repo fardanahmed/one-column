@@ -70,15 +70,16 @@
           </div>
         </div>
         <div class="shown">
+          <h2 data-in="sample">On the page</h2>
           <div id="pages">{{sample}}</div>
         </div>
         <div class="out-of-it" data-in="sample">
           <div class="glass">
             <h2>What software gets</h2>
-            <div class="window"><p id="got">{{lines}}</p></div>
-            <label>Drag to read along <input type="range" id="along" max="1000" value="1000" /></label>
+            <p>The two projects, mixed line by line.</p>
+            <p id="got">{{lines}}</p>
+            <label>Drag to read along <input type="range" id="along" max="{{last}}" value="{{last}}" /></label>
           </div>
-          <p>Two projects stood side by side. In the text their lines take turns.</p>
         </div>
       </section>
 
@@ -89,7 +90,8 @@
 
       <section class="part found">
         <h2>{{verdict}}</h2>
-        <p>This is what One Column says about the resume above, and what came out of the file. The person is made up.</p>
+        <p>This is what One Column says about this resume. The blue boxes show what came out of the file. The person is made up.</p>
+        {{whole}}
         <ol>{{problems}}</ol>
       </section>
 
@@ -97,7 +99,7 @@
         <h2>Write one that reads straight down.</h2>
         <p>You type plain text, the page builds beside it, and Save as PDF gives you the file.</p>
         <a class="button fill" href="#write">Write one here</a>
-        <pre class="typed" aria-hidden="true">{{resume}}</pre>
+        <div class="typed" aria-hidden="true"><pre>{{resume}}</pre></div>
         {{written}}
       </section>
 
@@ -108,9 +110,9 @@
           <li>Your file never leaves this browser.</li>
           <li>Tried on 12 real resume PDFs. More than 40 tests run on every change.</li>
           <li>
-            One made-up resume in eight layouts was read in eleven ways. One
-            column came out right every time. Five of the eleven mixed the
-            columns in every two-column file.
+            I saved one resume in eight layouts and read each file with eleven
+            tools and settings. One column always came out right. In two columns
+            five of the eleven always mixed the text.
             <a href="https://github.com/fardanahmed/one-column/tree/main/measure">The measurement</a>
           </li>
         </ul>

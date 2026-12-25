@@ -23,6 +23,7 @@ const store = {
 /** Every change starts here, so that neither a slow file nor a late timer can replace what came after it. */
 function turnTo(state) {
   clearTimeout(typing);
+  clearInterval(run);
   main.dataset.state = state;
   return ++opened;
 }
@@ -85,80 +86,29 @@ function showSample() {
 }
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-let along = [];
-let stops = []; // For every line, the part of the run after which the arrow is there: 0 for the first, 1 for the last.
-/** The arrow runs along the line of the sample, and beside it the text comes out line by line. The slider holds both. */
+let run; // The timer that reads on.
+const got = [...$('got').children];
+
+/** The text of the sample up to this line, and the arrows that lead there. To people who listen to the page the slider says the line. */
+function readTo(line) {
+  got.forEach((part, i) => part.classList.toggle('later', i > line));
+  for (const arrow of pages.querySelectorAll('.hop')) arrow.classList.toggle('later', arrow.dataset.line > line);
+  $('along').value = line;
+  $('along').setAttribute('aria-valuetext', `Line ${line + 1} of ${got.length}: ${got[line].textContent}`);
+}
+
+/** Line by line the text comes out, once by itself. The slider holds it. */
 function readAlong() {
-  for (const animation of along) animation.cancel();
-  const [path, tip] = ['.go', '.tip'].map((part) => pages.querySelector(part));
-  const way = path.getAttribute('d').slice(1).split('L').map((part) => part.match(/\S+ \S+/g).map((point) => point.split(' ').map(Number)));
-  const points = way.flat();
-  const steps = points.slice(1).map(([x, y], i) => {
-    const [dx, dy] = [x - points[i][0], y - points[i][1]];
-    return { length: Math.hypot(dx, dy), turn: Math.atan2(dy, dx) };
-  });
-  const sum = (key, end) => steps.slice(0, end).reduce((all, step) => all + step[key], 0);
-  const last = way.map((_, i) => way.slice(0, i + 1).flat().length - 1); // The number of the point beside each line.
-  last.slice(1).forEach((end, i) => {
-    const part = steps.slice(last[i], end);
-    // Slower where it crosses from column to column: that is what to see.
-    for (const step of part) step.time = ((part.length > 1 ? 240 : 65) * step.length) / part.reduce((all, { length }) => all + length, 0);
-  });
-  stops = last.map((i) => sum('time', i) / sum('time'));
-  const frames = { line: [], tip: [] };
-  points.forEach(([x, y], i) => {
-    const offset = sum('time', i) / sum('time');
-    frames.line.push({ offset, strokeDashoffset: 1 - sum('length', i) / sum('length') });
-    for (const step of [steps[i - 1], steps[i]]) if (step) frames.tip.push({ offset, transform: `translate(${x}px, ${y}px) rotate(${step.turn}rad)` });
-  });
-  const options = { duration: sum('time'), delay: 400, fill: 'both' };
-  along = [
-    path.animate(frames.line, options),
-    tip.animate(frames.tip, options),
-    $('got').animate(textFrames(), options),
-    ...[...pages.querySelectorAll('.mark')].map((mark) => mark.animate([{ opacity: 0 }, { opacity: 0, offset: 0.98 }, { opacity: 1 }], options)),
-  ];
   main.classList.add('reads');
-  if (calm.matches) for (const animation of along) animation.finish();
-  requestAnimationFrame(moveSlider);
+  let line = calm.matches ? got.length - 1 : 0;
+  readTo(line);
+  clearInterval(run);
+  run = setInterval(() => (line < got.length - 1 ? readTo(++line) : clearInterval(run)), 280);
 }
-
-/** Where the text stands when the arrow is at each line. In another width its lines break in other places. */
-function textFrames() {
-  const { bottom, height } = $('got').getBoundingClientRect();
-  return [...$('got').children].map((line, i) => ({ offset: stops[i], translate: `0 ${((bottom - line.getBoundingClientRect().bottom) / height) * 100}%` }));
-}
-new ResizeObserver(() => along[2]?.effect.setKeyframes(textFrames())).observe($('got'));
-
-const progress = () => along[0].effect.getComputedTiming().progress;
-const lineNow = () => stops.findLastIndex((stop) => stop <= progress() + 1e-6);
-
-/** The slider goes along with the run. To people who listen to the page it says the line, not a number up to 1000. */
-function moveSlider() {
-  const line = lineNow();
-  $('along').value = progress() * 1000;
-  $('along').setAttribute('aria-valuetext', `Line ${line + 1} of ${stops.length}: ${$('got').children[line].textContent.trim()}`);
-  if (along[0].playState === 'running') requestAnimationFrame(moveSlider);
-}
-
-function holdAt(part) {
-  for (const animation of along) {
-    const { delay, duration } = animation.effect.getTiming();
-    animation.pause();
-    animation.currentTime = delay + part * duration;
-  }
-  moveSlider();
-}
-
-$('along').oninput = ({ target }) => holdAt(target.value / 1000);
-// An arrow key goes one line on or back. By itself it would go a thousandth, too little to see.
-// Home is here because it changes nothing in a slider at 0, so the run would go on.
-$('along').onkeydown = (event) => {
-  const now = lineNow();
-  const line = { ArrowRight: now + 1, ArrowUp: now + 1, ArrowLeft: now - 1, ArrowDown: now - 1, Home: 0 }[event.key];
-  if (line === undefined || event.altKey || event.ctrlKey || event.metaKey) return;
-  event.preventDefault();
-  holdAt(stops[line] ?? progress());
+$('along').onpointerdown = $('along').onkeydown = () => clearInterval(run);
+$('along').oninput = ({ target }) => {
+  clearInterval(run); // Speech input changes it without a press.
+  readTo(Number(target.value));
 };
 
 /** What is written here, also for the printer, which may be asked at any time. */
@@ -275,10 +225,10 @@ async function showPdf(bytes) {
   $('verdict').scrollIntoView({ block: 'nearest' });
 }
 
-/** Says why, and leaves the page as it was. The line of the sample is drawn to its end, because its slider goes. */
+/** Says why, and leaves the page as it was, with all arrows of the sample, because its slider goes. */
 function refuse(why) {
   turnTo('refused');
-  for (const animation of along) animation.finish();
+  readTo(got.length - 1);
   setAddress('');
   say(why);
   $('verdict').scrollIntoView({ block: 'nearest' });

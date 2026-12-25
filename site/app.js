@@ -9,6 +9,7 @@ const TITLE = document.title;
 let name = '';
 let showing = 'mine';
 let opened = 0; // Counts up, so that a slow file can not replace what came after it.
+let typing; // The timer that draws the page again a moment after the last key.
 
 const store = {
   read: () => { try { return localStorage.getItem(KEY); } catch { return null; } },
@@ -128,6 +129,7 @@ function mode(next) {
 
 async function showPdf(load, title) {
   const turn = ++opened;
+  clearTimeout(typing);
   showing = 'pdf';
   report('Reading the PDF', [], '');
   let loaded;
@@ -168,15 +170,15 @@ function refuse(why) {
 
 function back() {
   opened++;
+  clearTimeout(typing);
   mode('mine');
   showMine();
 }
 
-let timer;
 $('text').addEventListener('input', () => {
   store.write($('text').value);
-  clearTimeout(timer);
-  timer = setTimeout(() => (showing === 'mine' ? showMine() : back()), 150);
+  clearTimeout(typing);
+  typing = setTimeout(() => (showing === 'mine' ? showMine() : back()), 150);
 });
 $('back').onclick = back;
 $('line').onchange = (event) => pages.classList.toggle('no-line', !event.target.checked);

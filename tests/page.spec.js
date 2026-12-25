@@ -4,6 +4,7 @@ import { expect, test } from '@playwright/test';
 const verdict = (page) => page.locator('#verdict');
 const problems = (page) => page.locator('#problems li');
 const pdfFile = (buffer) => ({ name: 'resume.pdf', mimeType: 'application/pdf', buffer });
+const textFile = (text) => ({ name: 'cv.md', mimeType: 'text/markdown', buffer: Buffer.from(text) });
 
 test.beforeEach(async ({ page }) => {
   page.on('pageerror', (error) => { throw error; });
@@ -134,7 +135,7 @@ test('a file opened before the letters have arrived is kept', async ({ page }) =
   });
   await expect(verdict(page)).toHaveText('A bad one: 5 things to look at');
   await expect(page.locator('#back')).toBeVisible();
-  await early(() => page.setInputFiles('#file', { name: 'cv.md', mimeType: 'text/markdown', buffer: Buffer.from('# Early Bird') }));
+  await early(() => page.setInputFiles('#file', textFile('# Early Bird')));
   await expect(page.locator('.page h1')).toHaveText('Early Bird');
 });
 
@@ -162,7 +163,7 @@ test('a reader that does not load, and a slow one, leave the resume alone', asyn
   });
   await page.unroute('**/vendor/pdf.min.mjs');
   await page.click('#bad');
-  await page.setInputFiles('#file', { name: 'cv.md', mimeType: 'text/markdown', buffer: Buffer.from('# From a file') });
+  await page.setInputFiles('#file', textFile('# From a file'));
   await page.waitForTimeout(1500);
   await expect(page.locator('.page h1')).toHaveText('From a file');
 });
@@ -175,8 +176,14 @@ test('typing updates the page, and the text is there after a reload', async ({ p
   await expect(page.locator('#text')).toHaveValue('# Grace Hopper');
 });
 
+test('a PDF opened right after a text file stays', async ({ page }) => {
+  await page.setInputFiles('#file', textFile('# From a file'));
+  await page.setInputFiles('#file', 'site/two-columns.pdf');
+  await expect(verdict(page)).toHaveText('Your PDF: 5 things to look at');
+});
+
 test('opening a text file can be undone', async ({ page }) => {
-  await page.setInputFiles('#file', { name: 'cv.md', mimeType: 'text/markdown', buffer: Buffer.from('# From a file') });
+  await page.setInputFiles('#file', textFile('# From a file'));
   await expect(page.locator('.page h1')).toHaveText('From a file');
   await page.locator('#text').press('ControlOrMeta+z');
   await expect(page.locator('.page h1')).toHaveText('Alex Rivera');

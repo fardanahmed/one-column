@@ -110,10 +110,10 @@ test('the line of a resume written here goes from line to line, also after typin
     expect(paper.height / paper.width).toBeCloseTo(297 / 210, 2);
   };
   await write(page);
-  await same();
+  await expect(same).toPass({ timeout: 5000 }); // Until the letters are there, a line can break in another place.
   await page.fill('#text', (await page.inputValue('#text')).replace('graduated May 2024', 'graduated May 2025'));
   await expect(papers(page).locator('.flow')).toContainText('May 2025');
-  await same();
+  await expect(same).toPass({ timeout: 5000 });
 });
 
 test('the number of a problem is on the line, where the problem is', async ({ page }) => {

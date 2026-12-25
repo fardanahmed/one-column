@@ -108,8 +108,7 @@ dd { margin: 0; }
 
 .go { fill: none; stroke: var(--line); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
 .dot, .tip { fill: var(--line); }
-.close .go { stroke-width: 2.6; }
-.close .dot { r: 6px; }
+.hop { fill: none; stroke: var(--line); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .mark circle { fill: var(--ink); stroke: #fff; stroke-width: 2.5; }
 .mark text { fill: #fff; font: 700 15px var(--letters); text-anchor: middle; dominant-baseline: central; }
 .draws .go { animation: draw 1.5s cubic-bezier(0.45, 0, 0.2, 1) both; }
@@ -121,20 +120,17 @@ main:not([data-state="sample"]) .no-line svg { display: none; }
 .shown > h2, .glass h2 { margin: 0; font-size: 1.0625rem; line-height: 1.4; }
 .shown > h2 { margin-bottom: 0.5rem; }
 /* Glass, because it lies on the edge of the resume, never on its words. White enough to read where a computer draws no blur. */
-.out-of-it { position: relative; margin-left: -1rem; }
+.out-of-it { position: relative; margin: 0 0 -1.5rem -1rem; }
 .glass {
   padding: 1.375rem 1.75rem 1rem; background: #ffffffc7; border: 1px solid #ffffffe6; border-radius: 1.25rem;
   box-shadow: inset 0 1px 0 #fff, 0 1.5rem 3rem -1rem #0d1b2e66; -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5);
 }
 .glass p { margin: 0; }
 .glass h2 + p { margin-bottom: 0.5rem; font-size: 0.9375rem; }
-/* A window on the last eight lines. The text moves up in it as software reads on. */
-.window {
-  display: flex; flex-direction: column; justify-content: flex-end; height: 14rem; margin-inline: -0.5rem; padding-inline: 0.5rem; overflow: hidden;
-  clip-path: inset(0.2rem 0 0); /* Where the mark of the line before ends. */
-}
-#got { position: relative; font-size: 1rem; line-height: 1.75rem; }
-#got span { display: block; }
+#got { font-size: 1.0625rem; line-height: 1.85rem; }
+#got > :first-child { display: block; font-weight: 700; }
+#got > *, .hop { transition: opacity 0.2s; }
+#got > .later, .hop.later { opacity: 0; transition: none; }
 .glass label { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; margin-top: 0.5rem; font-size: 0.875rem; }
 #along { flex: 1 1 6rem; min-width: 0; height: 1.75rem; margin: 0; background: linear-gradient(#0d1b2e59, #0d1b2e59) center / 100% 3px no-repeat; border-radius: 1rem; appearance: none; cursor: grab; }
 #along:active { cursor: grabbing; }
@@ -142,7 +138,7 @@ main:not([data-state="sample"]) .no-line svg { display: none; }
 #along::-moz-range-thumb { box-sizing: border-box; width: 1.375rem; height: 1.375rem; background: var(--line); border: 3px solid #fff; border-radius: 50%; box-shadow: 0 1px 4px #0d1b2e80; }
 mark { padding: 0.08em 0; background: #ffd2b8; border-radius: 0.125rem; box-shadow: 0 0 0 0.15em #ffd2b8; color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .box { display: inline-block; background: #ffd2b8; width: 0.7em; height: 0.95em; margin-right: 0.2em; border: 1.5px solid; vertical-align: -0.1em; }
-/* Until the script lets the arrow run. If it does not come, everything is there after three seconds. */
+/* Until the script lets the text come out. If it does not come, everything is there after three seconds. */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   [data-state="sample"]:not(.reads) :is(.tool .paper svg, #got) { animation: wait 3s; }
 }
@@ -170,21 +166,19 @@ mark { padding: 0.08em 0; background: #ffd2b8; border-radius: 0.125rem; box-shad
 .ways { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 36rem); gap: 0 2rem; background: #cfe5fa; }
 .ways h2, .ways > p { grid-column: 1 / -1; }
 .ways .button { justify-self: start; align-self: start; grid-column: 1; margin: 1.5rem 0 2.5rem; }
-/* As high as the page beside it. The text goes on, so it fades. */
+/* So many whole lines. The text goes on. */
 .typed {
-  position: relative; grid-area: 4 / 1; height: 0; min-height: 100%; margin: 0; overflow: hidden; padding: 1.75rem 2rem 0 1.75rem; background: #fff; border-radius: 1rem;
+  grid-area: 4 / 1; align-self: start; height: calc(28 * 1.62em + 3.25rem); margin: 0; overflow: hidden; padding: 1.75rem 2rem 0 1.75rem; background: #fff; border-bottom: 1.5rem solid #fff; border-radius: 1rem;
   font: 0.875rem/1.62 Consolas, "Courier New", monospace; white-space: pre-wrap;
 }
 .ways > .paper { grid-area: 4 / 2; }
-.typed::after { content: ""; position: absolute; inset: auto 0 0; height: 8rem; background: linear-gradient(#fff0, #fff 70%); }
 
 .facts .say { max-width: 40rem; margin-top: 1.5rem; font-size: 1.625rem; line-height: 1.35; text-wrap: pretty; }
 .facts ul { display: grid; grid-template-columns: 1fr 1.2fr 1.8fr; gap: 1.5rem 3.5rem; margin: 3.5rem 0 4rem; padding: 0; font-size: 1.0625rem; list-style: none; }
 .facts > .small { font-size: 0.875rem; }
 
-@media (min-width: 64em) {
-  .window { height: 15.2rem; }
-  #got { font-size: 1.125rem; line-height: 1.9rem; }
+@media (max-width: 80em) {
+  #got { font-size: 0.9375rem; line-height: 1.625rem; }
 }
 @media (max-width: 51.25em) {
   header, .cols, .part { padding-inline: 1rem; }
@@ -206,6 +200,7 @@ mark { padding: 0.08em 0; background: #ffd2b8; border-radius: 0.125rem; box-shad
   .side > h1 { margin: 0.75rem 0 0.875rem; font-size: min(2.1875rem, 12vw); }
   .side > .lede { margin-bottom: 1.125rem; font-size: 1rem; }
   #verdict { margin-bottom: 1rem; font-size: min(1.75rem, 11vw); }
+  #got { font-size: 1rem; line-height: 1.75rem; }
   #text { height: 18.75rem; }
   .part { padding-block: 3.5rem; }
   .part h2 { font-size: min(1.875rem, 11vw); }
@@ -220,15 +215,15 @@ mark { padding: 0.08em 0; background: #ffd2b8; border-radius: 0.125rem; box-shad
   .found .number:empty { margin: 0.5rem 0 0 0.5625rem; }
   .ways { display: block; }
   .ways .button { margin: 1.25rem 0 2rem; }
-  .ways > .typed { height: 15rem; min-height: 0; margin-bottom: 1.25rem; padding: 1rem 1.125rem 0; border-radius: 0.75rem; font-size: 0.8125rem; }
+  .ways > .typed { height: calc(12 * 1.62em + 2rem); margin-bottom: 1.25rem; padding: 1rem 1.125rem 0; border-bottom-width: 1rem; border-radius: 0.75rem; font-size: 0.8125rem; }
   .facts .say { margin-top: 0.875rem; font-size: 1.25rem; }
   .facts ul { display: block; margin: 2rem 0; }
   .facts li { margin-bottom: 0.875rem; font-size: 1rem; }
 }
 @media (max-width: 37.5em) {
   /* A whole page is small here, so its line and numbers are bigger. Not bigger than the gap between two columns. */
-  .paper:not(.close) .go { stroke-width: 5; }
-  .paper:not(.close) .dot { r: 12px; }
+  .go { stroke-width: 5; }
+  .dot { r: 12px; }
   .mark circle { r: 18px; stroke-width: 4; }
   .mark text { font-size: 23px; }
 }

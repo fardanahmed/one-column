@@ -15,10 +15,11 @@ await page.addStyleTag({
     header { padding-block: 2rem 1rem; }
     .name { font-size: 1.5rem; }
     .name svg { width: 2.25rem; }
-    [data-state="sample"] .cols { grid-template-columns: 42rem 1fr; gap: 1.75rem 0; }
+    [data-state="sample"] .cols { grid-template-columns: 40rem 1fr; gap: 1.5rem 0; align-items: start; }
     [data-state="sample"] .side { grid-area: 1 / 1 / 2 / 3; padding: 0; }
     .side > h1 { margin: 0; font-size: 4rem; }
     .out-of-it { grid-column: 2; margin: 0 0 0 -1rem; }
+    #got { font-size: 0.9375rem; line-height: 1.55rem; }
     .glass { padding-bottom: 1.25rem; }`,
 });
 await page.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((image) => image.decode().catch(() => {}))]));

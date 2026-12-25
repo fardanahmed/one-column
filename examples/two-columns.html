@@ -4,12 +4,12 @@
   <title>A resume that is hard to read for software</title>
   <style>
     @page { size: A4; margin: 0; }
-    body { margin: 0; font: 10pt/1.45 Arial, sans-serif; color: #222; }
+    body { margin: 0; font: 10.5pt/1.5 Arial, sans-serif; color: #222; }
     .paper { display: grid; grid-template-columns: 68mm 1fr; height: 297mm; }
-    aside { padding: 14mm 8mm; background: #26394d; color: #fff; }
+    aside { padding: 14mm 8mm; background: #1d3f94; color: #fff; }
     main { padding: 14mm 10mm; }
     h1 { margin: 0; font-size: 24pt; line-height: 1.1; }
-    h2 { margin: 7mm 0 2mm; font-size: 12pt; }
+    h2 { margin: 8mm 0 2mm; font-size: 12.5pt; }
     p, ul { margin: 0 0 2.5mm; }
     ul { padding-left: 4mm; }
     table { width: 100%; border-spacing: 0; }
@@ -27,11 +27,17 @@
       <p>Python <i>&#xF06C;&#xF06C;&#xF06C;&#xF06C;</i></p>
       <p>Go <i>&#xF06C;&#xF06C;&#xF06C;</i></p>
       <p>PostgreSQL <i>&#xF06C;&#xF06C;&#xF06C;&#xF06C;</i></p>
+      <p>Redis <i>&#xF06C;&#xF06C;</i></p>
+      <h2>What I use</h2>
+      <p>Docker</p>
+      <p>GitHub Actions</p>
+      <p>pytest</p>
       <h2>Education</h2>
       <p>BSc Computer Science<br />Example State University<br />2024</p>
     </aside>
     <main>
       <h2 style="margin-top: 0">My journey</h2>
+      <p>Builds small services that stay up. Writes the tests and the runbook with the code. Open to remote roles.</p>
       <p><b>Backend Developer</b><br />Example Logistics, March 2024 to present</p>
       <ul>
         <li>Built the parcel-tracking API in Go. Answers came back in 120 ms instead of 480 ms.</li>
@@ -49,6 +55,10 @@
         <tr><td>Runs on top of PostgreSQL and</td><td>Reads health checks from a file</td></tr>
         <tr><td>tries again when a job fails,</td><td>and builds one plain HTML page,</td></tr>
         <tr><td>with a table for the lost ones.</td><td>new again after every single push.</td></tr>
+        <tr><td>One table and one worker loop,</td><td>Written in Go, and published</td></tr>
+        <tr><td>so it runs on any PostgreSQL.</td><td>by GitHub Actions on every push,</td></tr>
+        <tr><td>64 tests, with a crash test</td><td>so the page is never older</td></tr>
+        <tr><td>that kills the worker mid-job.</td><td>than the last check.</td></tr>
       </table>
     </main>
   </div>

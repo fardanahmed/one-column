@@ -97,7 +97,7 @@ test('missing contact details and headings are found', () => {
 
 /** A page as the reader gives it to the checker, A4 high. */
 const page = (lines, more) => ({ lines, height: 1123, ...more });
-const problemsIn = (pages, count = pages.length) => problemsOf(pages, count).problems;
+const problemsIn = (pages, count = pages.length) => problemsOf(pages, count).problems.map(({ text }) => text);
 
 const piece = (text, x, y, width = text.length * 5) => ({ text, x, y, width, size: 10 });
 
@@ -129,6 +129,20 @@ test('pdf: a jump back up is found, a new page is not a jump', () => {
   assert.match(problemsIn([at(100, 500, 100, 500, 100), at(100, 500, 100)])[0], /jumps back up the page 3 times/);
   assert.doesNotMatch(problemsIn([at(100, 500), at(100)]).join(), /jumps/);
   assert.doesNotMatch(problemsIn([at(100, 500, 480, 520)]).join(), /jumps/); // Two lines that stand a little apart.
+});
+
+test('pdf: a problem that sits somewhere has a number and says where', () => {
+  const at = (texts, more) => page(texts.map((text, i) => ({ text, x: 0, y: 100 + i * 20, size: 10 })), more);
+  const second = at([words, 'Built it', '\uF095 +92 300', 'L A H O R E', 'two columns']);
+  second.lines.push({ text: 'side by side', x: 300, y: 180, size: 10, across: true }, { text: 'My journey', x: 300, y: 100, size: 10 });
+  const places = problemsOf([at(['Sana Malik, developer in Lahore since 2019, and before that a teacher']), second], 2).problems;
+  assert.deepEqual(places.map(({ text, ...place }) => [text.slice(0, 13), place]), [
+    ['The line jump', { number: 1, page: 1, lines: [5, 6] }],
+    ['1 line runs s', { number: 2, page: 1, lines: [4, 5] }],
+    ['1 character c', { number: 3, page: 1, lines: [2] }],
+    ['Letters stand', { number: 4, page: 1, lines: [3] }],
+  ]);
+  assert.deepEqual(problemsOf([page(lines('Sana Malik, developer in Lahore, and before that a teacher'))], 1).problems[0], { text: 'No email address found.' });
 });
 
 test('pdf: a scan has no text', () => {

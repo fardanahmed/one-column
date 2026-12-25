@@ -124,52 +124,70 @@ function whyNoText(text, pages) {
   return 'There is no text in this PDF, only a picture of text. Software reads nothing.';
 }
 
-/** How often the text goes back up a page. */
+/** Pairs of lines, by number: the line `test` finds and the one before it. */
+const pairs = (lines, test) => lines.flatMap((line, i) => (test(line, i) ? [[i - 1, i]] : []));
+
+/** Where the text goes back up the page. */
 function jumpsOn({ lines, height }) {
   // Many programs store the page number and the header before the text. That does no harm.
   const body = Math.max(0, lines.findIndex(({ y }) => y > height * 0.08 && y < height * 0.92));
-  return lines.filter((line, i) => i > body && lines[i - 1].y - line.y > line.size * 2.5).length;
+  return pairs(lines, (line, i) => i > body && lines[i - 1].y - line.y > line.size * 2.5);
 }
 
-/** `pages` as readPage returns them, `count` is how many the file has. */
+// Bullets of office programs look like icons to a computer, but nothing is lost with them.
+const oddIn = ({ text }) => text.replace(/^\s*[\uF0B7\uF0A7]/, '').match(/[\uE000-\uF8FF\uFFFD\x00-\x08\x0E-\x1F]/g)?.length ?? 0;
+const apartIn = ({ text }) => text.match(/(?<!\S)(?:\p{L} ){4,}\p{L}(?!\S)/u)?.[0];
+
+/**
+ * `pages` as readPage returns them, `count` is how many the file has. A problem that sits somewhere has a number,
+ * and says on which page and at which lines: between two of them, or at the start of one.
+ */
 export function problemsOf(pages, count) {
   const texts = pages.map(({ lines }) => lines.map((line) => line.text).join('\n'));
   const text = texts.join('\n');
   const bare = texts.map((page) => amountOfText(page) < LITTLE);
   const form = pages.some((page) => page.form);
   const problems = [];
+  const add = (sentence, place) => problems.push({ text: sentence, ...place });
 
-  if (form) {
-    problems.push('What you typed is in form fields, and some software does not read those. Print the form to a new PDF.');
-  }
+  if (form) add('What you typed is in form fields, and some software does not read those. Print the form to a new PDF.');
   if (bare.every(Boolean) && (form || amountOfText(text) < LITTLE || pages.every(({ picture }) => picture))) {
-    if (!form) problems.push(whyNoText(text, pages));
+    if (!form) add(whyNoText(text, pages));
     return { text, problems };
   }
 
+  let number = 0;
+  const addAt = (sentence, [{ page, lines }]) => add(sentence, { number: ++number, page, lines });
+  const placesOf = (linesOn) => pages.flatMap((page, n) => linesOn(page).map((lines) => ({ page: n, lines })));
+  const single = (test) => ({ lines }) => lines.flatMap((line, i) => (test(line) ? [[i]] : []));
+
   const scans = pages.flatMap(({ picture }, n) => (bare[n] && picture ? [n + 1] : []));
-  if (scans.length === 1) problems.push(`Page ${scans[0]} is only a picture. Software does not read what is in it.`);
+  if (scans.length === 1) add(`Page ${scans[0]} is only a picture. Software does not read what is in it.`);
   else if (scans.length) {
-    problems.push(`Pages ${scans.slice(0, -1).join(', ')} and ${scans.at(-1)} are only pictures. Software does not read what is in them.`);
+    add(`Pages ${scans.slice(0, -1).join(', ')} and ${scans.at(-1)} are only pictures. Software does not read what is in them.`);
   }
-  const jumps = pages.reduce((sum, page) => sum + jumpsOn(page), 0);
-  if (jumps) {
-    const often = jumps === 1 ? 'once' : `${jumps} times`;
-    problems.push(`The line jumps back up the page ${often}. That happens with columns and side boxes, and some software then mixes them up.`);
+  const jumps = placesOf(jumpsOn);
+  if (jumps.length) {
+    const often = jumps.length === 1 ? 'once' : `${jumps.length} times`;
+    addAt(`The line jumps back up the page ${often}. That happens with columns and side boxes, and some software then mixes them up.`, jumps);
   }
-  const across = pages.flatMap(({ lines }) => lines).filter((line) => line.across).length;
-  if (across) {
-    problems.push(`${across} ${across === 1 ? 'line runs' : 'lines run'} straight across two columns, so words from both sides get mixed.`);
+  const across = placesOf(({ lines }) => pairs(lines, (line) => line.across));
+  if (across.length) {
+    const run = across.length === 1 ? 'line runs' : 'lines run';
+    addAt(`${across.length} ${run} straight across two columns, so words from both sides get mixed.`, across);
   }
-  // Bullets of office programs look like icons to a computer, but nothing is lost with them.
-  const odd = text.replace(/^\s*[\uF0B7\uF0A7]/gm, '').match(/[\uE000-\uF8FF\uFFFD\x00-\x08\x0E-\x1F]/g)?.length;
+  const odd = pages.flatMap(({ lines }) => lines).reduce((sum, line) => sum + oddIn(line), 0);
   if (odd) {
-    problems.push(`${odd} ${odd === 1 ? 'character comes' : 'characters come'} out as nonsense. These are usually icons, or joined letters like fi.`);
+    const come = odd === 1 ? 'character comes' : 'characters come';
+    addAt(`${odd} ${come} out as nonsense. These are usually icons, or joined letters like fi.`, placesOf(single(oddIn)));
   }
-  const apart = text.match(/(?<!\S)(?:\p{L} ){4,}\p{L}(?!\S)/u)?.[0];
-  if (apart) problems.push(`Letters stand apart (“${apart}”), so software reads single letters. Take out the letter spacing.`);
-  problems.push(...checkText(text, count));
-  if (count > pages.length) problems.push(`Only the first ${pages.length} were read here.`);
+  const [apart] = placesOf(single(apartIn));
+  if (apart) {
+    const letters = apartIn(pages[apart.page].lines[apart.lines[0]]);
+    addAt(`Letters stand apart (“${letters}”), so software reads single letters. Take out the letter spacing.`, [apart]);
+  }
+  for (const sentence of checkText(text, count)) add(sentence);
+  if (count > pages.length) add(`Only the first ${pages.length} were read here.`);
   return { text, problems };
 }
 

@@ -6,7 +6,7 @@ const PAGE_WIDTH = 794; // A4 in CSS pixels.
 const SIDE_NOTE = /\b(19|20)\d\d\b|\bpresent\b|[\w-]\.[a-z]{2,}\b/i;
 
 // Fonts with icons instead of letters. A word in one of them is the name of an icon, and nobody sees it on the page.
-const ICON_FONT = /awesome|icons|remixicon|material ?symbols/i;
+const ICON_FONT = /font[-_ ]?awesome|material[-_ ]?(icons|symbols)|icons(?![a-z])/i;
 export const isIconName = (text, font = '') => ICON_FONT.test(font) && /\p{L}{3}/u.test(text);
 
 const RIGHT_TO_LEFT = /[\p{Script=Arabic}\p{Script=Hebrew}]/gu;
@@ -86,12 +86,15 @@ export function linesOf(items) {
     const { y, size } = row[0];
     const mixed = amount(textOf(row), RIGHT_TO_LEFT);
     return (mixed ? piecesFromRight(row, fromRight) : pieces(row)).flatMap((parts) => {
-      const icons = row.filter(({ icon }) => icon).map(({ text }) => text.trim());
-      const line = { y, size, fromRight: mixed > 0 && fromRight, ...(icons.length && { icons }) };
+      const line = { y, size, fromRight: mixed > 0 && fromRight };
+      const iconsFrom = (x, end) => {
+        const icons = row.filter((item) => item.icon && item.x > Math.min(x, end) - 1 && item.x < Math.max(x, end));
+        return icons.length ? { icons: icons.map(({ text }) => text.trim()) } : {};
+      };
       // A date or an address on the right belongs to its line. A long text there is another column.
       const split = parts.length > 1 && parts.every(({ text }) => text.length >= 20 && !SIDE_NOTE.test(text));
-      if (split) return parts.map((part, i) => ({ ...line, ...part, across: i > 0 }));
-      return [{ ...line, ...parts[0], text: parts.map(({ text }) => text).join('  '), end: parts.at(-1).end }];
+      if (split) return parts.map((part, i) => ({ ...line, ...part, across: i > 0, ...iconsFrom(part.x, part.end) }));
+      return [{ ...line, ...parts[0], text: parts.map(({ text }) => text).join('  '), end: parts.at(-1).end, ...iconsFrom(parts[0].x, parts.at(-1).end) }];
     });
   });
 }
@@ -145,7 +148,12 @@ function jumpsOn({ lines, height }) {
 // Bullets of office programs look like icons to a computer, but nothing is lost with them.
 const oddIn = ({ text }) => text.replace(/^\s*[\uF0B7\uF0A7]/, '').match(/[\uE000-\uF8FF\uFFFD\x00-\x08\x0E-\x1F]/g)?.length ?? 0;
 const iconsIn = ({ text, icons = [] }) => icons.filter((name) => text.includes(name));
-const withoutIcons = (line) => iconsIn(line).reduce((text, name) => text.replace(name, ''), line.text);
+/** Takes out the word that stands alone, not the same letters in an address before it. */
+const withoutIcons = (line) =>
+  iconsIn(line).reduce((text, name) => {
+    const alone = ` ${text} `.indexOf(` ${name} `);
+    return alone < 0 ? text.replace(name, '') : text.slice(0, alone) + text.slice(alone + name.length);
+  }, line.text);
 const apartIn = ({ text }) => text.match(/(?<!\S)(?:\p{L} ){4,}\p{L}(?!\S)/u)?.[0];
 
 /**
@@ -199,9 +207,10 @@ export function problemsOf(pages, count) {
     const hidden = missingIn(text).filter((heading) => !missingIn(seen).includes(heading));
     // Shown at a heading that gets lost, if there is one.
     const shown = named.find((line) => hidden.length && !missingIn(withoutIcons(line)).includes(hidden[0])) ?? named[0];
-    const what = names.length === 1 ? 'One icon is read as a word:' : `${names.length} icons are read as words, for example`;
-    const harm = hidden.length ? ` Software may then miss the heading${hidden.length > 1 ? 's' : ''} ${hidden.join(' and ')}.` : '';
-    addAt(`${what} “${hidden.length ? shown.text : names[0]}”.${harm}`, placesOf(single((line) => line === shown)));
+    const what = names.length === 1 ? 'one icon as a word:' : `${names.length} icons as words, for example`;
+    const headings = `heading${hidden.length > 1 ? 's' : ''} ${new Intl.ListFormat('en-GB').format(hidden)}`;
+    const read = hidden.length ? `“${shown.text.split('  ')[0]}”, and may then miss the ${headings}` : `“${names[0]}”`;
+    addAt(`Software reads ${what} ${read}. Take ${names.length === 1 ? 'it' : 'them'} out.`, placesOf(single((line) => line === shown)));
   }
   const [apart] = placesOf(single(apartIn));
   if (apart) {

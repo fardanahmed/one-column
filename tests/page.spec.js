@@ -252,7 +252,7 @@ test('the number of a problem is on the line, where the problem is', async ({ pa
 
 test('an icon that is read as a word is named, not a missing heading', async ({ page }) => {
   await page.setInputFiles('#file', 'measure/latex/files/yaac.pdf');
-  await expect(page.locator('#problems')).toContainText('13 icons are read as words, for example “SUITCASE EXPERIENCE”. Software may then miss the headings Experience and Education.');
+  await expect(page.locator('#problems')).toContainText('Software reads 13 icons as words, for example “SUITCASE EXPERIENCE”, and may then miss the headings Experience and Education. Take them out.');
   await expect(page.locator('#problems')).not.toContainText('No heading called');
   // The number stands at that heading, not at the first icon.
   const { y } = await page.locator('.tool .mark').boundingBox();

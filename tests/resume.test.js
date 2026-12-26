@@ -181,7 +181,8 @@ test('pdf: the font says what is an icon, not the word', () => {
   assert(isIconName('location_on', 'AAAAAA+MaterialIcons-Regular'));
   assert(!isIconName('E', 'VJMXHE+FontAwesome7Free-Solid')); // Not a name.
   assert(!isIconName('Experience', 'AAAAAA+OpenSans-SemiCondensed')); // "icon" is in there too.
-  assert(!isIconName('Experience', undefined));
+  assert(isIconName('phone', 'AAAAAA+MaterialIconsOutlined-Regular'));
+  for (const font of ['AwesomeSerif-Regular', 'RubiconSans-Bold', undefined]) assert(!isIconName('Experience', font), font);
 });
 
 test('pdf: the name of an icon before a heading gets its own sentence', () => {
@@ -190,13 +191,19 @@ test('pdf: the name of an icon before a heading gets its own sentence', () => {
   const rest = ['Sana Malik', 'sana@example.com', '+92 300 1234567', 'A line that is long enough to be read as text'].map((text, i) => piece(text, 0, 20 + i * 20));
   const read = (...items) => problemsIn([page(linesOf([...rest, ...items]))]);
   assert.deepEqual(read(...head('Suitcase', 'Experience', 200), ...head('Laptop', 'Skills', 300), ...head('Graduation-cap', 'Education', 400)), [
-    '3 icons are read as words, for example “Suitcase Experience”. Software may then miss the headings Experience and Education.',
+    'Software reads 3 icons as words, for example “Suitcase Experience”, and may then miss the headings Experience and Education. Take them out.',
   ]);
   assert.deepEqual(read(piece('Experience', 0, 200), piece('Skills', 0, 300), piece('Education', 0, 400), ...head('Github', 'sana-malik', 500)), [
-    'One icon is read as a word: “Github”.',
+    'Software reads one icon as a word: “Github”. Take it out.',
   ]);
   // What is really missing is still said.
-  assert.match(read(...head('Suitcase', 'Experience', 200)).join(), /miss the heading Experience\.,No heading called Education or Skills\./);
+  assert.match(read(...head('Suitcase', 'Experience', 200)).join(), /miss the heading Experience\. Take it out\.,No heading called Education or Skills\./);
+  // An icon after the text, and the same letters inside an address.
+  const mail = problemsIn([page(linesOf([...rest.filter(({ text }) => !text.includes('@')), piece('sana@email.com', 0, 200), { ...piece('email', 80, 200), icon: true }]))]);
+  assert(!mail.includes('No email address found.'), mail.join());
+  // In two columns the icon belongs to its own side.
+  const [left, right] = linesOf([icon('Github', 100), piece('sana-malik and more of that', 40, 100), piece('I used Github Actions for all of it', 400, 100)]);
+  assert.deepEqual([left.icons, right.icons], [['Github'], undefined]);
 });
 
 test('pdf: letters with gaps between them are found', () => {

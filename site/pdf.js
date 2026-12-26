@@ -1,9 +1,13 @@
 /** Reads a PDF the way software does: the text pieces in the order they are stored in the file. */
-import { checkText } from './resume.js';
+import { checkText, missingIn } from './resume.js';
 
 const MAX_PAGES = 6;
 const PAGE_WIDTH = 794; // A4 in CSS pixels.
 const SIDE_NOTE = /\b(19|20)\d\d\b|\bpresent\b|[\w-]\.[a-z]{2,}\b/i;
+
+// Fonts with icons instead of letters. A word in one of them is the name of an icon, and nobody sees it on the page.
+const ICON_FONT = /awesome|icons|remixicon|material ?symbols/i;
+export const isIconName = (text, font = '') => ICON_FONT.test(font) && /\p{L}{3}/u.test(text);
 
 const RIGHT_TO_LEFT = /[\p{Script=Arabic}\p{Script=Hebrew}]/gu;
 const LEFT_TO_RIGHT = /[\p{Script=Latin}\p{Nd}]/gu;
@@ -82,7 +86,8 @@ export function linesOf(items) {
     const { y, size } = row[0];
     const mixed = amount(textOf(row), RIGHT_TO_LEFT);
     return (mixed ? piecesFromRight(row, fromRight) : pieces(row)).flatMap((parts) => {
-      const line = { y, size, fromRight: mixed > 0 && fromRight };
+      const icons = row.filter(({ icon }) => icon).map(({ text }) => text.trim());
+      const line = { y, size, fromRight: mixed > 0 && fromRight, ...(icons.length && { icons }) };
       // A date or an address on the right belongs to its line. A long text there is another column.
       const split = parts.length > 1 && parts.every(({ text }) => text.length >= 20 && !SIDE_NOTE.test(text));
       if (split) return parts.map((part, i) => ({ ...line, ...part, across: i > 0 }));
@@ -139,6 +144,8 @@ function jumpsOn({ lines, height }) {
 
 // Bullets of office programs look like icons to a computer, but nothing is lost with them.
 const oddIn = ({ text }) => text.replace(/^\s*[\uF0B7\uF0A7]/, '').match(/[\uE000-\uF8FF\uFFFD\x00-\x08\x0E-\x1F]/g)?.length ?? 0;
+const iconsIn = ({ text, icons = [] }) => icons.filter((name) => text.includes(name));
+const withoutIcons = (line) => iconsIn(line).reduce((text, name) => text.replace(name, ''), line.text);
 const apartIn = ({ text }) => text.match(/(?<!\S)(?:\p{L} ){4,}\p{L}(?!\S)/u)?.[0];
 
 /**
@@ -184,12 +191,24 @@ export function problemsOf(pages, count) {
     const come = odd === 1 ? 'character comes' : 'characters come';
     addAt(`${odd} ${come} out as nonsense. These are usually icons, or joined letters like fi.`, placesOf(single(oddIn)));
   }
+  // Without the names of icons, so that nobody hears of a missing heading that everybody can see.
+  const seen = pages.flatMap(({ lines }) => lines.map(withoutIcons)).join('\n');
+  const named = pages.flatMap(({ lines }) => lines).filter((line) => iconsIn(line).length);
+  if (named.length) {
+    const names = named.flatMap(iconsIn);
+    const hidden = missingIn(text).filter((heading) => !missingIn(seen).includes(heading));
+    // Shown at a heading that gets lost, if there is one.
+    const shown = named.find((line) => hidden.length && !missingIn(withoutIcons(line)).includes(hidden[0])) ?? named[0];
+    const what = names.length === 1 ? 'One icon is read as a word:' : `${names.length} icons are read as words, for example`;
+    const harm = hidden.length ? ` Software may then miss the heading${hidden.length > 1 ? 's' : ''} ${hidden.join(' and ')}.` : '';
+    addAt(`${what} “${hidden.length ? shown.text : names[0]}”.${harm}`, placesOf(single((line) => line === shown)));
+  }
   const [apart] = placesOf(single(apartIn));
   if (apart) {
     const letters = apartIn(pages[apart.page].lines[apart.lines[0]]);
     addAt(`Letters stand apart (“${letters}”), so software reads single letters. Take out the letter spacing.`, [apart]);
   }
-  for (const sentence of checkText(text, count)) add(sentence);
+  for (const sentence of checkText(seen, count)) add(sentence);
   if (count > pages.length) add(`Only the first ${pages.length} were read here.`);
   return { text, problems };
 }
@@ -201,7 +220,8 @@ export async function readPdf(pdfjs, data) {
   pdfjs.GlobalWorkerOptions.workerSrc = `${vendor}pdf.worker.min.mjs`;
   // Fax and JPEG 2000 scans need a decoder, and old Asian fonts a table. They are loaded only for such a file.
   // The decoders are the ones without WebAssembly, which the rules of this page do not allow.
-  const task = pdfjs.getDocument({ data, isEvalSupported: false, useWasm: false, wasmUrl: vendor, cMapUrl: `${vendor}cmaps/` });
+  // The extra properties hold the real names of the fonts.
+  const task = pdfjs.getDocument({ data, fontExtraProperties: true, isEvalSupported: false, useWasm: false, wasmUrl: vendor, cMapUrl: `${vendor}cmaps/` });
   try {
     const pdf = await task.promise;
     const count = pdf.numPages;
@@ -224,10 +244,11 @@ async function readPage(pdfjs, page) {
   const shown = argsArray.filter((_, i) => fnArray[i] === OPS.showText).flatMap(([shapes]) => shapes);
   const texts = keepJoined(items.map(({ str }) => str), shown.flatMap((shape) => shape?.unicode ?? []));
   const lines = linesOf(
-    items.map(({ transform, width }, i) => {
+    items.map(({ transform, width, fontName }, i) => {
       const [x, y] = view.convertToViewportPoint(transform[4], transform[5]);
       const size = Math.hypot(transform[2], transform[3]) * view.scale;
-      return { text: pdfjs.normalizeUnicode(texts[i]), x, y, size, width: width * view.scale };
+      const font = page.commonObjs.has(fontName) ? page.commonObjs.get(fontName).name : '';
+      return { text: pdfjs.normalizeUnicode(texts[i]), x, y, size, width: width * view.scale, icon: isIconName(texts[i], font) };
     }),
   );
   const canvas = await draw(page, view);

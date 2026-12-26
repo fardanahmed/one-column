@@ -29,7 +29,7 @@ It gives no score. Nobody outside a company knows how its software ranks people.
 |---|---|
 | jumps back up the page | jobs without dates |
 | lines that run across two columns | jobs that end before they start |
-| icons that come out as nonsense | jobs that are not newest first |
+| icons that come out as nonsense or as words | jobs that are not newest first |
 | no text at all (a scan) | bullets longer than two lines |
 | missing email, phone or usual headings | text that is not filled in yet |
 
@@ -61,9 +61,9 @@ npm start          # http://localhost:4173
 ## Tests
 
 ```bash
-npm test                          # 43 tests of the rules
+npm test                          # 45 tests of the rules
 npx playwright install chromium   # once
-npm run test:browser              # 43 tests in a real browser
+npm run test:browser              # 44 tests in a real browser
 ```
 
 The one I care about most writes a resume, saves it as a PDF, reads that PDF back

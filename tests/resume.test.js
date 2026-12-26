@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { contentOf } from '../site/file.js';
-import { keepJoined, linesOf, problemsOf } from '../site/pdf.js';
+import { isIconName, keepJoined, linesOf, problemsOf } from '../site/pdf.js';
 import { check, checkText, parse, range, render } from '../site/resume.js';
 
 const sample = readFileSync(new URL('../examples/one-column.md', import.meta.url), 'utf8');
@@ -174,6 +174,29 @@ test('pdf: lost letters are nonsense, a normal bullet is not', () => {
   assert.match(problemsIn([page(lines(words, 'Pro\u0001le', 'certi\u0001ed'))]).join(), /^2 characters come out as nonsense/);
   assert.match(problemsIn([page(lines(words, '\uF095 +92 300'))]).join(), /^1 character comes/);
   assert.deepEqual(problemsIn([page(lines(words, '\uF0B7 Built it', '\uF0A7 Tested it'))]), []);
+});
+
+test('pdf: the font says what is an icon, not the word', () => {
+  assert(isIconName('SUITCASE', 'YTRPHG+FontAwesome5Free-Solid'));
+  assert(isIconName('location_on', 'AAAAAA+MaterialIcons-Regular'));
+  assert(!isIconName('E', 'VJMXHE+FontAwesome7Free-Solid')); // Not a name.
+  assert(!isIconName('Experience', 'AAAAAA+OpenSans-SemiCondensed')); // "icon" is in there too.
+  assert(!isIconName('Experience', undefined));
+});
+
+test('pdf: the name of an icon before a heading gets its own sentence', () => {
+  const icon = (name, y) => ({ ...piece(name, 0, y), icon: true });
+  const head = (name, heading, y) => [icon(name, y), piece(heading, name.length * 5 + 10, y)];
+  const rest = ['Sana Malik', 'sana@example.com', '+92 300 1234567', 'A line that is long enough to be read as text'].map((text, i) => piece(text, 0, 20 + i * 20));
+  const read = (...items) => problemsIn([page(linesOf([...rest, ...items]))]);
+  assert.deepEqual(read(...head('Suitcase', 'Experience', 200), ...head('Laptop', 'Skills', 300), ...head('Graduation-cap', 'Education', 400)), [
+    '3 icons are read as words, for example “Suitcase Experience”. Software may then miss the headings Experience and Education.',
+  ]);
+  assert.deepEqual(read(piece('Experience', 0, 200), piece('Skills', 0, 300), piece('Education', 0, 400), ...head('Github', 'sana-malik', 500)), [
+    'One icon is read as a word: “Github”.',
+  ]);
+  // What is really missing is still said.
+  assert.match(read(...head('Suitcase', 'Experience', 200)).join(), /miss the heading Experience\.,No heading called Education or Skills\./);
 });
 
 test('pdf: letters with gaps between them are found', () => {

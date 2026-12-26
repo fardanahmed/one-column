@@ -6,7 +6,7 @@ const PAGE_WIDTH = 794; // A4 in CSS pixels.
 const SIDE_NOTE = /\b(19|20)\d\d\b|\bpresent\b|[\w-]\.[a-z]{2,}\b/i;
 
 // Fonts with icons instead of letters. A word in one of them is the name of an icon, and nobody sees it on the page.
-const ICON_FONT = /font[-_ ]?awesome|material[-_ ]?(icons|symbols)|icons(?![a-z])/i;
+const ICON_FONT = /font[-_ ]?awesome|material[-_ ]?(icons|symbols)|remixicon|icons(?![a-z])/i;
 export const isIconName = (text, font = '') => ICON_FONT.test(font) && /\p{L}{3}/u.test(text);
 
 const RIGHT_TO_LEFT = /[\p{Script=Arabic}\p{Script=Hebrew}]/gu;
@@ -209,7 +209,9 @@ export function problemsOf(pages, count) {
     const shown = named.find((line) => hidden.length && !missingIn(withoutIcons(line)).includes(hidden[0])) ?? named[0];
     const what = names.length === 1 ? 'one icon as a word:' : `${names.length} icons as words, for example`;
     const headings = `heading${hidden.length > 1 ? 's' : ''} ${new Intl.ListFormat('en-GB').format(hidden)}`;
-    const read = hidden.length ? `“${shown.text.split('  ')[0]}”, and may then miss the ${headings}` : `“${names[0]}”`;
+    // The icon with its heading, not the date at the end of that line.
+    const [first, second] = shown.text.split('  ');
+    const read = hidden.length ? `“${names.includes(first) ? `${first} ${second}` : first}”, and may then miss the ${headings}` : `“${names[0]}”`;
     addAt(`Software reads ${what} ${read}. Take ${names.length === 1 ? 'it' : 'them'} out.`, placesOf(single((line) => line === shown)));
   }
   const [apart] = placesOf(single(apartIn));

@@ -182,6 +182,7 @@ test('pdf: the font says what is an icon, not the word', () => {
   assert(!isIconName('E', 'VJMXHE+FontAwesome7Free-Solid')); // Not a name.
   assert(!isIconName('Experience', 'AAAAAA+OpenSans-SemiCondensed')); // "icon" is in there too.
   assert(isIconName('phone', 'AAAAAA+MaterialIconsOutlined-Regular'));
+  assert(isIconName('phone-line', 'AAAAAA+remixicon'));
   for (const font of ['AwesomeSerif-Regular', 'RubiconSans-Bold', undefined]) assert(!isIconName('Experience', font), font);
 });
 
@@ -198,6 +199,8 @@ test('pdf: the name of an icon before a heading gets its own sentence', () => {
   ]);
   // What is really missing is still said.
   assert.match(read(...head('Suitcase', 'Experience', 200)).join(), /miss the heading Experience\. Take it out\.,No heading called Education or Skills\./);
+  // Far from its heading, and a date on the same line.
+  assert.match(read(icon('Suitcase', 200), piece('Experience', 100, 200), piece('2020 – 2024', 400, 200)).join(), /“Suitcase Experience”/);
   // An icon after the text, and the same letters inside an address.
   const mail = problemsIn([page(linesOf([...rest.filter(({ text }) => !text.includes('@')), piece('sana@email.com', 0, 200), { ...piece('email', 80, 200), icon: true }]))]);
   assert(!mail.includes('No email address found.'), mail.join());

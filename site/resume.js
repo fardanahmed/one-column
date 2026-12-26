@@ -138,17 +138,19 @@ export function range(text) {
   return points.length ? [points[0], points.at(-1)] : undefined;
 }
 
+const HEADINGS = [
+  ['Experience', /^\W*(work |professional |relevant )?(experience|employment|work history)\b/im],
+  ['Education', /^\W*education\b/im],
+  ['Skills', /^\W*([a-z]+ )?skills\b/im],
+];
+export const missingIn = (text) => HEADINGS.filter(([, found]) => !found.test(text)).map(([name]) => name);
+
 /** What any resume text needs, whether it was written here or read from a PDF. */
 export function checkText(text, pages) {
   const problems = [];
   if (!EMAIL.test(text)) problems.push('No email address found.');
   if (!PHONE.test(text)) problems.push('No phone number found.');
-  const headings = [
-    ['Experience', /^\W*(work |professional |relevant )?(experience|employment|work history)\b/im],
-    ['Education', /^\W*education\b/im],
-    ['Skills', /^\W*([a-z]+ )?skills\b/im],
-  ];
-  const missing = headings.filter(([, found]) => !found.test(text)).map(([name]) => name);
+  const missing = missingIn(text);
   if (missing.length) {
     // All three missing is often a resume in another language.
     const only = missing.length === 3 ? ' Only the English ones are known here.' : '';
